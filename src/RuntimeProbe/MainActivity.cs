@@ -2,12 +2,13 @@
 using Android.App;
 using Android.OS;
 using Android.Widget;
+using System;
 using System.Runtime.InteropServices;
 
 namespace RuntimeProbe;
 
 [Activity(
-    Label = "RuntimeProbe",
+    Label = "Salt and Sanctuary Mobile",
     MainLauncher = true,
     Exported = true,
     Theme = "@android:style/Theme.Material.Light.NoActionBar"
@@ -18,16 +19,21 @@ public class MainActivity : Activity
     {
         base.OnCreate(savedInstanceState);
 
-        string[] abis = Build.SupportedAbis ?? Array.Empty<string>();
+        var abis = Build.SupportedAbis;
 
-        var info =
-            "Salt & Sanctuary Mobile\n\n" +
-            "Android ARM64 Compatibility Test\n\n" +
-            "Architecture: " + RuntimeInformation.ProcessArchitecture + "\n" +
-            "64-bit: " + System.Environment.Is64BitProcess + "\n" +
-            "Runtime: " + RuntimeInformation.FrameworkDescription + "\n" +
-            "Android API: " + (int)Build.VERSION.SdkInt + "\n" +
-            "ABIs: " + string.Join(", ", abis);
+        string info =
+            "SALT AND SANCTUARY MOBILE\n\n" +
+            "ANDROID ARM64 COMPATIBILITY TEST\n\n" +
+            "Architecture: " +
+            RuntimeInformation.ProcessArchitecture + "\n\n" +
+            "64-bit: " +
+            System.Environment.Is64BitProcess + "\n\n" +
+            "Runtime: " +
+            RuntimeInformation.FrameworkDescription + "\n\n" +
+            "Android API: " +
+            (int)Build.VERSION.SdkInt + "\n\n" +
+            "Supported ABIs: " +
+            string.Join(", ", abis);
 
         var text = new TextView(this)
         {
@@ -35,7 +41,17 @@ public class MainActivity : Activity
             TextSize = 18
         };
 
+        text.SetTextColor(Android.Graphics.Color.Black);
         text.SetPadding(32, 48, 32, 32);
-        SetContentView(text);
+
+        var layout = new LinearLayout(this)
+        {
+            Orientation = Orientation.Vertical
+        };
+
+        layout.SetPadding(20, 20, 20, 20);
+        layout.AddView(text);
+
+        SetContentView(layout);
     }
 }
