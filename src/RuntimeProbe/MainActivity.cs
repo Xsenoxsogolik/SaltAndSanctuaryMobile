@@ -18,14 +18,16 @@ public class MainActivity : Activity
     {
         base.OnCreate(savedInstanceState);
 
-        var info = 
+        string[] abis = Build.SupportedAbis ?? Array.Empty<string>();
+
+        var info =
             "Salt & Sanctuary Mobile\n\n" +
             "Android ARM64 Compatibility Test\n\n" +
             "Architecture: " + RuntimeInformation.ProcessArchitecture + "\n" +
-            "64-bit: " + Environment.Is64BitProcess + "\n" +
+            "64-bit: " + System.Environment.Is64BitProcess + "\n" +
             "Runtime: " + RuntimeInformation.FrameworkDescription + "\n" +
             "Android API: " + (int)Build.VERSION.SdkInt + "\n" +
-            "ABIs: " + string.Join(", ", Build.SupportedAbis);
+            "ABIs: " + string.Join(", ", abis);
 
         var text = new TextView(this)
         {
@@ -37,4 +39,3 @@ public class MainActivity : Activity
         SetContentView(text);
     }
 }
-
