@@ -1,0 +1,29 @@
+name: SaS diagnostic APK
+on: workflow_dispatch
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No game files in SasDiag.zip
+        run: |
+          if unzip -Z1 SasDiag.zip | grep -iE '\.(exe|dll|xnb)$'; then
+            echo "Remove game files from SasDiag.zip"; exit 1
+          fi
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: Build outside the repository folder
+        run: |
+          unzip -o SasDiag.zip -d "$RUNNER_TEMP/diag"
+          cd "$RUNNER_TEMP/diag"
+          dotnet workload install android
+          dotnet build SasDiag/SasDiag.csproj -t:InstallAndroidDependencies -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True
+          dotnet publish SasDiag/SasDiag.csproj -c Release -p:AndroidSdkDirectory="$ANDROID_HOME" -o "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SasDiag-apk
+          path: ${{ runner.temp }}/out/*-Signed.apk
+          if-no-files-found: error
