@@ -45,6 +45,11 @@ static class GameBridge
         catch { Ready = false; }
     }
 
+    public static Type FindGameType(string fullName)
+    {
+        try { Init(); return asm?.GetType(fullName, false); } catch { return null; }
+    }
+
     static Type FindSimple(string name)
     {
         try

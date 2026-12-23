@@ -59,6 +59,7 @@ public class ContextControls
     float vis, lastFrameSec;
     long blockUntil;
     long lastDiag;
+    bool musicTried;
     int lastPickupCount = -1;
     readonly Queue<Notif> notifs = new();
     readonly long[] notifStart = new long[4];
@@ -202,6 +203,7 @@ public class ContextControls
     void Sample()
     {
         if (!GameBridge.Ready) GameBridge.Init();
+        if (!musicTried) { musicTried = true; MusicFix.Attach(ctx); MusicFix.Init(Report.Input(ctx)); }
         if (VirtualGamepad.Ready) VirtualGamepad.BindToPlayer();
         var p = GameBridge.MainPlayer();
         if (p == null || !GameBridge.Ready)
@@ -309,7 +311,8 @@ public class ContextControls
         if (nowMs - lastDiag >= 4000)
         {
             lastDiag = nowMs;
-            Report.Add(ctx, "[ctx] diag: " + StateSummary(p, dlg) + " ready=" + GameBridge.Ready + " pad=" + VirtualGamepad.Ready + " padErr=" + VirtualGamepad.Err + " mode=" + mode + " btns=" + buttons.Count);
+            MusicFix.Apply();
+                        Report.Add(ctx, "[ctx] diag: " + StateSummary(p, dlg) + " ready=" + GameBridge.Ready + " pad=" + VirtualGamepad.Ready + " padErr=" + VirtualGamepad.Err + " mode=" + mode + " btns=" + buttons.Count);
         }
     }
 
