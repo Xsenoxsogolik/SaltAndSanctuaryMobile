@@ -71,6 +71,7 @@ public class ControlsOverlay : View
         text.TextAlign = Paint.Align.Center;
         text.SetTypeface(Typeface.DefaultBold);
 
+        VirtualGamepad.Init();
         Ctx = new ContextControls(ctx, () => Invalidate());
     }
 
@@ -128,6 +129,25 @@ public class ControlsOverlay : View
     readonly Dictionary<Btn, long> downAt = new();
     const long MinHoldMs = 120; // короткий тап короче кадра игры — держим клавишу минимум 120 мс
 
+    // Синхронизация виртуального геймпада с текущими нажатиями оверлея.
+    void SyncPad()
+    {
+        Microsoft.Xna.Framework.Input.Buttons b = 0;
+        if (IsHeld(Btn.Up)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadUp;
+        if (IsHeld(Btn.Down)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadDown;
+        if (IsHeld(Btn.Left)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadLeft;
+        if (IsHeld(Btn.Right)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadRight;
+        if (IsHeld(Btn.A)) b |= Microsoft.Xna.Framework.Input.Buttons.A;
+        if (IsHeld(Btn.B)) b |= Microsoft.Xna.Framework.Input.Buttons.B;
+        VirtualGamepad.SetButtons(b);
+        var stick = Microsoft.Xna.Framework.Vector2.Zero;
+        if (IsHeld(Btn.Left)) stick.X = -1f;
+        if (IsHeld(Btn.Right)) stick.X = 1f;
+        if (IsHeld(Btn.Up)) stick.Y = 1f;
+        if (IsHeld(Btn.Down)) stick.Y = -1f;
+        VirtualGamepad.SetLeftStick(stick);
+    }
+
     void Press(int pointerId, Btn b)
     {
         if (b == Btn.None) return;
@@ -139,6 +159,7 @@ public class ControlsOverlay : View
             downAt[b] = Android.OS.SystemClock.UptimeMillis();
             foreach (var k in KeysOf(b)) SendKey(KeyDownMethod, k);
         }
+        SyncPad();
         Invalidate();
     }
 
@@ -161,6 +182,7 @@ public class ControlsOverlay : View
             foreach (var k in KeysOf(b)) SendKey(KeyUpMethod, k);
         }
         else held[b] = n - 1;
+        SyncPad();
         Invalidate();
     }
 

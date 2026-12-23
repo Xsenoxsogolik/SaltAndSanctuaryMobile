@@ -202,6 +202,7 @@ public class ContextControls
     void Sample()
     {
         if (!GameBridge.Ready) GameBridge.Init();
+        if (VirtualGamepad.Ready) VirtualGamepad.BindToPlayer();
         var p = GameBridge.MainPlayer();
         if (p == null || !GameBridge.Ready)
         {
@@ -308,7 +309,7 @@ public class ContextControls
         if (nowMs - lastDiag >= 4000)
         {
             lastDiag = nowMs;
-            Report.Add(ctx, "[ctx] diag: " + StateSummary(p, dlg) + " ready=" + GameBridge.Ready + " mode=" + mode + " btns=" + buttons.Count);
+            Report.Add(ctx, "[ctx] diag: " + StateSummary(p, dlg) + " ready=" + GameBridge.Ready + " pad=" + VirtualGamepad.Ready + " padErr=" + VirtualGamepad.Err + " mode=" + mode + " btns=" + buttons.Count);
         }
     }
 
