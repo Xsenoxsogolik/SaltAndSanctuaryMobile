@@ -19,7 +19,7 @@ static class VirtualGamepad
     public static bool Ready => ready;
 
     static object pad;                // AndroidGamePad
-    static FieldInfo fButtons, fLeft, fRight, fConnected, fDPadButtons, fDeviceId;
+    static FieldInfo fButtons, fLeft, fRight, fConnected, fDPadButtons, fDeviceId, fLTrig, fRTrig;
 
     public static void Init()
     {
@@ -38,11 +38,15 @@ static class VirtualGamepad
             fConnected = tPad.GetField("_isConnected", BindingFlags.Public | BindingFlags.Instance);
             fDPadButtons = tPad.GetField("DPadButtons", BindingFlags.Public | BindingFlags.Instance);
             fDeviceId = tPad.GetField("_deviceId", BindingFlags.Public | BindingFlags.Instance);
+            fLTrig = tPad.GetField("_leftTrigger", BindingFlags.Public | BindingFlags.Instance);
+            fRTrig = tPad.GetField("_rightTrigger", BindingFlags.Public | BindingFlags.Instance);
 
             pad = RuntimeHelpers.GetUninitializedObject(tPad);
             fButtons.SetValue(pad, (Buttons)0);
             fLeft.SetValue(pad, Vector2.Zero);
             fRight.SetValue(pad, Vector2.Zero);
+            fLTrig?.SetValue(pad, 0f);
+            fRTrig?.SetValue(pad, 0f);
             fConnected.SetValue(pad, true);
             fDPadButtons?.SetValue(pad, false);
             // PlatformGetState проверяет InputDevice.GetDevice(_deviceId) — подставляем id существующего устройства,
@@ -72,6 +76,17 @@ static class VirtualGamepad
             fButtons.SetValue(pad, b);
             if (fDPadButtons != null)
                 fDPadButtons.SetValue(pad, (b & (Buttons.DPadUp | Buttons.DPadDown | Buttons.DPadLeft | Buttons.DPadRight)) != 0);
+        }
+        catch { }
+    }
+
+    public static void SetTriggers(float left, float right)
+    {
+        if (!ready) return;
+        try
+        {
+            fLTrig?.SetValue(pad, left);
+            fRTrig?.SetValue(pad, right);
         }
         catch { }
     }

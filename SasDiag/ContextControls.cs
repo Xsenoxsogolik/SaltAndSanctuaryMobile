@@ -523,11 +523,11 @@ public class ContextControls
 
         // Список: снизу вверх в правом нижнем углу над боевыми кнопками (или в центре для меню).
         bool menu = mode == Mode.DialogMenu;
-        float bw2 = menu ? 236f * s : 190f * s;
-        float bh2 = menu ? 34f * s : 48f * s;
-        float gap2 = menu ? 5f * s : 6f * s;
-        float right = w - 14f * s;
-        float bottom = h - 104f * s;
+        float bw2 = menu ?200f * s : 150f * s;
+        float bh2 = menu ? 30f * s : 36f * s;
+        float gap2 = menu ? 4f * s : 5f * s;
+        float right = w -12f * s;
+        float bottom = h - 186f * s;
         for (int i = 0; i < n; i++)
         {
             var b = buttons[i];

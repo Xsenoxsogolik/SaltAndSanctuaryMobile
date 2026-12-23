@@ -19,6 +19,7 @@ namespace SasDiag;
 public class MainActivity : Activity
 {
     const int ReqImportTree = 21, ReqSaveReport = 22;
+    const string TelegramUrl = "https://t.me/imasodaMewgenics";
 
     static readonly Color Ivory = Color.ParseColor("#F1EDE2");
     static readonly Color TextCol = Color.ParseColor("#E4DFD3");
@@ -35,7 +36,12 @@ public class MainActivity : Activity
     protected override void OnCreate(Bundle state)
     {
         base.OnCreate(state);
-        if (Window != null) Window.SetStatusBarColor(Color.ParseColor("#050506"));
+        if (Window != null)
+        {
+            Window.SetFlags(WindowManagerFlags.Fullscreen, WindowManagerFlags.Fullscreen);
+            Window.SetFlags(WindowManagerFlags.LayoutNoLimits, WindowManagerFlags.LayoutNoLimits);
+            Window.SetStatusBarColor(Color.ParseColor("#050506"));
+        }
         BuildUi();
     }
 
@@ -95,6 +101,18 @@ public class MainActivity : Activity
         var plp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent);
         plp.TopMargin = (int)Dp(26);
         col.AddView(progressView, plp);
+
+        var tg = new TextView(this) { Gravity = GravityFlags.CenterHorizontal };
+        tg.Text = "Telegram: t.me/imasodaMewgenics";
+        tg.SetTextSize(ComplexUnitType.Sp, 12);
+        tg.SetTextColor(Color.ParseColor("#C9B37E"));
+        tg.Clickable = true;
+        tg.Focusable = false;
+        tg.Click += (s, e) => OpenTelegram();
+        var glp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WrapContent, ViewGroup.LayoutParams.WrapContent);
+        glp.Gravity = GravityFlags.CenterHorizontal;
+        glp.TopMargin = (int)Dp(14);
+        col.AddView(tg, glp);
 
         var footer = new TextView(this) { Gravity = GravityFlags.CenterHorizontal };
         footer.Text = "запускает оригинальный salt.exe\nданные игры в APK не входят";
@@ -205,6 +223,29 @@ public class MainActivity : Activity
         catch (Exception e)
         {
             Toast.MakeText(this, "Не удалось открыть выбор папки: " + e.Message, ToastLength.Long).Show();
+        }
+    }
+
+    void OpenTelegram()
+    {
+        try
+        {
+            var i = new Intent(Intent.ActionView, Uri.Parse(TelegramUrl));
+            i.AddFlags(ActivityFlags.NewTask);
+            StartActivity(i);
+        }
+        catch
+        {
+            try
+            {
+                var i = new Intent(Intent.ActionView, Uri.Parse("tg://resolve?domain=imasodaMewgenics"));
+                i.AddFlags(ActivityFlags.NewTask);
+                StartActivity(i);
+            }
+            catch
+            {
+                Toast.MakeText(this, "Ссылка: " + TelegramUrl, ToastLength.Long).Show();
+            }
         }
     }
 

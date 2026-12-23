@@ -9,16 +9,21 @@ Current state and known issues: [`STATUS.md`](STATUS.md).
 
 ## Repository layout
 
-- `SasDiag/` — current Android project source (package `local.sas.diag`, label "Salt and Sanctuary"):
+- `SasDiag/` — current Android project source (package `com.Imasoda.SasMobile`, label "Salt and Sanctuary"):
   - `MainActivity.cs` — game-style launcher menu: **Играть / Импортировать данные игры / Отчёт / Выход**
-    (Play / Import game data via SAF folder picker / Report / Exit), status line with file count.
+    (Play / Import game data via SAF folder picker / Report / Exit), status line with file count,
+    и ссылка на Telegram `https://t.me/imasodaMewgenics`; полный экран (Fullscreen + LayoutNoLimits).
   - `MenuBackdrop.cs` — custom-drawn menu background (dark gradient, emblem rings, salt-dust particles).
   - `ProbeActivity.cs`, `Probe.cs` — the game host: loads `salt.exe` (IL) against MonoGame Android,
-    `SteamServiceMgr.Init()` workaround, diagnostics written to `report.txt`, patches `Content/fx`.
-  - `ControlsOverlay.cs` — on-screen touch controls (D-pad, A = Enter, Esc) feeding both keyboard
-    and the virtual gamepad.
+    `SteamServiceMgr.Init()` workaround, diagnostics written to `report.txt`, patches `Content/fx`;
+    полный экран (Fullscreen + LayoutNoLimits).
+  - `ControlsOverlay.cs` — on-screen touch controls: аналоговый стик слева (`virtual_joystick.png`),
+    справа боевые кнопки по PNG из `Assets/pad` (лёгкая атака X, тяжёлая Y, перекат RT, блок LT,
+    прыжок A, лечение RB, инвентарь Start, Esc B). Ввод идёт в виртуальный геймпад и дублируется
+    клавишами (Enter/Space/WASD/Shift/Ctrl/F) — титульный экран и меню читают клавиатурную ветку.
   - `VirtualGamepad.cs` — fake `AndroidGamePad` placed into MonoGame `GamePad.GamePads[0]`;
-    player gets `gamepadIdx = 0` so the game uses its own gamepad input branch.
+    player gets `gamepadIdx = 0` so the game uses its own gamepad input branch; пишутся `_buttons`,
+    `_leftStick`, `_leftTrigger`, `_rightTrigger`.
   - `GameBridge.cs`, `ContextControls.cs` — contextual touch controls: reads the original
     `PlayerPrompts` / `PlayerDialog` / dialog-menu state via reflection, shows an action button
     (or a list / Yes-No / Continue buttons for dialogs), performs the original

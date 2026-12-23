@@ -1,6 +1,7 @@
 using Android.App;
 using Android.Content.PM;
 using Android.OS;
+using Android.Views;
 using Microsoft.Xna.Framework;
 
 namespace SasDiag;
@@ -19,6 +20,11 @@ public class ProbeActivity : AndroidGameActivity
     {
         Report.Add(this, "ProbeActivity: вход в OnCreate");
         base.OnCreate(state);
+        if (Window != null)
+        {
+            Window.SetFlags(WindowManagerFlags.Fullscreen, WindowManagerFlags.Fullscreen);
+            Window.SetFlags(WindowManagerFlags.LayoutNoLimits, WindowManagerFlags.LayoutNoLimits);
+        }
         Report.Add(this, "ProbeActivity: OnCreate(base) пройден; Game.Activity==this: " + (Game.Activity == this));
         try { Probe.Run(this); }
         catch (Exception e) { Report.Add(this, "FAIL ошибка диагностики: " + e); }

@@ -1,6 +1,6 @@
 # Salt and Sanctuary Mobile — статус порта
 
-Рабочая ветка: `feature/contextual-controls` (в `main` влита). Пакет `local.sas.diag`, arm64-v8a,
+Ветка: `main`. Пакет `com.Imasoda.SasMobile` (версия 0.3 / versionCode 3), arm64-v8a,
 Debug-подпись. Целевое устройство: TECNO LG8n (Helio G99 / Mali-G57, Android 12), проверка
 также на эмуляторе x86_64 + трансляция arm64.
 
@@ -14,7 +14,10 @@ Debug-подпись. Целевое устройство: TECNO LG8n (Helio G99
 | Меню-лаунчер в стиле игры (Играть / Импортировать / Отчёт / Выход) | работает |
 | Импорт данных через SAF-выбор папки | работает |
 | Отчёт `report.txt` + «Сохранить…» | работает |
-| Тач-оверлей: D-pad (шлёт стрелки + W/A/S/D), A = Enter, Esc | работает |
+| Тач-оверлей: аналоговый стик слева (`virtual_joystick.png`), справа боевые кнопки по PNG из `Assets/pad` (лёгкая/тяжёлая атака, перекат, блок, прыжок, лечение, инвентарь, Esc); ввод идёт в виртуальный геймпад + дублируется клавишами (Enter/Space/WASD/Shift/Ctrl/F) | работает на эмуляторе |
+| Ссылка на Telegram (`https://t.me/imasodaMewgenics`) в лаунчере | работает |
+| Полный экран: `WindowManagerFlags.Fullscreen` + `LayoutNoLimits` в `MainActivity`/`ProbeActivity` | добавлено, на телефоне не проверено |
+| Контекстные кнопки уменьшены (`ContextControls.cs`: 200/150×s, 30/36×s, подняты над боевой группой) | добавлено |
 | Виртуальный геймпад (`VirtualGamepad.cs`): фейковый `AndroidGamePad` в `GamePads[0]`, `gamepadIdx=0` | работает на эмуляторе и телефоне |
 | Музыка: `MusicFix.cs` патчит `Song._filePath` → `file://…wma` | работает (11 треков) |
 | Ходьба, меню, вход в игру с `Continue` | работает |
@@ -60,3 +63,6 @@ Debug-подпись. Целевое устройство: TECNO LG8n (Helio G99
 - `44902a8` — D-pad шлёт W/A/S/D + стрелки; диагностика `[ctx] diag` в отчёте
 - `50a50f6` — виртуальный геймпад (фейковый AndroidGamePad, gamepadIdx=0)
 - `4110c25` — MusicFix: `Song._filePath` → `file://` (музыка не падает)
+- смена пакета на `com.Imasoda.SasMobile` (0.3), ссылка Telegram в лаунчере, полный экран
+  (`WindowManagerFlags.Fullscreen` + `LayoutNoLimits`), контекстные кнопки уменьшены,
+  новый оверлей: аналоговый стик + боевые кнопки из `Assets/pad` (X/Y/RT/LT/RB/Start), клавиатурный дубль

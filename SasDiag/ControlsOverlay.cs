@@ -3,14 +3,21 @@ using Android.Content;
 using Android.Graphics;
 using Android.Views;
 using Microsoft.Xna.Framework.Input;
+using Vector2 = Microsoft.Xna.Framework.Vector2;
 
 namespace SasDiag;
 
-// Экранный оверлей управления: D-pad (стрелки), A (Enter), B (Esc).
-// Нажатия эмулируются через внутренние методы MonoGame Keyboard.KeyDown/KeyUp(Keycode).
+// Экранный оверлей управления: слева аналоговый стик, справа боевые кнопки по PNG-ассетам.
+// Нажатия идут в виртуальный геймпад (VirtualGamepad): стик — _leftStick,
+// X/Y/Start/RB — _buttons, RT/LT — _rightTrigger/_leftTrigger.
+// Дополнительно дублируются клавиши (Keyboard.KeyDown/KeyUp из MonoGame): титульный экран
+// «Press A» и меню читают клавиатурную ветку (Enter/Space/WASD), поэтому клавиши нужны
+// одновременно с геймпадом.
 public class ControlsOverlay : View
 {
-    enum Btn { None, Up, Down, Left, Right, A, B }
+    enum PadBtn { None, Light, Heavy, Dodge, Block, Jump, Heal, Inventory, Cancel }
+
+    const long MinHoldMs = 120; // короткий тап короче кадра игры — держим кнопку минимум 120 мс
 
     static readonly MethodInfo KeyDownMethod = typeof(Keyboard).GetMethod(
         "KeyDown", BindingFlags.NonPublic | BindingFlags.Static, null, new[] { typeof(Keycode) }, null);
@@ -19,44 +26,64 @@ public class ControlsOverlay : View
 
     public static bool KeysOk => KeyDownMethod != null && KeyUpMethod != null;
 
-    // В игре движение по умолчанию привязано к W/A/S/D (InputProfile: up=W, left=A, down=S, right=D),
-    // а меню листаются стрелками. Поэтому D-pad шлёт обе клавиши сразу: стрелку и букву.
-    static readonly Keycode[] KeysUp = { Keycode.DpadUp, Keycode.W };
-    static readonly Keycode[] KeysDown = { Keycode.DpadDown, Keycode.S };
-    static readonly Keycode[] KeysLeft = { Keycode.DpadLeft, Keycode.A };
-    static readonly Keycode[] KeysRight = { Keycode.DpadRight, Keycode.D };
-    static readonly Keycode[] KeysAccept = { Keycode.Enter };
+    static readonly Keycode[] NoKeys = Array.Empty<Keycode>();
+    static readonly Keycode[] KeysJump = { Keycode.Space, Keycode.Enter };
     static readonly Keycode[] KeysCancel = { Keycode.Escape };
-    static readonly Keycode[] KeysNone = Array.Empty<Keycode>();
+    static readonly Keycode[] KeysDodge = { Keycode.ShiftLeft };
+    static readonly Keycode[] KeysBlock = { Keycode.CtrlLeft };
+    static readonly Keycode[] KeysHeal = { Keycode.F };
 
-    static Keycode[] KeysOf(Btn b) => b switch
+    static Keycode[] KeysOf(PadBtn b) => b switch
     {
-        Btn.Up => KeysUp,
-        Btn.Down => KeysDown,
-        Btn.Left => KeysLeft,
-        Btn.Right => KeysRight,
-        Btn.A => KeysAccept,
-        Btn.B => KeysCancel,
-        _ => KeysNone,
+        PadBtn.Jump => KeysJump,
+        PadBtn.Cancel => KeysCancel,
+        PadBtn.Dodge => KeysDodge,
+        PadBtn.Block => KeysBlock,
+        PadBtn.Heal => KeysHeal,
+        _ => NoKeys,
     };
+
+    static void SendKey(MethodInfo m, Keycode k)
+    {
+        if (m == null) return;
+        try { m.Invoke(null, new object[] { k }); } catch { }
+    }
+
+    readonly Context ctx;
+    readonly HashSet<Keycode> stickKeys = new();
 
     readonly Paint fill = new(PaintFlags.AntiAlias);
     readonly Paint stroke = new(PaintFlags.AntiAlias);
-    readonly Paint glyph = new(PaintFlags.AntiAlias);
     readonly Paint text = new(PaintFlags.AntiAlias);
+    readonly Paint bmpPaint = new(PaintFlags.AntiAlias | PaintFlags.FilterBitmap);
 
-    float s = 1f, cell, padX, padY;
-    float ax, ay, ar;
+    Bitmap bmpStick, bmpLight, bmpHeavy, bmpDodge, bmpBlock, bmpJump, bmpHeal, bmpInventory, bmpCancel;
+
+    float s = 1f;
+    // Стик
+    float sx, sy, sr, sHit;
+    // Кнопки (центр и видимый радиус)
+    float lx, ly, lr;
+    float hx, hy, hr;
+    float dx, dy, dr;
     float bx, by, br;
+    float jx, jy, jr;
+    float ex, ey, er;
+    float ix, iy, ir;
+    float px, py, pr;
 
-    readonly Dictionary<int, Btn> pointerBtn = new();
-    readonly Dictionary<Btn, int> held = new();
+    readonly Dictionary<int, PadBtn> pointerBtn = new();
+    readonly Dictionary<PadBtn, int> held = new();
+    readonly Dictionary<PadBtn, long> downAt = new();
+    int stickPointer = -1;
+    Vector2 stickVec = Vector2.Zero;
 
     // Контекстное сенсорное управление (оригинальные подсказки/диалоги игры).
     public ContextControls Ctx { get; private set; }
 
     public ControlsOverlay(Context ctx) : base(ctx)
     {
+        this.ctx = ctx;
         Focusable = false;
         FocusableInTouchMode = false;
         Clickable = false;
@@ -64,15 +91,34 @@ public class ControlsOverlay : View
 
         stroke.SetStyle(Paint.Style.Stroke);
         stroke.StrokeWidth = 2f;
-        stroke.Color = Color.Argb(170, 255, 255, 255);
+        stroke.Color = Color.Argb(190, 245, 240, 228);
 
-        glyph.Color = Color.Argb(235, 255, 255, 255);
-        text.Color = Color.Argb(240, 255, 255, 255);
+        text.Color = Color.Argb(235, 255, 255, 255);
         text.TextAlign = Paint.Align.Center;
         text.SetTypeface(Typeface.DefaultBold);
 
+        bmpStick = Load(ctx, "virtual_joystick.png");
+        bmpLight = Load(ctx, "button_light_attack.png");
+        bmpHeavy = Load(ctx, "button_heavy_attack.png");
+        bmpDodge = Load(ctx, "button_dodge.png");
+        bmpBlock = Load(ctx, "button_block_shield.png");
+        bmpJump = Load(ctx, "button_jump.png");
+        bmpHeal = Load(ctx, "button_heal_potion.png");
+        bmpInventory = Load(ctx, "button_inventory.png");
+        bmpCancel = Load(ctx, "button_pause.png");
+
         VirtualGamepad.Init();
         Ctx = new ContextControls(ctx, () => Invalidate());
+    }
+
+    static Bitmap Load(Context ctx, string name)
+    {
+        try
+        {
+            using var st = ctx.Assets.Open("pad/" + name);
+            return BitmapFactory.DecodeStream(st);
+        }
+        catch { return null; }
     }
 
     protected override void OnAttachedToWindow()
@@ -91,66 +137,114 @@ public class ControlsOverlay : View
     {
         base.OnSizeChanged(w, h, oldw, oldh);
         if (w <= 0 || h <= 0) return;
-        s = h / 360f;                 // масштаб от высоты (эталон 640x360)
-        cell = 46f * s;               // клетка D-pad
-        padX = 22f * s;
-        padY = h - 22f * s - cell * 3f; // верх сетки 3x3
+        s = h / 360f; // эталон 640x360
 
-        ar = 30f * s;                  // A
-        ax = w - ar - 28f * s;
-        ay = h - ar - 28f * s;
-        br = 24f * s;                  // B
-        bx = ax - ar - br - 16f * s;
-        by = ay - ar * 0.5f;
+        // Стик снизу слева
+        sx = 86f * s;
+        sy = h - 92f * s;
+        sr = 60f * s;
+        sHit = sr * 1.32f;
 
-        stroke.StrokeWidth = MathF.Max(2f, 2f * s);
-        text.TextSize = 30f * s;
+        // Правая боевая группа
+        lx = w - 64f * s; ly = h - 68f * s; lr = 34f * s;      // X — лёгкая атака
+        hx = w - 136f * s; hy = h - 124f * s; hr = 31f * s;     // Y — тяжёлая атака
+        dx = w - 134f * s; dy = h - 58f * s; dr = 27f * s;      // RT — перекат
+        bx = w - 72f * s; by = h - 142f * s; br = 25f * s;      // LT — блок
+        jx = w - 202f * s; jy = h - 88f * s; jr = 26f * s;      // A — прыжок
+        ex = w - 26f * s; ey = h - 118f * s; er = 21f * s;      // RB — лечение (использовать предмет)
+
+        // Сверху справа
+        ix = w - 30f * s; iy = 30f * s; ir = 21f * s;           // Start — инвентарь
+        px = w - 86f * s; py = 30f * s; pr = 17f * s;           // B — отмена/пауза
+
+        stroke.StrokeWidth = MathF.Max(2f, 1.8f * s);
     }
 
-    Btn HitTest(float x, float y)
+    PadBtn HitTest(float x, float y)
     {
-        // D-pad: сетка 3x3
-        int col = (int)((x - padX) / cell);
-        int row = (int)((y - padY) / cell);
-        if (col >= 0 && col <= 2 && row >= 0 && row <= 2)
-        {
-            if (col == 1 && row == 0) return Btn.Up;
-            if (col == 1 && row == 2) return Btn.Down;
-            if (col == 0 && row == 1) return Btn.Left;
-            if (col == 2 && row == 1) return Btn.Right;
-        }
-        float dxa = x - ax, dya = y - ay;
-        if (dxa * dxa + dya * dya <= ar * ar) return Btn.A;
-        float dxb = x - bx, dyb = y - by;
-        if (dxb * dxb + dyb * dyb <= br * br) return Btn.B;
-        return Btn.None;
+        if (InCircle(x, y, lx, ly, lr * 1.16f)) return PadBtn.Light;
+        if (InCircle(x, y, hx, hy, hr * 1.16f)) return PadBtn.Heavy;
+        if (InCircle(x, y, dx, dy, dr * 1.16f)) return PadBtn.Dodge;
+        if (InCircle(x, y, bx, by, br * 1.16f)) return PadBtn.Block;
+        if (InCircle(x, y, jx, jy, jr * 1.16f)) return PadBtn.Jump;
+        if (InCircle(x, y, ex, ey, er * 1.16f)) return PadBtn.Heal;
+        if (InCircle(x, y, ix, iy, ir * 1.16f)) return PadBtn.Inventory;
+        if (InCircle(x, y, px, py, pr * 1.16f)) return PadBtn.Cancel;
+        return PadBtn.None;
     }
 
-    readonly Dictionary<Btn, long> downAt = new();
-    const long MinHoldMs = 120; // короткий тап короче кадра игры — держим клавишу минимум 120 мс
+    static bool InCircle(float x, float y, float cx, float cy, float r)
+    {
+        float ddx = x - cx, ddy = y - cy;
+        return ddx * ddx + ddy * ddy <= r * r;
+    }
+
+    bool InStick(float x, float y) => InCircle(x, y, sx, sy, sHit);
+
+    void UpdateStick(float x, float y)
+    {
+        float vx = (x - sx) / (sr * 0.62f);
+        float vy = -(y - sy) / (sr * 0.62f);
+        float len = MathF.Sqrt(vx * vx + vy * vy);
+        if (len > 1f) { vx /= len; vy /= len; }
+        if (len < 0.18f) { vx = 0f; vy = 0f; }
+        stickVec = new Vector2(vx, vy);
+        SyncStickKeys();
+        SyncPad();
+        Invalidate();
+    }
+
+    void ReleaseStick()
+    {
+        if (stickPointer < 0) return;
+        stickPointer = -1;
+        stickVec = Vector2.Zero;
+        SyncStickKeys();
+        SyncPad();
+        Invalidate();
+    }
+
+    // Дублирует стик клавишами WASD: титульный экран/меню читают клавиатуру.
+    void SyncStickKeys()
+    {
+        var want = new List<Keycode>();
+        if (stickVec.X < -0.35f) want.Add(Keycode.A);
+        if (stickVec.X > 0.35f) want.Add(Keycode.D);
+        if (stickVec.Y > 0.35f) want.Add(Keycode.W);
+        if (stickVec.Y < -0.35f) want.Add(Keycode.S);
+
+        foreach (var k in new List<Keycode>(stickKeys))
+        {
+            if (want.Contains(k)) continue;
+            SendKey(KeyUpMethod, k);
+            stickKeys.Remove(k);
+        }
+        foreach (var k in want)
+        {
+            if (stickKeys.Contains(k)) continue;
+            SendKey(KeyDownMethod, k);
+            stickKeys.Add(k);
+        }
+    }
 
     // Синхронизация виртуального геймпада с текущими нажатиями оверлея.
     void SyncPad()
     {
         Microsoft.Xna.Framework.Input.Buttons b = 0;
-        if (IsHeld(Btn.Up)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadUp;
-        if (IsHeld(Btn.Down)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadDown;
-        if (IsHeld(Btn.Left)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadLeft;
-        if (IsHeld(Btn.Right)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadRight;
-        if (IsHeld(Btn.A)) b |= Microsoft.Xna.Framework.Input.Buttons.A;
-        if (IsHeld(Btn.B)) b |= Microsoft.Xna.Framework.Input.Buttons.B;
+        if (IsHeld(PadBtn.Jump)) b |= Microsoft.Xna.Framework.Input.Buttons.A;
+        if (IsHeld(PadBtn.Cancel)) b |= Microsoft.Xna.Framework.Input.Buttons.B;
+        if (IsHeld(PadBtn.Light)) b |= Microsoft.Xna.Framework.Input.Buttons.X;
+        if (IsHeld(PadBtn.Heavy)) b |= Microsoft.Xna.Framework.Input.Buttons.Y;
+        if (IsHeld(PadBtn.Heal)) b |= Microsoft.Xna.Framework.Input.Buttons.RightShoulder;
+        if (IsHeld(PadBtn.Inventory)) b |= Microsoft.Xna.Framework.Input.Buttons.Start;
         VirtualGamepad.SetButtons(b);
-        var stick = Microsoft.Xna.Framework.Vector2.Zero;
-        if (IsHeld(Btn.Left)) stick.X = -1f;
-        if (IsHeld(Btn.Right)) stick.X = 1f;
-        if (IsHeld(Btn.Up)) stick.Y = 1f;
-        if (IsHeld(Btn.Down)) stick.Y = -1f;
-        VirtualGamepad.SetLeftStick(stick);
+        VirtualGamepad.SetTriggers(IsHeld(PadBtn.Block) ? 1f : 0f, IsHeld(PadBtn.Dodge) ? 1f : 0f);
+        VirtualGamepad.SetLeftStick(stickVec);
     }
 
-    void Press(int pointerId, Btn b)
+    void Press(int pointerId, PadBtn b)
     {
-        if (b == Btn.None) return;
+        if (b == PadBtn.None) return;
         pointerBtn[pointerId] = b;
         held.TryGetValue(b, out int n);
         held[b] = n + 1;
@@ -158,6 +252,7 @@ public class ControlsOverlay : View
         {
             downAt[b] = Android.OS.SystemClock.UptimeMillis();
             foreach (var k in KeysOf(b)) SendKey(KeyDownMethod, k);
+            Report.Add(ctx, "[pad] нажата " + b);
         }
         SyncPad();
         Invalidate();
@@ -188,13 +283,8 @@ public class ControlsOverlay : View
 
     void ReleaseAll()
     {
-        foreach (var kv in new List<KeyValuePair<int, Btn>>(pointerBtn)) Release(kv.Key);
-    }
-
-    static void SendKey(MethodInfo m, Keycode k)
-    {
-        if (m == null) return;
-        try { m.Invoke(null, new object[] { k }); } catch { }
+        foreach (var kv in new List<KeyValuePair<int, PadBtn>>(pointerBtn)) Release(kv.Key);
+        ReleaseStick();
     }
 
     public override bool OnTouchEvent(MotionEvent e)
@@ -206,8 +296,19 @@ public class ControlsOverlay : View
             int idx = e.ActionIndex;
             int id = e.GetPointerId(idx);
             float x = e.GetX(idx), y = e.GetY(idx);
-            if (Ctx == null || !Ctx.TryDown(id, x, y))
+            if (Ctx != null && Ctx.TryDown(id, x, y))
+            {
+                // контекстная кнопка
+            }
+            else if (stickPointer < 0 && InStick(x, y))
+            {
+                stickPointer = id;
+                UpdateStick(x, y);
+            }
+            else
+            {
                 Press(id, HitTest(x, y));
+            }
             Invalidate();
         }
         else if (action == (int)MotionEventActions.Move)
@@ -216,13 +317,17 @@ public class ControlsOverlay : View
             {
                 int id = e.GetPointerId(i);
                 float x = e.GetX(i), y = e.GetY(i);
+                if (id == stickPointer) { UpdateStick(x, y); continue; }
                 if (Ctx != null && Ctx.TryMove(id, x, y)) continue;
-                var hit = HitTest(x, y);
-                pointerBtn.TryGetValue(id, out var cur);
-                if (hit != cur)
+                if (pointerBtn.ContainsKey(id))
                 {
-                    Release(id);
-                    if (hit != Btn.None) Press(id, hit);
+                    var hit = HitTest(x, y);
+                    pointerBtn.TryGetValue(id, out var cur);
+                    if (hit != cur)
+                    {
+                        Release(id);
+                        if (hit != PadBtn.None) Press(id, hit);
+                    }
                 }
             }
         }
@@ -230,8 +335,9 @@ public class ControlsOverlay : View
         {
             int idx = e.ActionIndex;
             int id = e.GetPointerId(idx);
-            float x = e.GetX(idx), y = e.GetY(idx);
-            if (Ctx == null || !Ctx.TryUp(id, x, y))
+            if (id == stickPointer)
+                ReleaseStick();
+            else if (Ctx == null || !Ctx.TryUp(id, e.GetX(idx), e.GetY(idx)))
                 Release(id);
             Invalidate();
         }
@@ -243,60 +349,77 @@ public class ControlsOverlay : View
         return true;
     }
 
+    bool IsHeld(PadBtn b) => held.TryGetValue(b, out int n) && n > 0;
+
     protected override void OnDraw(Canvas canvas)
     {
         base.OnDraw(canvas);
-        if (canvas == null || cell <= 0) return;
+        if (canvas == null || sr <= 0) return;
 
-        // D-pad
-        DrawDpadCell(canvas, padX + cell, padY, Btn.Up);
-        DrawDpadCell(canvas, padX, padY + cell, Btn.Left);
-        DrawDpadCell(canvas, padX + cell * 2, padY + cell, Btn.Right);
-        DrawDpadCell(canvas, padX + cell, padY + cell * 2, Btn.Down);
+        DrawStick(canvas);
 
-        DrawRoundButton(canvas, ax, ay, ar, "A", Btn.A);
-        DrawRoundButton(canvas, bx, by, br, "Esc", Btn.B);
+        DrawIcon(canvas, bmpLight, lx, ly, lr, PadBtn.Light, "X");
+        DrawIcon(canvas, bmpHeavy, hx, hy, hr, PadBtn.Heavy, "Y");
+        DrawIcon(canvas, bmpDodge, dx, dy, dr, PadBtn.Dodge, "RT");
+        DrawIcon(canvas, bmpBlock, bx, by, br, PadBtn.Block, "LT");
+        DrawIcon(canvas, bmpJump, jx, jy, jr, PadBtn.Jump, "A");
+        DrawIcon(canvas, bmpHeal, ex, ey, er, PadBtn.Heal, "RB");
+        DrawIcon(canvas, bmpInventory, ix, iy, ir, PadBtn.Inventory, "≡");
+        DrawIcon(canvas, bmpCancel, px, py, pr, PadBtn.Cancel, "B");
 
         Ctx?.Draw(canvas, Width, Height, s);
     }
 
-    bool IsHeld(Btn b) => held.TryGetValue(b, out int n) && n > 0;
-
-    void DrawDpadCell(Canvas canvas, float x, float y, Btn b)
+    void DrawStick(Canvas canvas)
     {
-        var r = new RectF(x + 2 * s, y + 2 * s, x + cell - 2 * s, y + cell - 2 * s);
-        fill.Color = IsHeld(b) ? Color.Argb(150, 255, 255, 255) : Color.Argb(55, 255, 255, 255);
-        float rad = 10f * s;
-        canvas.DrawRoundRect(r, rad, rad, fill);
-        canvas.DrawRoundRect(r, rad, rad, stroke);
-
-        // стрелка (треугольник)
-        float cx = r.CenterX(), cy = r.CenterY();
-        float t = cell * 0.22f;
-        var path = new Android.Graphics.Path();
-        switch (b)
+        bool active = stickPointer >= 0;
+        bmpPaint.Alpha = active ? 235 : 190;
+        if (bmpStick != null)
         {
-            case Btn.Up:
-                path.MoveTo(cx, cy - t); path.LineTo(cx + t, cy + t * 0.8f); path.LineTo(cx - t, cy + t * 0.8f); break;
-            case Btn.Down:
-                path.MoveTo(cx, cy + t); path.LineTo(cx + t, cy - t * 0.8f); path.LineTo(cx - t, cy - t * 0.8f); break;
-            case Btn.Left:
-                path.MoveTo(cx - t, cy); path.LineTo(cx + t * 0.8f, cy - t); path.LineTo(cx + t * 0.8f, cy + t); break;
-            default:
-                path.MoveTo(cx + t, cy); path.LineTo(cx - t * 0.8f, cy - t); path.LineTo(cx - t * 0.8f, cy + t); break;
+            var dst = new RectF(sx - sr, sy - sr, sx + sr, sy + sr);
+            canvas.DrawBitmap(bmpStick, null, dst, bmpPaint);
         }
-        path.Close();
-        canvas.DrawPath(path, glyph);
+        else
+        {
+            fill.Color = Color.Argb(active ? 90 : 45, 20, 20, 24);
+            canvas.DrawCircle(sx, sy, sr, fill);
+            canvas.DrawCircle(sx, sy, sr, stroke);
+        }
+
+        // Бегунок стика: смещается по вектору.
+        float kx = sx + stickVec.X * sr * 0.52f;
+        float ky = sy - stickVec.Y * sr * 0.52f;
+        float kr = sr * 0.30f;
+        fill.Color = Color.Argb(active ? 200 : 140, 235, 230, 218);
+        canvas.DrawCircle(kx, ky, kr, fill);
+        stroke.Color = Color.Argb(220, 70, 68, 62);
+        canvas.DrawCircle(kx, ky, kr, stroke);
+        stroke.Color = Color.Argb(190, 245, 240, 228);
     }
 
-    void DrawRoundButton(Canvas canvas, float cx, float cy, float radius, string label, Btn b)
+    void DrawIcon(Canvas canvas, Bitmap bmp, float cx, float cy, float r, PadBtn b, string label)
     {
-        fill.Color = IsHeld(b) ? Color.Argb(160, 255, 255, 255) : Color.Argb(60, 255, 255, 255);
-        canvas.DrawCircle(cx, cy, radius, fill);
-        canvas.DrawCircle(cx, cy, radius, stroke);
-
-        text.TextSize = radius * (label.Length > 1 ? 0.72f : 1.0f);
-        float baseline = cy + text.TextSize * 0.36f;
-        canvas.DrawText(label, cx, baseline, text);
+        bool pressed = IsHeld(b);
+        if (bmp != null)
+        {
+            float sc = pressed ? 0.92f : 1f;
+            float rr = r * sc;
+            var dst = new RectF(cx - rr, cy - rr, cx + rr, cy + rr);
+            bmpPaint.Alpha = pressed ? 255 : 215;
+            canvas.DrawBitmap(bmp, null, dst, bmpPaint);
+            if (pressed)
+            {
+                fill.Color = Color.Argb(70, 255, 255, 255);
+                canvas.DrawCircle(cx, cy, r * 1.05f, fill);
+            }
+        }
+        else
+        {
+            fill.Color = pressed ? Color.Argb(160, 255, 255, 255) : Color.Argb(60, 255, 255, 255);
+            canvas.DrawCircle(cx, cy, r, fill);
+            canvas.DrawCircle(cx, cy, r, stroke);
+            text.TextSize = r * (label.Length > 1 ? 0.72f : 1.0f);
+            canvas.DrawText(label, cx, cy + text.TextSize * 0.36f, text);
+        }
     }
 }

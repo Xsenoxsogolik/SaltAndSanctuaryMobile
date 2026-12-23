@@ -3,7 +3,7 @@ namespace SasDiag;
 static class Report
 {
     // Данные игры ищем в доступной пользователю внешней папке приложения
-    // (/sdcard/Android/data/local.sas.diag/files/input), иначе — во внутренней.
+    // (/sdcard/Android/data/com.Imasoda.SasMobile/files/input), иначе — во внутренней.
     public static string Dir(Android.Content.Context c)
     {
         var ext = c.GetExternalFilesDir(null)?.AbsolutePath;
