@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <queries>
+    <package android:name="com.google.android.documentsui" />
+    <package android:name="com.android.documentsui" />
+    <intent>
+      <action android:name="android.intent.action.OPEN_DOCUMENT_TREE" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.CREATE_DOCUMENT" />
+      <category android:name="android.intent.category.OPENABLE" />
+      <data android:mimeType="text/plain" />
+    </intent>
+  </queries>
+</manifest>

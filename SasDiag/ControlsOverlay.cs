@@ -1,0 +1,239 @@
+using System.Reflection;
+using Android.Content;
+using Android.Graphics;
+using Android.Views;
+using Microsoft.Xna.Framework.Input;
+
+namespace SasDiag;
+
+// Экранный оверлей управления: D-pad (стрелки), A (Enter), B (Esc).
+// Нажатия эмулируются через внутренние методы MonoGame Keyboard.KeyDown/KeyUp(Keycode).
+public class ControlsOverlay : View
+{
+    enum Btn { None, Up, Down, Left, Right, A, B }
+
+    static readonly MethodInfo KeyDownMethod = typeof(Keyboard).GetMethod(
+        "KeyDown", BindingFlags.NonPublic | BindingFlags.Static, null, new[] { typeof(Keycode) }, null);
+    static readonly MethodInfo KeyUpMethod = typeof(Keyboard).GetMethod(
+        "KeyUp", BindingFlags.NonPublic | BindingFlags.Static, null, new[] { typeof(Keycode) }, null);
+
+    public static bool KeysOk => KeyDownMethod != null && KeyUpMethod != null;
+
+    static Keycode KeyOf(Btn b) => b switch
+    {
+        Btn.Up => Keycode.DpadUp,
+        Btn.Down => Keycode.DpadDown,
+        Btn.Left => Keycode.DpadLeft,
+        Btn.Right => Keycode.DpadRight,
+        Btn.A => Keycode.Enter,
+        Btn.B => Keycode.Escape,
+        _ => Keycode.Unknown,
+    };
+
+    readonly Paint fill = new(PaintFlags.AntiAlias);
+    readonly Paint stroke = new(PaintFlags.AntiAlias);
+    readonly Paint glyph = new(PaintFlags.AntiAlias);
+    readonly Paint text = new(PaintFlags.AntiAlias);
+
+    float s = 1f, cell, padX, padY;
+    float ax, ay, ar;
+    float bx, by, br;
+
+    readonly Dictionary<int, Btn> pointerBtn = new();
+    readonly Dictionary<Btn, int> held = new();
+
+    public ControlsOverlay(Context ctx) : base(ctx)
+    {
+        Focusable = false;
+        FocusableInTouchMode = false;
+        Clickable = false;
+        SetBackgroundColor(Color.Transparent);
+
+        stroke.SetStyle(Paint.Style.Stroke);
+        stroke.StrokeWidth = 2f;
+        stroke.Color = Color.Argb(170, 255, 255, 255);
+
+        glyph.Color = Color.Argb(235, 255, 255, 255);
+        text.Color = Color.Argb(240, 255, 255, 255);
+        text.TextAlign = Paint.Align.Center;
+        text.SetTypeface(Typeface.DefaultBold);
+    }
+
+    protected override void OnSizeChanged(int w, int h, int oldw, int oldh)
+    {
+        base.OnSizeChanged(w, h, oldw, oldh);
+        if (w <= 0 || h <= 0) return;
+        s = h / 360f;                 // масштаб от высоты (эталон 640x360)
+        cell = 46f * s;               // клетка D-pad
+        padX = 22f * s;
+        padY = h - 22f * s - cell * 3f; // верх сетки 3x3
+
+        ar = 30f * s;                  // A
+        ax = w - ar - 28f * s;
+        ay = h - ar - 28f * s;
+        br = 24f * s;                  // B
+        bx = ax - ar - br - 16f * s;
+        by = ay - ar * 0.5f;
+
+        stroke.StrokeWidth = MathF.Max(2f, 2f * s);
+        text.TextSize = 30f * s;
+    }
+
+    Btn HitTest(float x, float y)
+    {
+        // D-pad: сетка 3x3
+        int col = (int)((x - padX) / cell);
+        int row = (int)((y - padY) / cell);
+        if (col >= 0 && col <= 2 && row >= 0 && row <= 2)
+        {
+            if (col == 1 && row == 0) return Btn.Up;
+            if (col == 1 && row == 2) return Btn.Down;
+            if (col == 0 && row == 1) return Btn.Left;
+            if (col == 2 && row == 1) return Btn.Right;
+        }
+        float dxa = x - ax, dya = y - ay;
+        if (dxa * dxa + dya * dya <= ar * ar) return Btn.A;
+        float dxb = x - bx, dyb = y - by;
+        if (dxb * dxb + dyb * dyb <= br * br) return Btn.B;
+        return Btn.None;
+    }
+
+    readonly Dictionary<Btn, long> downAt = new();
+    const long MinHoldMs = 120; // короткий тап короче кадра игры — держим клавишу минимум 120 мс
+
+    void Press(int pointerId, Btn b)
+    {
+        if (b == Btn.None) return;
+        pointerBtn[pointerId] = b;
+        held.TryGetValue(b, out int n);
+        held[b] = n + 1;
+        if (n == 0)
+        {
+            downAt[b] = Android.OS.SystemClock.UptimeMillis();
+            SendKey(KeyDownMethod, KeyOf(b));
+        }
+        Invalidate();
+    }
+
+    void Release(int pointerId)
+    {
+        if (!pointerBtn.Remove(pointerId, out var b)) return;
+        held.TryGetValue(b, out int n);
+        if (n <= 1)
+        {
+            held.Remove(b);
+            if (downAt.TryGetValue(b, out long t0))
+            {
+                long elapsed = Android.OS.SystemClock.UptimeMillis() - t0;
+                if (elapsed < MinHoldMs)
+                {
+                    try { System.Threading.Thread.Sleep((int)(MinHoldMs - elapsed)); } catch { }
+                }
+                downAt.Remove(b);
+            }
+            SendKey(KeyUpMethod, KeyOf(b));
+        }
+        else held[b] = n - 1;
+        Invalidate();
+    }
+
+    void ReleaseAll()
+    {
+        foreach (var kv in new List<KeyValuePair<int, Btn>>(pointerBtn)) Release(kv.Key);
+    }
+
+    static void SendKey(MethodInfo m, Keycode k)
+    {
+        if (m == null) return;
+        try { m.Invoke(null, new object[] { k }); } catch { }
+    }
+
+    public override bool OnTouchEvent(MotionEvent e)
+    {
+        if (e == null) return true;
+        int action = (int)e.ActionMasked;
+        if (action == (int)MotionEventActions.Down || action == (int)MotionEventActions.PointerDown)
+        {
+            int idx = e.ActionIndex;
+            Press(e.GetPointerId(idx), HitTest(e.GetX(idx), e.GetY(idx)));
+        }
+        else if (action == (int)MotionEventActions.Move)
+        {
+            for (int i = 0; i < e.PointerCount; i++)
+            {
+                int id = e.GetPointerId(i);
+                var hit = HitTest(e.GetX(i), e.GetY(i));
+                pointerBtn.TryGetValue(id, out var cur);
+                if (hit != cur)
+                {
+                    Release(id);
+                    if (hit != Btn.None) Press(id, hit);
+                }
+            }
+        }
+        else if (action == (int)MotionEventActions.Up || action == (int)MotionEventActions.PointerUp)
+        {
+            Release(e.GetPointerId(e.ActionIndex));
+        }
+        else if (action == (int)MotionEventActions.Cancel)
+        {
+            ReleaseAll();
+        }
+        return true;
+    }
+
+    protected override void OnDraw(Canvas canvas)
+    {
+        base.OnDraw(canvas);
+        if (canvas == null || cell <= 0) return;
+
+        // D-pad
+        DrawDpadCell(canvas, padX + cell, padY, Btn.Up);
+        DrawDpadCell(canvas, padX, padY + cell, Btn.Left);
+        DrawDpadCell(canvas, padX + cell * 2, padY + cell, Btn.Right);
+        DrawDpadCell(canvas, padX + cell, padY + cell * 2, Btn.Down);
+
+        DrawRoundButton(canvas, ax, ay, ar, "A", Btn.A);
+        DrawRoundButton(canvas, bx, by, br, "Esc", Btn.B);
+    }
+
+    bool IsHeld(Btn b) => held.TryGetValue(b, out int n) && n > 0;
+
+    void DrawDpadCell(Canvas canvas, float x, float y, Btn b)
+    {
+        var r = new RectF(x + 2 * s, y + 2 * s, x + cell - 2 * s, y + cell - 2 * s);
+        fill.Color = IsHeld(b) ? Color.Argb(150, 255, 255, 255) : Color.Argb(55, 255, 255, 255);
+        float rad = 10f * s;
+        canvas.DrawRoundRect(r, rad, rad, fill);
+        canvas.DrawRoundRect(r, rad, rad, stroke);
+
+        // стрелка (треугольник)
+        float cx = r.CenterX(), cy = r.CenterY();
+        float t = cell * 0.22f;
+        var path = new Android.Graphics.Path();
+        switch (b)
+        {
+            case Btn.Up:
+                path.MoveTo(cx, cy - t); path.LineTo(cx + t, cy + t * 0.8f); path.LineTo(cx - t, cy + t * 0.8f); break;
+            case Btn.Down:
+                path.MoveTo(cx, cy + t); path.LineTo(cx + t, cy - t * 0.8f); path.LineTo(cx - t, cy - t * 0.8f); break;
+            case Btn.Left:
+                path.MoveTo(cx - t, cy); path.LineTo(cx + t * 0.8f, cy - t); path.LineTo(cx + t * 0.8f, cy + t); break;
+            default:
+                path.MoveTo(cx + t, cy); path.LineTo(cx - t * 0.8f, cy - t); path.LineTo(cx - t * 0.8f, cy + t); break;
+        }
+        path.Close();
+        canvas.DrawPath(path, glyph);
+    }
+
+    void DrawRoundButton(Canvas canvas, float cx, float cy, float radius, string label, Btn b)
+    {
+        fill.Color = IsHeld(b) ? Color.Argb(160, 255, 255, 255) : Color.Argb(60, 255, 255, 255);
+        canvas.DrawCircle(cx, cy, radius, fill);
+        canvas.DrawCircle(cx, cy, radius, stroke);
+
+        text.TextSize = radius * (label.Length > 1 ? 0.72f : 1.0f);
+        float baseline = cy + text.TextSize * 0.36f;
+        canvas.DrawText(label, cx, baseline, text);
+    }
+}
