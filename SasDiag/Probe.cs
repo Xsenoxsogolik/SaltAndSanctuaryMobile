@@ -236,16 +236,20 @@ static class Probe
         var fxDir = Path.Combine(dir, "Content", "fx");
         Directory.CreateDirectory(Path.Combine(fxDir, "bloom"));
         int updated = 0;
+        // AssetManager.List возвращает имена с расширением (например "main.fixed") и отдельно
+        // подпапку "bloom". В игре файлы называются без ".fixed": Content/fx/main.xnb и т.д.
         foreach (var asset in assets.List("fx") ?? Array.Empty<string>())
         {
             if (!asset.EndsWith(".fixed", StringComparison.OrdinalIgnoreCase)) continue;
-            string target = Path.Combine(fxDir, asset.Substring(0, asset.Length - ".fixed".Length));
+            string name = asset.Substring(0, asset.Length - ".fixed".Length);
+            string target = Path.Combine(fxDir, name + ".xnb");
             if (CopyIfDifferent(assets, "fx/" + asset, target)) updated++;
         }
         foreach (var asset in assets.List("fx/bloom") ?? Array.Empty<string>())
         {
             if (!asset.EndsWith(".fixed", StringComparison.OrdinalIgnoreCase)) continue;
-            string target = Path.Combine(fxDir, "bloom", asset.Substring(0, asset.Length - ".fixed".Length));
+            string name = asset.Substring(0, asset.Length - ".fixed".Length);
+            string target = Path.Combine(fxDir, "bloom", name + ".xnb");
             if (CopyIfDifferent(assets, "fx/bloom/" + asset, target)) updated++;
         }
         return updated;

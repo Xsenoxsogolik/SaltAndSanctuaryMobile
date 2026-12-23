@@ -111,6 +111,17 @@ static class GameBridge
 
     public static string LastError;
 
+    public static int GameState()
+    {
+        try
+        {
+            var gm = asm?.GetType("ProjectTower.gamestate.GameStateManager", false);
+            var v = gm?.GetField("gameState", Stat)?.GetValue(null);
+            return v is int i ? i : -1;
+        }
+        catch { return -1; }
+    }
+
     // Очередь «подтвердить» для оригинальной обработки (Player.UpdateGamepad -> keyAccept).
     public static void QueueAccept() => Set(MainPlayer(), "keyQueueAccept", true);
     public static void QueueCancel() => Set(MainPlayer(), "keyQueueCancel", true);

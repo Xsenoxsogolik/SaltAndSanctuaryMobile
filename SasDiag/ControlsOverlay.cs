@@ -19,15 +19,25 @@ public class ControlsOverlay : View
 
     public static bool KeysOk => KeyDownMethod != null && KeyUpMethod != null;
 
-    static Keycode KeyOf(Btn b) => b switch
+    // В игре движение по умолчанию привязано к W/A/S/D (InputProfile: up=W, left=A, down=S, right=D),
+    // а меню листаются стрелками. Поэтому D-pad шлёт обе клавиши сразу: стрелку и букву.
+    static readonly Keycode[] KeysUp = { Keycode.DpadUp, Keycode.W };
+    static readonly Keycode[] KeysDown = { Keycode.DpadDown, Keycode.S };
+    static readonly Keycode[] KeysLeft = { Keycode.DpadLeft, Keycode.A };
+    static readonly Keycode[] KeysRight = { Keycode.DpadRight, Keycode.D };
+    static readonly Keycode[] KeysAccept = { Keycode.Enter };
+    static readonly Keycode[] KeysCancel = { Keycode.Escape };
+    static readonly Keycode[] KeysNone = Array.Empty<Keycode>();
+
+    static Keycode[] KeysOf(Btn b) => b switch
     {
-        Btn.Up => Keycode.DpadUp,
-        Btn.Down => Keycode.DpadDown,
-        Btn.Left => Keycode.DpadLeft,
-        Btn.Right => Keycode.DpadRight,
-        Btn.A => Keycode.Enter,
-        Btn.B => Keycode.Escape,
-        _ => Keycode.Unknown,
+        Btn.Up => KeysUp,
+        Btn.Down => KeysDown,
+        Btn.Left => KeysLeft,
+        Btn.Right => KeysRight,
+        Btn.A => KeysAccept,
+        Btn.B => KeysCancel,
+        _ => KeysNone,
     };
 
     readonly Paint fill = new(PaintFlags.AntiAlias);
@@ -127,7 +137,7 @@ public class ControlsOverlay : View
         if (n == 0)
         {
             downAt[b] = Android.OS.SystemClock.UptimeMillis();
-            SendKey(KeyDownMethod, KeyOf(b));
+            foreach (var k in KeysOf(b)) SendKey(KeyDownMethod, k);
         }
         Invalidate();
     }
@@ -148,7 +158,7 @@ public class ControlsOverlay : View
                 }
                 downAt.Remove(b);
             }
-            SendKey(KeyUpMethod, KeyOf(b));
+            foreach (var k in KeysOf(b)) SendKey(KeyUpMethod, k);
         }
         else held[b] = n - 1;
         Invalidate();

@@ -58,6 +58,7 @@ public class ContextControls
     string signature = "";
     float vis, lastFrameSec;
     long blockUntil;
+    long lastDiag;
     int lastPickupCount = -1;
     readonly Queue<Notif> notifs = new();
     readonly long[] notifStart = new long[4];
@@ -296,12 +297,44 @@ public class ContextControls
             buttons.Clear();
             buttons.AddRange(list);
             pointerBtn.Clear();
-            Report.Add(ctx, "[ctx] " + (newMode == Mode.None ? "скрыто" : newMode + ": " + string.Join(" | ", list.ConvertAll(x => x.Text))));
+            Report.Add(ctx, "[ctx] " + (newMode == Mode.None ? "скрыто: " + StateSummary(p, dlg) : newMode + ": " + string.Join(" | ", list.ConvertAll(x => x.Text))));
         }
         else
         {
             levelObj = newLevel;
         }
+
+        long nowMs = SystemClock.UptimeMillis();
+        if (nowMs - lastDiag >= 4000)
+        {
+            lastDiag = nowMs;
+            Report.Add(ctx, "[ctx] diag: " + StateSummary(p, dlg) + " ready=" + GameBridge.Ready + " mode=" + mode + " btns=" + buttons.Count);
+        }
+    }
+
+    // Короткая сводка состояния для отчёта (только когда состояние изменилось).
+    static string StateSummary(object p, object dlg)
+    {
+        try
+        {
+            var c = GameBridge.PlayerCharacter(p);
+            int state = GameBridge.GetInt(c, "state");
+            var loc = GameBridge.Get(c, "loc");
+            int face = GameBridge.GetInt(c, "face");
+            int gs = GameBridge.GameState();
+            string animName = "?";
+            if (c != null) animName = GameBridge.Str(GameBridge.Get(c, "anim"), "animName") ?? "?";
+            int id = GameBridge.GetInt(p, "ID");
+            string pp = "?";
+            var prompts = GameBridge.Get(p, "prompts");
+            if (prompts != null)
+            {
+                var pt = GameBridge.Get(prompts, "promptPoint");
+                if (pt != null) pp = GameBridge.Str(pt, "X") + "," + GameBridge.Str(pt, "Y");
+            }
+            return $"playerID={id} state={state} gs={gs} loc={loc} anim={animName} face={face} promptPoint={pp}";
+        }
+        catch (Exception e) { return "summary error: " + e.Message; }
     }
 
     static string MenuItemText(object item)
