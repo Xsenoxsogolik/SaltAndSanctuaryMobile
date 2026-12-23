@@ -42,6 +42,9 @@ public class ControlsOverlay : View
     readonly Dictionary<int, Btn> pointerBtn = new();
     readonly Dictionary<Btn, int> held = new();
 
+    // Контекстное сенсорное управление (оригинальные подсказки/диалоги игры).
+    public ContextControls Ctx { get; private set; }
+
     public ControlsOverlay(Context ctx) : base(ctx)
     {
         Focusable = false;
@@ -57,6 +60,20 @@ public class ControlsOverlay : View
         text.Color = Color.Argb(240, 255, 255, 255);
         text.TextAlign = Paint.Align.Center;
         text.SetTypeface(Typeface.DefaultBold);
+
+        Ctx = new ContextControls(ctx, () => Invalidate());
+    }
+
+    protected override void OnAttachedToWindow()
+    {
+        base.OnAttachedToWindow();
+        Ctx?.Start();
+    }
+
+    protected override void OnDetachedFromWindow()
+    {
+        Ctx?.Stop();
+        base.OnDetachedFromWindow();
     }
 
     protected override void OnSizeChanged(int w, int h, int oldw, int oldh)
@@ -155,14 +172,20 @@ public class ControlsOverlay : View
         if (action == (int)MotionEventActions.Down || action == (int)MotionEventActions.PointerDown)
         {
             int idx = e.ActionIndex;
-            Press(e.GetPointerId(idx), HitTest(e.GetX(idx), e.GetY(idx)));
+            int id = e.GetPointerId(idx);
+            float x = e.GetX(idx), y = e.GetY(idx);
+            if (Ctx == null || !Ctx.TryDown(id, x, y))
+                Press(id, HitTest(x, y));
+            Invalidate();
         }
         else if (action == (int)MotionEventActions.Move)
         {
             for (int i = 0; i < e.PointerCount; i++)
             {
                 int id = e.GetPointerId(i);
-                var hit = HitTest(e.GetX(i), e.GetY(i));
+                float x = e.GetX(i), y = e.GetY(i);
+                if (Ctx != null && Ctx.TryMove(id, x, y)) continue;
+                var hit = HitTest(x, y);
                 pointerBtn.TryGetValue(id, out var cur);
                 if (hit != cur)
                 {
@@ -173,11 +196,17 @@ public class ControlsOverlay : View
         }
         else if (action == (int)MotionEventActions.Up || action == (int)MotionEventActions.PointerUp)
         {
-            Release(e.GetPointerId(e.ActionIndex));
+            int idx = e.ActionIndex;
+            int id = e.GetPointerId(idx);
+            float x = e.GetX(idx), y = e.GetY(idx);
+            if (Ctx == null || !Ctx.TryUp(id, x, y))
+                Release(id);
+            Invalidate();
         }
         else if (action == (int)MotionEventActions.Cancel)
         {
             ReleaseAll();
+            Ctx?.CancelAll();
         }
         return true;
     }
@@ -195,6 +224,8 @@ public class ControlsOverlay : View
 
         DrawRoundButton(canvas, ax, ay, ar, "A", Btn.A);
         DrawRoundButton(canvas, bx, by, br, "Esc", Btn.B);
+
+        Ctx?.Draw(canvas, Width, Height, s);
     }
 
     bool IsHeld(Btn b) => held.TryGetValue(b, out int n) && n > 0;
