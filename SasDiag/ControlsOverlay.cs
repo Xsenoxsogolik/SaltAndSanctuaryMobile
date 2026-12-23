@@ -19,15 +19,25 @@ public class ControlsOverlay : View
 
     public static bool KeysOk => KeyDownMethod != null && KeyUpMethod != null;
 
-    static Keycode KeyOf(Btn b) => b switch
+    // В игре движение по умолчанию привязано к W/A/S/D (InputProfile: up=W, left=A, down=S, right=D),
+    // а меню листаются стрелками. Поэтому D-pad шлёт обе клавиши сразу: стрелку и букву.
+    static readonly Keycode[] KeysUp = { Keycode.DpadUp, Keycode.W };
+    static readonly Keycode[] KeysDown = { Keycode.DpadDown, Keycode.S };
+    static readonly Keycode[] KeysLeft = { Keycode.DpadLeft, Keycode.A };
+    static readonly Keycode[] KeysRight = { Keycode.DpadRight, Keycode.D };
+    static readonly Keycode[] KeysAccept = { Keycode.Enter };
+    static readonly Keycode[] KeysCancel = { Keycode.Escape };
+    static readonly Keycode[] KeysNone = Array.Empty<Keycode>();
+
+    static Keycode[] KeysOf(Btn b) => b switch
     {
-        Btn.Up => Keycode.DpadUp,
-        Btn.Down => Keycode.DpadDown,
-        Btn.Left => Keycode.DpadLeft,
-        Btn.Right => Keycode.DpadRight,
-        Btn.A => Keycode.Enter,
-        Btn.B => Keycode.Escape,
-        _ => Keycode.Unknown,
+        Btn.Up => KeysUp,
+        Btn.Down => KeysDown,
+        Btn.Left => KeysLeft,
+        Btn.Right => KeysRight,
+        Btn.A => KeysAccept,
+        Btn.B => KeysCancel,
+        _ => KeysNone,
     };
 
     readonly Paint fill = new(PaintFlags.AntiAlias);
@@ -41,6 +51,9 @@ public class ControlsOverlay : View
 
     readonly Dictionary<int, Btn> pointerBtn = new();
     readonly Dictionary<Btn, int> held = new();
+
+    // Контекстное сенсорное управление (оригинальные подсказки/диалоги игры).
+    public ContextControls Ctx { get; private set; }
 
     public ControlsOverlay(Context ctx) : base(ctx)
     {
@@ -57,6 +70,21 @@ public class ControlsOverlay : View
         text.Color = Color.Argb(240, 255, 255, 255);
         text.TextAlign = Paint.Align.Center;
         text.SetTypeface(Typeface.DefaultBold);
+
+        VirtualGamepad.Init();
+        Ctx = new ContextControls(ctx, () => Invalidate());
+    }
+
+    protected override void OnAttachedToWindow()
+    {
+        base.OnAttachedToWindow();
+        Ctx?.Start();
+    }
+
+    protected override void OnDetachedFromWindow()
+    {
+        Ctx?.Stop();
+        base.OnDetachedFromWindow();
     }
 
     protected override void OnSizeChanged(int w, int h, int oldw, int oldh)
@@ -101,6 +129,25 @@ public class ControlsOverlay : View
     readonly Dictionary<Btn, long> downAt = new();
     const long MinHoldMs = 120; // короткий тап короче кадра игры — держим клавишу минимум 120 мс
 
+    // Синхронизация виртуального геймпада с текущими нажатиями оверлея.
+    void SyncPad()
+    {
+        Microsoft.Xna.Framework.Input.Buttons b = 0;
+        if (IsHeld(Btn.Up)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadUp;
+        if (IsHeld(Btn.Down)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadDown;
+        if (IsHeld(Btn.Left)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadLeft;
+        if (IsHeld(Btn.Right)) b |= Microsoft.Xna.Framework.Input.Buttons.DPadRight;
+        if (IsHeld(Btn.A)) b |= Microsoft.Xna.Framework.Input.Buttons.A;
+        if (IsHeld(Btn.B)) b |= Microsoft.Xna.Framework.Input.Buttons.B;
+        VirtualGamepad.SetButtons(b);
+        var stick = Microsoft.Xna.Framework.Vector2.Zero;
+        if (IsHeld(Btn.Left)) stick.X = -1f;
+        if (IsHeld(Btn.Right)) stick.X = 1f;
+        if (IsHeld(Btn.Up)) stick.Y = 1f;
+        if (IsHeld(Btn.Down)) stick.Y = -1f;
+        VirtualGamepad.SetLeftStick(stick);
+    }
+
     void Press(int pointerId, Btn b)
     {
         if (b == Btn.None) return;
@@ -110,8 +157,9 @@ public class ControlsOverlay : View
         if (n == 0)
         {
             downAt[b] = Android.OS.SystemClock.UptimeMillis();
-            SendKey(KeyDownMethod, KeyOf(b));
+            foreach (var k in KeysOf(b)) SendKey(KeyDownMethod, k);
         }
+        SyncPad();
         Invalidate();
     }
 
@@ -131,9 +179,10 @@ public class ControlsOverlay : View
                 }
                 downAt.Remove(b);
             }
-            SendKey(KeyUpMethod, KeyOf(b));
+            foreach (var k in KeysOf(b)) SendKey(KeyUpMethod, k);
         }
         else held[b] = n - 1;
+        SyncPad();
         Invalidate();
     }
 
@@ -155,14 +204,20 @@ public class ControlsOverlay : View
         if (action == (int)MotionEventActions.Down || action == (int)MotionEventActions.PointerDown)
         {
             int idx = e.ActionIndex;
-            Press(e.GetPointerId(idx), HitTest(e.GetX(idx), e.GetY(idx)));
+            int id = e.GetPointerId(idx);
+            float x = e.GetX(idx), y = e.GetY(idx);
+            if (Ctx == null || !Ctx.TryDown(id, x, y))
+                Press(id, HitTest(x, y));
+            Invalidate();
         }
         else if (action == (int)MotionEventActions.Move)
         {
             for (int i = 0; i < e.PointerCount; i++)
             {
                 int id = e.GetPointerId(i);
-                var hit = HitTest(e.GetX(i), e.GetY(i));
+                float x = e.GetX(i), y = e.GetY(i);
+                if (Ctx != null && Ctx.TryMove(id, x, y)) continue;
+                var hit = HitTest(x, y);
                 pointerBtn.TryGetValue(id, out var cur);
                 if (hit != cur)
                 {
@@ -173,11 +228,17 @@ public class ControlsOverlay : View
         }
         else if (action == (int)MotionEventActions.Up || action == (int)MotionEventActions.PointerUp)
         {
-            Release(e.GetPointerId(e.ActionIndex));
+            int idx = e.ActionIndex;
+            int id = e.GetPointerId(idx);
+            float x = e.GetX(idx), y = e.GetY(idx);
+            if (Ctx == null || !Ctx.TryUp(id, x, y))
+                Release(id);
+            Invalidate();
         }
         else if (action == (int)MotionEventActions.Cancel)
         {
             ReleaseAll();
+            Ctx?.CancelAll();
         }
         return true;
     }
@@ -195,6 +256,8 @@ public class ControlsOverlay : View
 
         DrawRoundButton(canvas, ax, ay, ar, "A", Btn.A);
         DrawRoundButton(canvas, bx, by, br, "Esc", Btn.B);
+
+        Ctx?.Draw(canvas, Width, Height, s);
     }
 
     bool IsHeld(Btn b) => held.TryGetValue(b, out int n) && n > 0;

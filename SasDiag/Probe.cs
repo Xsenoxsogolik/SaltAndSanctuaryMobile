@@ -33,6 +33,18 @@ static class Probe
             Log(dir);
             return;
         }
+        // ВАЖНО: оригинальные PC-XNB эффектов (Content/fx) не грузятся в MonoGame Android
+        // («This MGFX effect is for an older release of MonoGame and needs to be rebuilt»).
+        // Подменяем Content/fx и Content/fx/bloom на пересобранные под OpenGL из ассетов APK.
+        try
+        {
+            int fxFixed = ApplyFxFix(ctx, dir);
+            Log(fxFixed > 0
+                ? $"fx-фикс: обновлено {fxFixed} файлов Content/fx (OpenGL-версии из APK)"
+                : "fx-фикс: файлы Content/fx уже актуальны");
+        }
+        catch (Exception e) { Log("fx-фикс: ошибка " + e.GetType().Name + ": " + e.Message); }
+
         var bytes = File.ReadAllBytes(exe);
         var hash = Convert.ToHexString(SHA256.HashData(bytes));
         var mg = typeof(Game).Assembly;
@@ -213,5 +225,57 @@ static class Probe
 
         var after = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(exe)));
         Log("salt.exe не изменён: " + (after == hash));
+    }
+
+    // Копирует из APK (assets/fx) в Content/fx игры все XNB с именами <файл>.fixed:
+    // в APK контейнера лежат main.fixed (верх Content/fx) и bloom/BloomExtract.fixed и т.д.
+    // Ничего не удаляет: заменяет только одноимённые .xnb, если содержимое отличается.
+    static int ApplyFxFix(ProbeActivity ctx, string dir)
+    {
+        var assets = ctx.Assets;
+        var fxDir = Path.Combine(dir, "Content", "fx");
+        Directory.CreateDirectory(Path.Combine(fxDir, "bloom"));
+        int updated = 0;
+        // AssetManager.List возвращает имена с расширением (например "main.fixed") и отдельно
+        // подпапку "bloom". В игре файлы называются без ".fixed": Content/fx/main.xnb и т.д.
+        foreach (var asset in assets.List("fx") ?? Array.Empty<string>())
+        {
+            if (!asset.EndsWith(".fixed", StringComparison.OrdinalIgnoreCase)) continue;
+            string name = asset.Substring(0, asset.Length - ".fixed".Length);
+            string target = Path.Combine(fxDir, name + ".xnb");
+            if (CopyIfDifferent(assets, "fx/" + asset, target)) updated++;
+        }
+        foreach (var asset in assets.List("fx/bloom") ?? Array.Empty<string>())
+        {
+            if (!asset.EndsWith(".fixed", StringComparison.OrdinalIgnoreCase)) continue;
+            string name = asset.Substring(0, asset.Length - ".fixed".Length);
+            string target = Path.Combine(fxDir, "bloom", name + ".xnb");
+            if (CopyIfDifferent(assets, "fx/bloom/" + asset, target)) updated++;
+        }
+        return updated;
+    }
+
+    static bool CopyIfDifferent(Android.Content.Res.AssetManager assets, string asset, string target)
+    {
+        try
+        {
+            using var src = assets.Open(asset);
+            using var ms = new MemoryStream();
+            src.CopyTo(ms);
+            var data = ms.ToArray();
+            if (File.Exists(target))
+            {
+                var old = File.ReadAllBytes(target);
+                if (old.Length == data.Length)
+                {
+                    bool same = true;
+                    for (int i = 0; i < data.Length; i++) if (old[i] != data[i]) { same = false; break; }
+                    if (same) return false;
+                }
+            }
+            File.WriteAllBytes(target, data);
+            return true;
+        }
+        catch { return false; }
     }
 }
