@@ -16,8 +16,17 @@ their own purchased copy of the game.
   - `ControlsOverlay.cs` — on-screen touch controls (D-pad, A = Enter, Esc) feeding MonoGame keyboard.
   - `FsContentProvider.cs` — file-based `ContentManager` provider (game data from `files/input`).
   - `Report.cs` — paths + report writer.
+  - `GameBridge.cs`, `ContextControls.cs` — contextual touch controls: reads the original
+    `PlayerPrompts` / `PlayerDialog` / dialog-menu state via reflection, shows an action button
+    (or a list / Yes-No / Continue buttons for dialogs), performs the original
+    `CharCols.CheckInteraction`, pickup notifications from `Player.pickup`.
+  - `Assets/context/*.png` — contextual UI art (from the user's UI asset pack).
   - `Properties/AndroidManifest.xml` — adds `<queries>` so Android 11+ lets the app open the
     system folder picker (`ACTION_OPEN_DOCUMENT_TREE`) and save dialog (`ACTION_CREATE_DOCUMENT`).
+  - `Assets/fx/*.fixed`, `Assets/fx/bloom/*.fixed` — OpenGL-recompiled effects. On start the app
+    copies them over `Content/fx/*.xnb` (and `fx/bloom/*.xnb`) in the game data dir, because the
+    original PC XNB effects fail in MonoGame Android with "This MGFX effect is for an older
+    release of MonoGame and needs to be rebuilt".
 - `SasDiag.zip` — the same `SasDiag/` sources packed for the GitHub Actions workflow.
 - `.github/workflows/sas-diag.yml` — builds the diagnostic APK from `SasDiag.zip` (Release, arm64).
 - `.github/workflows/build-android-arm64.yml` — early Stage 0 runtime probe (kept for history).
