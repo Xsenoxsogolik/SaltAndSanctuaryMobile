@@ -68,11 +68,21 @@ public class ContextControls
 
     public bool DialogActive { get; private set; }
     public bool MenuActive { get; private set; }
+    public int GameState { get; private set; } = -1;
     bool interactionKeepControls;
     public string QuickHud { get; private set; } = "";
-    // Взаимодействие/диалог/подтверждение — обычный боевой оверлей скрыт, касания идут только сюда.
-    // Исключение: у алтаря/святилища (prompt[3]) управление остаётся активным.
-    public bool HidesGameplay => DialogActive || (mode == Mode.Interaction && !interactionKeepControls) || mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
+    // Загрузка (gameState=3) и кредиты (4): оверлей полностью скрыт.
+    public bool IsLoading => GameState < 0 || GameState == 3 || GameState == 4;
+    // Титульный экран/меню (0, 2) и игровые меню (включая skill tree/hijackUpdate):
+    // только стик + A (подтвердить) + B (назад).
+    public bool IsMenuNav => !IsLoading && (GameState == 0 || GameState == 2 || (GameState == 1 && MenuActive));
+    // Interaction (Issue #20): джойстик остаётся доступным, боевые кнопки скрыты,
+    // контекстная кнопка взаимодействия рисуется отдельно.
+    public bool IsInteraction => mode == Mode.Interaction;
+    public bool HidesCombat => mode == Mode.Interaction || mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
+    // Dialogue/Confirmation: движение и бой заблокированы; при отсутствии своих кнопок
+    // диалоговое меню переходит в режим IsMenuNav.
+    public bool HidesGameplay => mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
 
     public ContextControls(Context c, Action invalidateCb)
     {
@@ -233,6 +243,8 @@ public class ContextControls
         try { GfxToggle.Tick(ctx); } catch { }
         if (!musicTried) { musicTried = true; MusicFix.Attach(ctx); MusicFix.Init(Report.Input(ctx)); }
         if (VirtualGamepad.Ready) VirtualGamepad.BindToPlayer();
+        int gs = GameBridge.Ready ? GameBridge.GameState() : -1;
+        GameState = gs;
         var p = GameBridge.MainPlayer();
         if (p == null || !GameBridge.Ready)
         {
@@ -250,9 +262,9 @@ public class ContextControls
         var dlg = GameBridge.Get(p, "dialog");
         bool dialogActive = GameBridge.GetBool(dlg, "active");
         DialogActive = dialogActive;
-        int gs = GameBridge.GameState();
         var menuMgr = GameBridge.Get(p, "menuMgr");
-        MenuActive = invOpen || GameBridge.GetBool(menuMgr, "active") || (gs >= 0 && gs != 1);
+        var dlgMenuMgr = dlg != null ? GameBridge.Get(dlg, "menuMgr") : null;
+        MenuActive = invOpen || GameBridge.GetBool(menuMgr, "active") || GameBridge.GetBool(dlgMenuMgr, "active") || (gs >= 0 && gs != 1);
         try { QuickHud = GameBridge.QuickHudText(); } catch { QuickHud = ""; }
 
         var newMode = Mode.None;
@@ -310,8 +322,10 @@ public class ContextControls
                 {
                     var pr = arr.GetValue(i);
                     if (!GameBridge.GetBool(pr, "active")) continue;
-                    if (i == 3) keepControlsInInteraction = true; // алтарь/святилище: не выключать боевое управление
                     int msgIdx = GameBridge.GetInt(pr, "msgIdx");
+                    // Святилище (prompt[3]) и алтарь (prompt[4], msgIdx=4 «Молиться у алтаря»):
+                    // не выключать боевое управление.
+                    if (i == 3 || (i == 4 && msgIdx == 4)) keepControlsInInteraction = true;
                     string ru = RuLabel(i, msgIdx);
                     string orig = "";
                     if (GameBridge.Get(pr, "msg") is StringBuilder[] msgs && msgIdx >= 0 && msgIdx < msgs.Length && msgs[msgIdx] != null)

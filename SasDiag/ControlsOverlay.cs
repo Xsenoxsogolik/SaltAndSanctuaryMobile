@@ -79,6 +79,7 @@ public class ControlsOverlay : View
     float qnx, qny;
     float wx, wy, wr;
     bool wasHidden;
+    bool wasInteraction;
     bool wasGamepad;
 
     readonly Dictionary<int, PadBtn> pointerBtn = new();
@@ -176,7 +177,7 @@ public class ControlsOverlay : View
 
     PadBtn HitTest(float x, float y)
     {
-        if (Ctx != null && Ctx.MenuActive)
+        if (Ctx != null && Ctx.IsMenuNav)
         {
             if (InCircle(x, y, jx, jy, jr * 1.2f)) return PadBtn.Jump;   // A
             if (InCircle(x, y, px, py, pr * 1.2f)) return PadBtn.Cancel; // B
@@ -309,15 +310,26 @@ public class ControlsOverlay : View
         Invalidate();
     }
 
-    void ReleaseAll()
+    void ReleaseButtons()
     {
         foreach (var kv in new List<KeyValuePair<int, PadBtn>>(pointerBtn)) Release(kv.Key);
+    }
+
+    void ReleaseAll()
+    {
+        ReleaseButtons();
         ReleaseStick();
     }
 
     public override bool OnTouchEvent(MotionEvent e)
     {
         if (e == null) return true;
+        if (Ctx != null && Ctx.IsLoading)
+        {
+            Ctx.CancelAll();
+            ReleaseAll();
+            return true;
+        }
         if (GamepadWatcher.HasGamepad)
         {
             Ctx?.CancelAll();
@@ -366,7 +378,7 @@ public class ControlsOverlay : View
                 stickPointer = id;
                 UpdateStick(x, y);
             }
-            else
+            else if (Ctx == null || !Ctx.HidesCombat)
             {
                 Press(id, HitTest(x, y));
             }
@@ -435,23 +447,39 @@ public class ControlsOverlay : View
             Report.Add(ctx, "[pad] физический геймпад отключён — возвращено сенсорное управление");
         }
 
+        bool loading = Ctx != null && Ctx.IsLoading;
         bool hidden = Ctx != null && Ctx.HidesGameplay;
-        bool menuOnly = Ctx != null && Ctx.MenuActive && !hidden;
-        bool restricted = hidden || menuOnly;
+        bool interaction = !loading && !hidden && Ctx != null && Ctx.IsInteraction;
+        if (interaction && !wasInteraction)
+        {
+            ReleaseButtons();
+            Ctx?.CancelAll();
+        }
+        wasInteraction = interaction;
+        bool menuOnly = !loading && Ctx != null && !hidden && !interaction && Ctx.IsMenuNav;
+        bool restricted = loading || hidden || menuOnly;
         if (restricted != wasHidden)
         {
             wasHidden = restricted;
             if (restricted) ReleaseAll();
             Ctx?.CancelAll();
         }
+        if (loading) return;
         if (hidden)
         {
             Ctx?.Draw(canvas, Width, Height, s);
             return;
         }
+        if (interaction)
+        {
+            // Interaction: джойстик остаётся, боевые кнопки скрыты, контекстные кнопки рисует Ctx.
+            DrawStick(canvas);
+            Ctx?.Draw(canvas, Width, Height, s);
+            return;
+        }
         if (menuOnly)
         {
-            // Состояние Menu: только стик для навигации и A/B (подтвердить/назад).
+            // Титульный экран, главное меню или игровое меню: только стик и A/B (подтвердить/назад).
             DrawStick(canvas);
             DrawIcon(canvas, bmpJump, jx, jy, jr, PadBtn.Jump, "A");
             DrawIcon(canvas, bmpCancel, px, py, pr, PadBtn.Cancel, "B");
