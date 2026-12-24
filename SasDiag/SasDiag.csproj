@@ -6,8 +6,8 @@
     <Nullable>disable</Nullable>
     <ApplicationId>com.Imasoda.SasMobile</ApplicationId>
     <ApplicationTitle>Salt and Sanctuary</ApplicationTitle>
-    <ApplicationVersion>12</ApplicationVersion>
-    <ApplicationDisplayVersion>0.12</ApplicationDisplayVersion>
+    <ApplicationVersion>13</ApplicationVersion>
+    <ApplicationDisplayVersion>0.13</ApplicationDisplayVersion>
     <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
     <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
     <UseMonoRuntime>true</UseMonoRuntime>

@@ -69,9 +69,11 @@ public class ContextControls
 
     public bool DialogActive { get; private set; }
     public bool MenuActive { get; private set; }
+    bool interactionKeepControls;
     public string QuickHud { get; private set; } = "";
     // Взаимодействие/диалог/подтверждение — обычный боевой оверлей скрыт, касания идут только сюда.
-    public bool HidesGameplay => DialogActive || mode == Mode.Interaction || mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
+    // Исключение: у алтаря/святилища (prompt[3]) управление остаётся активным.
+    public bool HidesGameplay => DialogActive || (mode == Mode.Interaction && !interactionKeepControls) || mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
 
     public ContextControls(Context c, Action invalidateCb)
     {
@@ -275,6 +277,7 @@ public class ContextControls
         var newMode = Mode.None;
         var list = new List<CtxBtn>();
         object newLevel = null;
+        bool keepControlsInInteraction = false;
 
         if (dialogActive && dlg != null)
         {
@@ -326,6 +329,7 @@ public class ContextControls
                 {
                     var pr = arr.GetValue(i);
                     if (!GameBridge.GetBool(pr, "active")) continue;
+                    if (i == 3) keepControlsInInteraction = true; // алтарь/святилище: не выключать боевое управление
                     int msgIdx = GameBridge.GetInt(pr, "msgIdx");
                     string ru = RuLabel(i, msgIdx);
                     string orig = "";
@@ -339,6 +343,7 @@ public class ContextControls
             }
             if (list.Count > 0) newMode = Mode.Interaction;
         }
+        interactionKeepControls = newMode == Mode.Interaction && keepControlsInInteraction;
 
         // сигнатура для лога переходов и сброса нажатий
         var sb = new StringBuilder();
