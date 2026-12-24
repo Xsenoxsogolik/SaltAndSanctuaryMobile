@@ -1,0 +1,152 @@
+{
+ "only_204_castle": {
+  "mean": 15.1,
+  "bright60": 0.0817,
+  "size": 148828
+ },
+ "only_206_cave": {
+  "mean": 15.1,
+  "bright60": 0.0816,
+  "size": 147452
+ },
+ "only_234_dome": {
+  "mean": 15.1,
+  "bright60": 0.0816,
+  "size": 148818
+ },
+ "only_238_dungeon": {
+  "mean": 15.1,
+  "bright60": 0.0815,
+  "size": 148920
+ },
+ "only_240_entities": {
+  "mean": 15.1,
+  "bright60": 0.0815,
+  "size": 147319
+ },
+ "only_263_forest": {
+  "mean": 22.2,
+  "bright60": 0.1347,
+  "size": 178210
+ },
+ "only_309_glows": {
+  "mean": 18.8,
+  "bright60": 0.0969,
+  "size": 163330
+ },
+ "only_437_lab": {
+  "mean": 15.2,
+  "bright60": 0.0816,
+  "size": 149872
+ },
+ "only_464_ocean": {
+  "mean": 15.1,
+  "bright60": 0.0816,
+  "size": 147629
+ },
+ "only_479_ruins": {
+  "mean": 15.1,
+  "bright60": 0.0816,
+  "size": 149250
+ },
+ "only_519_ship": {
+  "mean": 15.1,
+  "bright60": 0.0816,
+  "size": 149387
+ },
+ "only_541_smashables": {
+  "mean": 15.1,
+  "bright60": 0.0816,
+  "size": 148307
+ },
+ "only_567_swamp": {
+  "mean": 15.1,
+  "bright60": 0.0816,
+  "size": 148232
+ },
+ "only_596_tomb": {
+  "mean": 15.1,
+  "bright60": 0.0816,
+  "size": 147821
+ },
+ "only_607_village": {
+  "mean": 15.2,
+  "bright60": 0.0815,
+  "size": 150296
+ },
+ "hide_204_castle": {
+  "mean": 26.3,
+  "bright60": 0.1476,
+  "size": 186655
+ },
+ "hide_206_cave": {
+  "mean": 26.0,
+  "bright60": 0.1501,
+  "size": 185941
+ },
+ "hide_234_dome": {
+  "mean": 25.7,
+  "bright60": 0.1501,
+  "size": 185542
+ },
+ "hide_238_dungeon": {
+  "mean": 26.5,
+  "bright60": 0.1466,
+  "size": 188382
+ },
+ "hide_240_entities": {
+  "mean": 25.9,
+  "bright60": 0.1546,
+  "size": 186479
+ },
+ "hide_263_forest": {
+  "mean": 18.8,
+  "bright60": 0.0881,
+  "size": 163290
+ },
+ "hide_309_glows": {
+  "mean": 22.2,
+  "bright60": 0.1348,
+  "size": 175314
+ },
+ "hide_437_lab": {
+  "mean": 26.0,
+  "bright60": 0.1489,
+  "size": 186721
+ },
+ "hide_464_ocean": {
+  "mean": 26.3,
+  "bright60": 0.1501,
+  "size": 188591
+ },
+ "hide_479_ruins": {
+  "mean": 25.8,
+  "bright60": 0.1512,
+  "size": 187056
+ },
+ "hide_519_ship": {
+  "mean": 26.3,
+  "bright60": 0.1457,
+  "size": 187791
+ },
+ "hide_541_smashables": {
+  "mean": 25.9,
+  "bright60": 0.1547,
+  "size": 186126
+ },
+ "hide_567_swamp": {
+  "mean": 25.9,
+  "bright60": 0.1458,
+  "size": 186674
+ },
+ "hide_596_tomb": {
+  "mean": 26.1,
+  "bright60": 0.1542,
+  "size": 188945
+ },
+ "hide_607_village": {
+  "mean": 26.1,
+  "bright60": 0.1481,
+  "size": 185374
+ }
+}
