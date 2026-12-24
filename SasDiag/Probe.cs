@@ -69,8 +69,9 @@ static class Probe
         Log($"CorFlags: {pe.PEHeaders.CorHeader.Flags}; Machine: {pe.PEHeaders.CoffHeader.Machine}");
 
         Log("\n-- 1. Загрузка salt.exe --");
+        var loadBytes = Test7Fix.PatchAssembly(bytes, Log);
         Assembly game;
-        try { game = AssemblyLoadContext.Default.LoadFromStream(new MemoryStream(bytes)); Log("PASS " + game.FullName); }
+        try { game = AssemblyLoadContext.Default.LoadFromStream(new MemoryStream(loadBytes)); Log("PASS " + game.FullName); }
         catch (Exception e) { Log("FAIL " + e); return; }
 
         Log("\n-- 2. Зависимости --");

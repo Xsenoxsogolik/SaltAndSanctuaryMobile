@@ -58,6 +58,70 @@ public static class TestD
         Interlocked.Exchange(ref captureRequested, 1);
     }
 
+    public static void ReportDiag(string s)
+    {
+        Log(s);
+        try { Report.Add(ctx, s); } catch { }
+        try { Android.Util.Log.Info("SasMobile:probe", s); } catch { }
+    }
+
+    static string DescribeEffect(Effect e)
+    {
+        if (e == null) return "null";
+        var names = new List<string>();
+        try { foreach (var p in e.Parameters) names.Add(p.Name); } catch { }
+        return e.Name + " params=[" + string.Join(",", names) + "]";
+    }
+
+    // Test 7 (issue #7): подробный лог исключения отрисовки + обязательный rethrow в DiagGame1.Draw.
+    public static void LogDrawException(Exception ex)
+    {
+        try
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("=== DRAW EXCEPTION " + DateTime.UtcNow.ToString("o") + " ===");
+            sb.AppendLine(ex.ToString());
+            try
+            {
+                var tDbg = T("DebugMgr");
+                var simple = StaticField(tDbg, "simpleDraw");
+                var gs = GameBridge.GameState();
+                var p = GameBridge.MainPlayer();
+                var c = GameBridge.PlayerCharacter(p);
+                var cam = p != null ? GameBridge.Get(p, "camMgr") : null;
+                sb.AppendLine("[state] gameState=" + gs + " simpleDraw=" + simple + " player=" + (p != null)
+                    + " loc=" + GameBridge.Get(c, "loc") + " anim=" + GameBridge.Str(GameBridge.Get(c, "anim"), "animName")
+                    + " charState=" + GameBridge.Get(c, "state"));
+                sb.AppendLine("[state] cam curLayer=" + GameBridge.Get(cam, "curLayer")
+                    + " prevLayer=" + GameBridge.Get(cam, "prevLayer")
+                    + " layerTransitionFrame=" + GameBridge.Get(cam, "layerTransitionFrame")
+                    + " indoors=" + GameBridge.Get(cam, "indoors") + " scroll=" + GameBridge.Get(cam, "scroll"));
+                var gd = T("GameDraw");
+                var det = StaticField(gd, "detailBloomTintEffect") as Effect;
+                sb.AppendLine("[effect] GameDraw.detailBloomTintEffect=" + DescribeEffect(det));
+                var pma = StaticField(gd, "pmaEffect") as Effect;
+                sb.AppendLine("[effect] GameDraw.pmaEffect=" + DescribeEffect(pma));
+                var map = StaticField(T("MapMgr"), "map");
+                sb.AppendLine("[map] MapMgr.map=" + (map != null));
+                if (map != null)
+                {
+                    var layers = GameBridge.Get(map, "layer") as Array;
+                    sb.AppendLine("[map] layers=" + (layers?.Length ?? -1));
+                    var mapDraw = GameBridge.Get(map, "mapDraw");
+                    sb.AppendLine("[map] mapDraw=" + (mapDraw != null)
+                        + " totalNoParchmentSegs=" + GameBridge.Get(mapDraw, "totalNoParchmentSegs")
+                        + " additive=" + GameBridge.Get(mapDraw, "additive"));
+                }
+            }
+            catch (Exception e2) { sb.AppendLine("[state] error: " + e2.GetType().Name + ": " + e2.Message); }
+            var s = sb.ToString();
+            Log(s);
+            try { Report.Add(ctx, s); } catch { }
+            try { Android.Util.Log.Error("SasMobile:probe", s); } catch { }
+        }
+        catch { }
+    }
+
     // Test E, этап 1: по запросу из GfxToggle (UI-поток) подменяет на GL-потоке
     // ТОЛЬКО поле GameDraw.detailBloomTintEffect диагностическим Effect fx/teste_compat.
     public static void RequestCompat(bool on)
@@ -126,9 +190,17 @@ public static class TestD
             ilc.Emit(OpCodes.Ret);
             var draw = tb.DefineMethod("Draw", MethodAttributes.Family | MethodAttributes.Virtual | MethodAttributes.HideBySig, typeof(void), new[] { typeof(GameTime) });
             var il = draw.GetILGenerator();
+            var tryEnd = il.DefineLabel();
+            il.BeginExceptionBlock();
             il.Emit(OpCodes.Ldarg_0);
             il.Emit(OpCodes.Ldarg_1);
             il.Emit(OpCodes.Call, baseDraw);
+            il.Emit(OpCodes.Leave, tryEnd);
+            il.BeginCatchBlock(typeof(Exception));
+            il.Emit(OpCodes.Call, typeof(TestD).GetMethod(nameof(LogDrawException), BindingFlags.Public | BindingFlags.Static));
+            il.Emit(OpCodes.Rethrow);
+            il.EndExceptionBlock();
+            il.MarkLabel(tryEnd);
             il.Emit(OpCodes.Call, typeof(TestD).GetMethod(nameof(AfterDraw), BindingFlags.Public | BindingFlags.Static));
             il.Emit(OpCodes.Ret);
             tb.DefineMethodOverride(draw, baseDraw);
