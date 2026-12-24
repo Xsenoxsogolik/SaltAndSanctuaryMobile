@@ -70,6 +70,8 @@ static bool segDumpPending, l5DumpPending;
             }
             if (tMapMgr == null) return;
 
+            RenderFix.Tick(ctx);
+
             if ((DateTime.UtcNow - lastFileRead).TotalMilliseconds >= 300)
             {
                 lastFileRead = DateTime.UtcNow;
