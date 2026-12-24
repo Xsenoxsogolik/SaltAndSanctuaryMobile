@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Reflection;
+using System.Text;
 using Android.Content;
 using Android.Graphics;
 using Android.Views;
@@ -81,6 +83,12 @@ public class ControlsOverlay : View
     bool wasHidden;
     bool wasInteraction;
     bool wasGamepad;
+    bool editMode;
+    string dragKey;
+    float dragDx, dragDy;
+    float editX, editY, editR;
+    static readonly string[] LayoutKeys = { "stick", "light", "heavy", "dodge", "block", "jump", "heal", "inventory", "cancel", "quickPrev", "quickNext", "twoHand" };
+    readonly Dictionary<string, Vector2> savedLayout = new();
 
     readonly Dictionary<int, PadBtn> pointerBtn = new();
     readonly Dictionary<PadBtn, int> held = new();
@@ -119,6 +127,7 @@ public class ControlsOverlay : View
 
         VirtualGamepad.Init();
         Ctx = new ContextControls(ctx, () => Invalidate());
+        LoadLayout();
     }
 
     static Bitmap Load(Context ctx, string name)
@@ -129,6 +138,194 @@ public class ControlsOverlay : View
             return BitmapFactory.DecodeStream(st);
         }
         catch { return null; }
+    }
+
+    void LoadLayout()
+    {
+        try
+        {
+            var prefs = ctx.GetSharedPreferences("pad_layout", FileCreationMode.Private);
+            string raw = prefs.GetString("layout_v1", null);
+            if (string.IsNullOrEmpty(raw)) return;
+            foreach (var part in raw.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                int eq = part.IndexOf('=');
+                int cm = eq > 0 ? part.IndexOf(',', eq + 1) : -1;
+                if (eq <= 0 || cm < 0) continue;
+                if (float.TryParse(part.Substring(eq + 1, cm - eq - 1), NumberStyles.Float, CultureInfo.InvariantCulture, out float nx)
+                    && float.TryParse(part.Substring(cm + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out float ny))
+                    savedLayout[part.Substring(0, eq)] = new Vector2(nx, ny);
+            }
+        }
+        catch { }
+    }
+
+    void SaveLayout()
+    {
+        try
+        {
+            var sb = new StringBuilder();
+            float w = Math.Max(1, Width), h = Math.Max(1, Height);
+            foreach (var k in LayoutKeys)
+            {
+                if (!TryGetPosition(k, out float x, out float y)) continue;
+                if (sb.Length > 0) sb.Append(';');
+                sb.Append(k).Append('=')
+                  .Append((x / w).ToString("R", CultureInfo.InvariantCulture)).Append(',')
+                  .Append((y / h).ToString("R", CultureInfo.InvariantCulture));
+            }
+            ctx.GetSharedPreferences("pad_layout", FileCreationMode.Private).Edit()
+                .PutString("layout_v1", sb.ToString()).Apply();
+        }
+        catch { }
+    }
+
+    float RadiusOf(string k) => k switch
+    {
+        "stick" => sr,
+        "light" => lr,
+        "heavy" => hr,
+        "dodge" => dr,
+        "block" => br,
+        "jump" => jr,
+        "heal" => er,
+        "inventory" => ir,
+        "cancel" => pr,
+        "quickPrev" => qpr,
+        "quickNext" => qpr,
+        "twoHand" => wr,
+        _ => 18f * s
+    };
+
+    bool TryGetPosition(string k, out float x, out float y)
+    {
+        switch (k)
+        {
+            case "stick": x = sx; y = sy; return true;
+            case "light": x = lx; y = ly; return true;
+            case "heavy": x = hx; y = hy; return true;
+            case "dodge": x = dx; y = dy; return true;
+            case "block": x = bx; y = by; return true;
+            case "jump": x = jx; y = jy; return true;
+            case "heal": x = ex; y = ey; return true;
+            case "inventory": x = ix; y = iy; return true;
+            case "cancel": x = px; y = py; return true;
+            case "quickPrev": x = qpx; y = qpy; return true;
+            case "quickNext": x = qnx; y = qny; return true;
+            case "twoHand": x = wx; y = wy; return true;
+        }
+        x = 0f; y = 0f; return false;
+    }
+
+    void SetPosition(string k, float x, float y)
+    {
+        switch (k)
+        {
+            case "stick": sx = x; sy = y; break;
+            case "light": lx = x; ly = y; break;
+            case "heavy": hx = x; hy = y; break;
+            case "dodge": dx = x; dy = y; break;
+            case "block": bx = x; by = y; break;
+            case "jump": jx = x; jy = y; break;
+            case "heal": ex = x; ey = y; break;
+            case "inventory": ix = x; iy = y; break;
+            case "cancel": px = x; py = y; break;
+            case "quickPrev": qpx = x; qpy = y; break;
+            case "quickNext": qnx = x; qny = y; break;
+            case "twoHand": wx = x; wy = y; break;
+        }
+    }
+
+    Vector2 ClampPos(string k, float x, float y)
+    {
+        float r = RadiusOf(k) + 4f * s;
+        return new Vector2(
+            Math.Clamp(x, r, Math.Max(r, Width - r)),
+            Math.Clamp(y, r, Math.Max(r, Height - r)));
+    }
+
+    string HitLayout(float x, float y)
+    {
+        for (int i = LayoutKeys.Length - 1; i >= 0; i--)
+        {
+            string k = LayoutKeys[i];
+            if (!TryGetPosition(k, out float cx, out float cy)) continue;
+            if (InCircle(x, y, cx, cy, RadiusOf(k) * (k == "stick" ? 1.32f : 1.25f))) return k;
+        }
+        return null;
+    }
+
+    float ResetLeft => editX + editR * 2.3f;
+    float ResetRight => ResetLeft + 78f * s;
+    float ResetTop => editY - editR * 0.82f;
+    float ResetBottom => editY + editR * 0.82f;
+
+    bool HitEditButton(float x, float y) => InCircle(x, y, editX, editY, editR * 1.35f);
+    bool HitResetButton(float x, float y) => x >= ResetLeft && x <= ResetRight && y >= ResetTop && y <= ResetBottom;
+
+    void EnterEditMode()
+    {
+        editMode = true;
+        dragKey = null;
+        ReleaseAll();
+        Ctx?.CancelAll();
+        Invalidate();
+    }
+
+    void ExitEditMode()
+    {
+        editMode = false;
+        dragKey = null;
+        SaveLayout();
+        Invalidate();
+    }
+
+    void ResetLayout()
+    {
+        savedLayout.Clear();
+        try { ctx.GetSharedPreferences("pad_layout", FileCreationMode.Private).Edit().Remove("layout_v1").Apply(); } catch { }
+        editMode = false;
+        dragKey = null;
+        OnSizeChanged(Width, Height, Width, Height);
+        Invalidate();
+    }
+
+    void HandleEditTouch(MotionEvent e)
+    {
+        int action = (int)e.ActionMasked;
+        if (action == (int)MotionEventActions.Down || action == (int)MotionEventActions.PointerDown)
+        {
+            int idx = e.ActionIndex;
+            float x = e.GetX(idx), y = e.GetY(idx);
+            if (HitEditButton(x, y)) { ExitEditMode(); return; }
+            if (HitResetButton(x, y)) { ResetLayout(); return; }
+            string k = HitLayout(x, y);
+            if (k != null && TryGetPosition(k, out float cx, out float cy))
+            {
+                dragKey = k;
+                dragDx = cx - x;
+                dragDy = cy - y;
+            }
+        }
+        else if (action == (int)MotionEventActions.Move)
+        {
+            if (dragKey != null && e.PointerCount > 0)
+            {
+                float x = e.GetX(0), y = e.GetY(0);
+                var p = ClampPos(dragKey, x + dragDx, y + dragDy);
+                SetPosition(dragKey, p.X, p.Y);
+                Invalidate();
+            }
+        }
+        else if (action == (int)MotionEventActions.Up || action == (int)MotionEventActions.PointerUp || action == (int)MotionEventActions.Cancel)
+        {
+            if (dragKey != null)
+            {
+                dragKey = null;
+                SaveLayout();
+                Invalidate();
+            }
+        }
     }
 
     protected override void OnAttachedToWindow()
@@ -171,6 +368,19 @@ public class ControlsOverlay : View
         qpx = sx - 46f * s; qpy = sy - 86f * s; qpr = MathF.Max(12f, 17f * s);
         qnx = sx + 46f * s; qny = qpy;
         wx = w - 146f * s; wy = 30f * s; wr = MathF.Max(12f, 17f * s);
+
+        editR = 18f * s;
+        editX = 28f * s;
+        editY = 28f * s;
+        if (savedLayout.Count > 0)
+        {
+            foreach (var k in LayoutKeys)
+            {
+                if (!savedLayout.TryGetValue(k, out var n)) continue;
+                var p = ClampPos(k, n.X * w, n.Y * h);
+                SetPosition(k, p.X, p.Y);
+            }
+        }
 
         stroke.StrokeWidth = MathF.Max(2f, 1.8f * s);
     }
@@ -330,6 +540,11 @@ public class ControlsOverlay : View
             ReleaseAll();
             return true;
         }
+        if (editMode)
+        {
+            HandleEditTouch(e);
+            return true;
+        }
         if (GamepadWatcher.HasGamepad)
         {
             Ctx?.CancelAll();
@@ -337,6 +552,13 @@ public class ControlsOverlay : View
             return true;
         }
         int action = (int)e.ActionMasked;
+        if (action == (int)MotionEventActions.Down
+            && (Ctx == null || !Ctx.HidesGameplay)
+            && HitEditButton(e.GetX(0), e.GetY(0)))
+        {
+            EnterEditMode();
+            return true;
+        }
         // Диалог/подтверждение: обычные кнопки скрыты, касания не уходят персонажу.
         if (Ctx != null && Ctx.HidesGameplay)
         {
@@ -378,7 +600,8 @@ public class ControlsOverlay : View
                 stickPointer = id;
                 UpdateStick(x, y);
             }
-            else if (Ctx == null || !Ctx.HidesCombat)
+            else if (Ctx == null || !Ctx.HidesCombat
+                || (Ctx.IsInteraction && InCircle(x, y, dx, dy, dr * 1.16f)))
             {
                 Press(id, HitTest(x, y));
             }
@@ -394,8 +617,13 @@ public class ControlsOverlay : View
                 if (Ctx != null && Ctx.TryMove(id, x, y)) continue;
                 if (pointerBtn.ContainsKey(id))
                 {
-                    var hit = HitTest(x, y);
                     pointerBtn.TryGetValue(id, out var cur);
+                    PadBtn hit;
+                    if (Ctx != null && Ctx.HidesCombat)
+                        hit = (cur == PadBtn.Dodge && Ctx.IsInteraction && InCircle(x, y, dx, dy, dr * 1.16f))
+                            ? PadBtn.Dodge : PadBtn.None;
+                    else
+                        hit = HitTest(x, y);
                     if (hit != cur)
                     {
                         Release(id);
@@ -465,6 +693,14 @@ public class ControlsOverlay : View
             Ctx?.CancelAll();
         }
         if (loading) return;
+        if (editMode)
+        {
+            canvas.DrawColor(Color.Argb(70, 0, 0, 0));
+            DrawStick(canvas);
+            DrawCombatButtons(canvas);
+            DrawEditButton(canvas, true);
+            return;
+        }
         if (hidden)
         {
             Ctx?.Draw(canvas, Width, Height, s);
@@ -472,8 +708,10 @@ public class ControlsOverlay : View
         }
         if (interaction)
         {
-            // Interaction: джойстик остаётся, боевые кнопки скрыты, контекстные кнопки рисует Ctx.
+            // Interaction: джойстик и перекат остаются, остальные боевые кнопки скрыты.
             DrawStick(canvas);
+            DrawIcon(canvas, bmpDodge, dx, dy, dr, PadBtn.Dodge, "RT");
+            DrawEditButton(canvas, false);
             Ctx?.Draw(canvas, Width, Height, s);
             return;
         }
@@ -483,12 +721,20 @@ public class ControlsOverlay : View
             DrawStick(canvas);
             DrawIcon(canvas, bmpJump, jx, jy, jr, PadBtn.Jump, "A");
             DrawIcon(canvas, bmpCancel, px, py, pr, PadBtn.Cancel, "B");
+            DrawEditButton(canvas, false);
             Ctx?.Draw(canvas, Width, Height, s);
             return;
         }
 
         DrawStick(canvas);
+        DrawCombatButtons(canvas);
+        DrawQuickHud(canvas);
+        DrawEditButton(canvas, false);
+        Ctx?.Draw(canvas, Width, Height, s);
+    }
 
+    void DrawCombatButtons(Canvas canvas)
+    {
         DrawIcon(canvas, bmpLight, lx, ly, lr, PadBtn.Light, "X");
         DrawIcon(canvas, bmpHeavy, hx, hy, hr, PadBtn.Heavy, "Y");
         DrawIcon(canvas, bmpDodge, dx, dy, dr, PadBtn.Dodge, "RT");
@@ -500,9 +746,21 @@ public class ControlsOverlay : View
         DrawIcon(canvas, null, qpx, qpy, qpr, PadBtn.QuickPrev, "Q");
         DrawIcon(canvas, null, qnx, qny, qpr, PadBtn.QuickNext, "E");
         DrawIcon(canvas, null, wx, wy, wr, PadBtn.TwoHand, "2H");
+    }
 
-        DrawQuickHud(canvas);
-        Ctx?.Draw(canvas, Width, Height, s);
+    void DrawEditButton(Canvas canvas, bool active)
+    {
+        DrawIcon(canvas, null, editX, editY, editR, PadBtn.None, active ? "OK" : "EDIT");
+        if (!active) return;
+        fill.Color = Color.Argb(95, 15, 15, 18);
+        var rr = new RectF(ResetLeft, ResetTop, ResetRight, ResetBottom);
+        canvas.DrawRoundRect(rr, 6f * s, 6f * s, fill);
+        stroke.Color = Color.Argb(205, 235, 230, 218);
+        canvas.DrawRoundRect(rr, 6f * s, 6f * s, stroke);
+        stroke.Color = Color.Argb(190, 245, 240, 228);
+        text.Color = Color.Argb(245, 255, 255, 255);
+        text.TextSize = 10.5f * s;
+        canvas.DrawText("RESET", (ResetLeft + ResetRight) / 2f, (ResetTop + ResetBottom) / 2f + 3.6f * s, text);
     }
 
     void DrawQuickHud(Canvas canvas)
