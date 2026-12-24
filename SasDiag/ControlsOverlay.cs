@@ -417,6 +417,7 @@ public class ControlsOverlay : View
         {
             wasHidden = restricted;
             if (restricted) ReleaseAll();
+            Ctx?.CancelAll();
         }
         if (hidden)
         {

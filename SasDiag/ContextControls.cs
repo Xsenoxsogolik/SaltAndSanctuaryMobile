@@ -17,7 +17,7 @@ namespace SasDiag;
 //  * Уведомления о подобранных предметах — из оригинального списка Player.pickup.
 public class ContextControls
 {
-    enum Mode { None, Actions, DialogText, DialogMenu, Confirm }
+    enum Mode { None, Interaction, DialogText, DialogMenu, Confirm }
 
     class CtxBtn
     {
@@ -70,8 +70,8 @@ public class ContextControls
     public bool DialogActive { get; private set; }
     public bool MenuActive { get; private set; }
     public string QuickHud { get; private set; } = "";
-    // Во время диалога/подтверждения обычный игровой оверлей скрывается, касания идут только сюда.
-    public bool HidesGameplay => DialogActive || mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
+    // Взаимодействие/диалог/подтверждение — обычный боевой оверлей скрыт, касания идут только сюда.
+    public bool HidesGameplay => DialogActive || mode == Mode.Interaction || mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
 
     public ContextControls(Context c, Action invalidateCb)
     {
@@ -316,7 +316,7 @@ public class ContextControls
             }
             if (newMode == Mode.None) newLevel = null;
         }
-        else if (!dialogActive && !invOpen)
+        else if (!dialogActive && !MenuActive)
         {
             var prompts = GameBridge.Get(p, "prompts");
             var arr = GameBridge.Get(prompts, "prompt") as Array;
@@ -338,7 +338,7 @@ public class ContextControls
                     list.Add(new CtxBtn { Text = ru, Sub = orig, Action = i, UsePng = png && pngOpen != null });
                 }
             }
-            if (list.Count > 0) newMode = Mode.Actions;
+            if (list.Count > 0) newMode = Mode.Interaction;
         }
 
         // сигнатура для лога переходов и сброса нажатий
