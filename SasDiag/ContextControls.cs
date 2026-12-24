@@ -325,7 +325,6 @@ public class ContextControls
                 for (int i = 0; i < arr.Length && i < 5; i++)
                 {
                     var pr = arr.GetValue(i);
-                    PatchPromptMessages(pr);
                     if (!GameBridge.GetBool(pr, "active")) continue;
                     int msgIdx = GameBridge.GetInt(pr, "msgIdx");
                     string ru = RuLabel(i, msgIdx);

@@ -215,11 +215,9 @@ static class GameBridge
                     if (type == 8 || type == 10) { LastError = "это оружие нельзя взять двуручным"; return false; }
                 }
             }
-            var stats = Get(c, "stats");
-            try { stats?.GetType().GetMethod("PlayMove", Inst, null, Type.EmptyTypes, null)?.Invoke(stats, null); } catch { }
+            // Меняем только оригинальное состояние хвата; звук/анимацию обновит игровой поток
+            // на следующем кадре (не вызываем методы Character/Animation из UI-потока).
             two[li] = !two[li];
-            var anim = Get(c, "anim");
-            try { anim?.GetType().GetMethod("SetAnimation", Inst, null, new[] { typeof(string) }, null)?.Invoke(anim, new object[] { "land" }); } catch { }
             return true;
         }
         catch (Exception e) { LastError = e.InnerException?.Message ?? e.Message; return false; }
