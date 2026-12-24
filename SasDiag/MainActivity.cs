@@ -15,7 +15,7 @@ using Environment = System.Environment;
 namespace SasDiag;
 
 [Activity(Label = "Salt and Sanctuary", MainLauncher = true, Exported = true,
-    Theme = "@android:style/Theme.Material.NoActionBar")]
+    Icon = "@mipmap/ic_launcher", Theme = "@android:style/Theme.Material.NoActionBar")]
 public class MainActivity : Activity
 {
     const int ReqImportTree = 21, ReqSaveReport = 22;
