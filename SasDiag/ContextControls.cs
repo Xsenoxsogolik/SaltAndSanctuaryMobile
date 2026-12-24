@@ -60,7 +60,6 @@ public class ContextControls
     long blockUntil;
     long lastDiag;
     bool musicTried;
-    bool testATried;
     int lastPickupCount = -1;
     readonly HashSet<StringBuilder> patchedPromptMsgs = new();
     readonly Queue<Notif> notifs = new();
@@ -227,29 +226,10 @@ public class ContextControls
         return "Действие";
     }
 
-    // ВРЕМЕННЫЙ ТЕСТ A (диагностика графики, ветка graphics-debug):
-    // DebugMgr.simpleDraw = true — DrawGame уходит в SimpleDrawGame в обход
-    // bloomtintgrain / refract / main / BloomComponent.
-    void ApplyTestA()
-    {
-        try
-        {
-            var t = GameBridge.FindGameType("ProjectTower.debug.DebugMgr");
-            var f = t?.GetField("simpleDraw", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
-            if (f != null)
-            {
-                f.SetValue(null, true);
-                Report.Add(ctx, "[testA] DebugMgr.simpleDraw = " + f.GetValue(null));
-            }
-            else Report.Add(ctx, "[testA] DebugMgr.simpleDraw не найден (тип=" + (t != null) + ")");
-        }
-        catch (Exception e) { Report.Add(ctx, "[testA] ошибка: " + e.Message); }
-    }
-
     void Sample()
     {
         if (!GameBridge.Ready) GameBridge.Init();
-        if (!testATried && GameBridge.Ready) { testATried = true; ApplyTestA(); }
+        // Issue #19: НЕ принуждать DebugMgr.simpleDraw=true (SimpleDrawGame без неба/дальних слоёв).
         try { GfxToggle.Tick(ctx); } catch { }
         if (!musicTried) { musicTried = true; MusicFix.Attach(ctx); MusicFix.Init(Report.Input(ctx)); }
         if (VirtualGamepad.Ready) VirtualGamepad.BindToPlayer();
