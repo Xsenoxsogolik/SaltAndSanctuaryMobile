@@ -119,7 +119,7 @@ static bool segDumpPending, l5DumpPending;
         int l5hide = -1, l5only = -1;
         var l5hideSegs = new HashSet<int>();
         bool? simple = null;
-        bool wantSegDump = false, wantL5Dump = false;
+        bool wantSegDump = false, wantL5Dump = false, wantRtDump = false;
         string norm = mode.Replace('\n', ' ').Replace('\r', ' ').Replace(';', ' ').Trim();
         foreach (var tok in norm.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries))
         {
@@ -147,6 +147,7 @@ static bool segDumpPending, l5DumpPending;
             else if (k == "simple") simple = !(v == "0" || v.Equals("off", StringComparison.OrdinalIgnoreCase) || v.Equals("false", StringComparison.OrdinalIgnoreCase));
             else if (k == "segdump") wantSegDump = true;
             else if (k == "l5dump") wantL5Dump = true;
+            else if (k == "rtdump" || k == "testd" || k == "rt") wantRtDump = true;
         }
         curHidden = hs;
         curGlowOff = !glowOn;
@@ -160,6 +161,11 @@ static bool segDumpPending, l5DumpPending;
         if (wantL5Dump) l5DumpPending = true;
         if (wantSegDump) segDumpPending = true;
         Report.Add(ctx, "[testC] mode=[" + norm + "]");
+        if (wantRtDump)
+        {
+            TestD.RequestCapture();
+            Report.Add(ctx, "[testD] rtdump запрошен (обработка в GL-потоке после кадра)");
+        }
     }
 
     static object GetStaticField(Type t, string name)

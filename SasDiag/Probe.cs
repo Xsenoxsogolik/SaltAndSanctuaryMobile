@@ -173,7 +173,9 @@ static class Probe
         Game gameObj = null;
         try
         {
-            var obj = Activator.CreateInstance(type);
+            TestD.Init(ctx);
+            var obj = TestD.CreateGameObject(type, out string diagProxyInfo);
+            Log("[testD] Game1 proxy: " + diagProxyInfo);
             Log(obj is Game ? "PASS объект Game1 создан (конструктор отработал)" : "FAIL объект не является Game");
             gameObj = obj as Game;
             GameObj = gameObj;

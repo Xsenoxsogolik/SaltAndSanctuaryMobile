@@ -1,0 +1,230 @@
+﻿--------- beginning of main
+12-24 14:46:27.577 I/SasMobile:probe( 5443): Late-enabling -Xcheck:jni
+12-24 14:46:27.612 I/SasMobile:probe( 5443): Using CollectorTypeCMC GC.
+12-24 14:46:27.614 W/SasMobile:probe( 5443): Unexpected CPU variant for x86: x86_64.
+12-24 14:46:27.614 W/SasMobile:probe( 5443): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-24 14:46:27.706 I/berberis( 5443): Initialized Berberis (aarch64), version 0.2.3
+12-24 14:46:27.821 D/nativeloader( 5443): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-24 14:46:27.940 W/ziparchive( 5443): Unable to open '/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.dm': No such file or directory
+12-24 14:46:27.941 W/ziparchive( 5443): Unable to open '/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.dm': No such file or directory
+12-24 14:46:27.957 D/nativeloader( 5443): Configuring clns-7 for other apk /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64:/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.Imasoda.SasMobile
+12-24 14:46:28.077 V/GraphicsEnvironment( 5443): Currently set values for:
+12-24 14:46:28.078 V/GraphicsEnvironment( 5443):   angle_gl_driver_selection_pkgs=[]
+12-24 14:46:28.078 V/GraphicsEnvironment( 5443):   angle_gl_driver_selection_values=[]
+12-24 14:46:28.081 V/GraphicsEnvironment( 5443): Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-24 14:46:28.084 V/GraphicsEnvironment( 5443): Neither updatable production driver nor prerelease driver is supported.
+12-24 14:46:28.209 D/nativeloader( 5443): Load /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64/libmonosgen-2.0.so using ns clns-7 from class loader (caller=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk): ok
+12-24 14:46:28.219 D/nativeloader( 5443): Load /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64/libxamarin-app.so using ns clns-7 from class loader (caller=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk): ok
+12-24 14:46:28.363 D/nativeloader( 5443): Load /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64/libmonodroid.so using ns clns-7 from class loader (caller=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk): ok
+12-24 14:46:28.418 W/monodroid( 5443): Failed to create directory '/data/user/0/com.Imasoda.SasMobile/files/.__override__/arm64-v8a'. File exists
+12-24 14:46:28.426 W/monodroid( 5443): Creating public update directory: `/data/user/0/com.Imasoda.SasMobile/files/.__override__/arm64-v8a`
+12-24 14:46:28.438 W/SasMobile:probe( 5443): Attempt to remove non-JNI local reference
+12-24 14:46:28.424 W/SasMobile:probe( 5443): type=1400 audit(0.0:1402): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:28.446 W/monodroid( 5443): runtime args empty
+12-24 14:46:28.424 W/SasMobile:probe( 5443): type=1400 audit(0.0:1403): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:28.424 W/SasMobile:probe( 5443): type=1400 audit(0.0:1404): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:28.623 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:29.441 D/nativeloader( 5443): Load /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64/libSystem.Security.Cryptography.Native.Android.so using ns clns-7 from class loader (caller=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk): ok
+12-24 14:46:29.442 D/DOTNET  ( 5443): AndroidCryptoNative_InitLibraryOnLoad: jint AndroidCryptoNative_InitLibraryOnLoad(JavaVM *, void *) in /__w/1/s/src/runtime/src/native/libs/System.Security.Cryptography.Native.Android/pal_jni.c
+12-24 14:46:29.446 D/DOTNET  ( 5443): GetOptionalClassGRef: optional class com/android/org/conscrypt/OpenSSLEngineImpl was not found
+12-24 14:46:29.476 D/nativeloader( 5443): Load /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64/libxamarin-debug-app-helper.so using ns clns-7 from class loader (caller=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk): ok
+12-24 14:46:31.490 W/SasMobile:probe( 5443): Attempt to remove non-JNI local reference
+12-24 14:46:34.259 D/com.Imasoda.SasMobile:probe( 5443): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-24 14:46:34.262 D/com.Imasoda.SasMobile:probe( 5443): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-24 14:46:34.256 W/SasMobile:probe( 5443): type=1400 audit(0.0:1405): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:34.256 W/SasMobile:probe( 5443): type=1400 audit(0.0:1406): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:34.256 W/SasMobile:probe( 5443): type=1400 audit(0.0:1407): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:34.325 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly Steamworks.NET.dll
+12-24 14:46:34.326 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.326 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:34.326 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly Steamworks.NET.dll
+12-24 14:46:34.326 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.532 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.ServiceModel.dll
+12-24 14:46:34.532 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.532 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:34.533 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.ServiceModel.dll
+12-24 14:46:34.533 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.554 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.Windows.Forms.dll
+12-24 14:46:34.555 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.555 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:34.555 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.Windows.Forms.dll
+12-24 14:46:34.555 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.618 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.ServiceModel.dll
+12-24 14:46:34.619 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.621 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:34.622 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.ServiceModel.dll
+12-24 14:46:34.622 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:35.339 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.Windows.Forms.dll
+12-24 14:46:35.341 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:35.341 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:35.341 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.Windows.Forms.dll
+12-24 14:46:35.341 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:35.524 W/monodroid-assembly( 5443): Shared library 'CSteamworks' not loaded, p/invoke 'InitSafe' may fail
+12-24 14:46:35.535 W/monodroid-assembly( 5443): Shared library 'CSteamworks' not loaded, p/invoke 'InitSafe' may fail
+12-24 14:46:36.807 W/HWUI    ( 5443): Unknown dataspace 0
+12-24 14:46:36.955 I/EGL_emulation( 5443): Opening libGLESv1_CM_emulation.so
+12-24 14:46:36.962 I/EGL_emulation( 5443): Opening libGLESv2_emulation.so
+12-24 14:46:36.994 W/HWUI    ( 5443): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-24 14:46:37.040 I/Gralloc4( 5443): mapper 4.x is not supported
+12-24 14:46:37.412 I/SasMobile:probe( 5443): Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-24 14:46:37.619 I/Choreographer( 5443): Skipped 43 frames!  The application may be doing too much work on its main thread.
+12-24 14:46:37.638 I/HWUI    ( 5443): Davey! duration=768ms; Flags=1, FrameTimelineVsyncId=2629505, IntendedVsync=86246670247284, Vsync=86246720247282, InputEventId=0, HandleInputStart=86246732867800, AnimationStart=86246733808800, PerformTraversalsStart=86246733857300, DrawStart=86246912788300, FrameDeadline=86246686913950, FrameInterval=86246732818900, FrameStartTime=16666666, SyncQueued=86247018110900, SyncStart=86247018464800, IssueDrawCommandsStart=86247019670900, SwapBuffers=86247316071600, FrameCompleted=86247439018600, DequeueBufferDuration=899200, QueueBufferDuration=2740600, GpuCompleted=86247439018600, SwapBuffersCompleted=86247436376100, DisplayPresentTime=0, CommandSubmissionCompleted=86247316071600, 
+12-24 14:46:37.669 I/SasMobile:probe( 5443): Compiler allocated 5417KB to compile void android.view.ViewRootImpl.performTraversals()
+12-24 14:46:38.448 V/AndroidGameView( 5443): Device Supports
+12-24 14:46:38.461 V/AndroidGameView( 5443):  Red:5 Green:6 Blue:5 Alpha:0 Depth:24 Stencil:8 SampleBuffers:0 Samples:0
+12-24 14:46:38.463 V/AndroidGameView( 5443):  Red:5 Green:6 Blue:5 Alpha:0 Depth:24 Stencil:8 SampleBuffers:1 Samples:2
+12-24 14:46:38.466 V/AndroidGameView( 5443):  Red:8 Green:8 Blue:8 Alpha:0 Depth:24 Stencil:8 SampleBuffers:0 Samples:0
+12-24 14:46:38.471 V/AndroidGameView( 5443):  Red:8 Green:8 Blue:8 Alpha:0 Depth:24 Stencil:8 SampleBuffers:1 Samples:2
+12-24 14:46:38.474 V/AndroidGameView( 5443):  Red:8 Green:8 Blue:8 Alpha:8 Depth:24 Stencil:8 SampleBuffers:0 Samples:0
+12-24 14:46:38.477 V/AndroidGameView( 5443):  Red:8 Green:8 Blue:8 Alpha:8 Depth:24 Stencil:8 SampleBuffers:0 Samples:0
+12-24 14:46:38.478 V/AndroidGameView( 5443):  Red:8 Green:8 Blue:8 Alpha:8 Depth:24 Stencil:8 SampleBuffers:1 Samples:2
+12-24 14:46:38.480 V/AndroidGameView( 5443): Checking Config : Red:8 Green:8 Blue:8 Alpha:8 Depth:24 Stencil:0 SampleBuffers:0 Samples:0
+12-24 14:46:38.507 V/AndroidGameView( 5443): EglChooseConfig returned True and 1
+12-24 14:46:38.510 V/AndroidGameView( 5443): Selected Config : Red:8 Green:8 Blue:8 Alpha:8 Depth:24 Stencil:0 SampleBuffers:0 Samples:0
+12-24 14:46:38.542 W/monodroid-assembly( 5443): Shared library 'dl' not loaded, p/invoke 'dlopen' may fail
+12-24 14:46:38.592 W/InteractionJankMonitor( 5443): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.Imasoda.SasMobile
+12-24 14:46:38.678 W/monodroid-assembly( 5443): Shared library 'liblog' not loaded, p/invoke '__android_log_print' may fail
+12-24 14:46:38.688 I/DOTNET  ( 5443): FuncLoader.LoadLibrary libGLESv1_CM.so
+12-24 14:46:38.734 I/DOTNET  ( 5443): FuncLoader.LoadLibrary libGLESv2.so
+12-24 14:46:38.773 I/DOTNET  ( 5443): FuncLoader.LoadLibrary libGLESv3.so
+12-24 14:46:38.795 I/DOTNET  ( 5443): FuncLoader.LoadLibrary libGL.so Not Found!
+12-24 14:46:38.798 V/AndroidGameView( 5443): Creating GLES 3.2 Context
+12-24 14:46:38.810 E/EGL_emulation( 5443): eglCreateContext: EGL_BAD_CONFIG: no ES 3.2 support
+12-24 14:46:38.810 E/EGL_emulation( 5443): tid 5443: eglCreateContext(1830): error 0x3005 (EGL_BAD_CONFIG)
+12-24 14:46:38.812 V/AndroidGameView( 5443): GLES 3.2 Not Supported. Bad Config
+12-24 14:46:38.813 V/AndroidGameView( 5443): Creating GLES 3.1 Context
+12-24 14:46:38.813 E/EGL_emulation( 5443): eglCreateContext: EGL_BAD_CONFIG: no ES 3.1 support
+12-24 14:46:38.813 E/EGL_emulation( 5443): tid 5443: eglCreateContext(1824): error 0x3005 (EGL_BAD_CONFIG)
+12-24 14:46:38.814 V/AndroidGameView( 5443): GLES 3.1 Not Supported. Bad Config
+12-24 14:46:38.815 V/AndroidGameView( 5443): Creating GLES 3.0 Context
+12-24 14:46:38.827 V/AndroidGameView( 5443): Created GLES 3.0 Context
+12-24 14:46:38.873 V/GL      ( 5443): Loading Entry Points
+12-24 14:46:38.873 W/monodroid-assembly( 5443): Shared library 'dl' not loaded, p/invoke 'dlsym' may fail
+12-24 14:46:38.877 V/GL      ( 5443): Bound ES
+12-24 14:46:39.262 V/GL      ( 5443): Supported Extensions
+12-24 14:46:39.264 V/GL      ( 5443):    GL_EXT_debug_marker
+12-24 14:46:39.264 V/GL      ( 5443):    GL_EXT_robustness
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_EGL_sync
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_EGL_image
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_EGL_image_external
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_depth24
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_depth32
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_element_index_uint
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_texture_float
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_texture_float_linear
+12-24 14:46:39.266 V/GL      ( 5443):    GL_OES_compressed_paletted_texture
+12-24 14:46:39.266 V/GL      ( 5443):    GL_OES_compressed_ETC1_RGB8_texture
+12-24 14:46:39.266 V/GL      ( 5443):    GL_OES_depth_texture
+12-24 14:46:39.266 V/GL      ( 5443):    GL_OES_texture_half_float
+12-24 14:46:39.266 V/GL      ( 5443):    GL_OES_texture_half_float_linear
+12-24 14:46:39.269 V/GL      ( 5443):    GL_OES_packed_depth_stencil
+12-24 14:46:39.270 V/GL      ( 5443):    GL_OES_vertex_half_float
+12-24 14:46:39.270 V/GL      ( 5443):    GL_OES_standard_derivatives
+12-24 14:46:39.270 V/GL      ( 5443):    GL_OES_texture_npot
+12-24 14:46:39.271 V/GL      ( 5443):    GL_OES_rgb8_rgba8
+12-24 14:46:39.272 V/GL      ( 5443):    GL_EXT_color_buffer_float
+12-24 14:46:39.272 V/GL      ( 5443):    GL_EXT_color_buffer_half_float
+12-24 14:46:39.274 V/GL      ( 5443):    GL_EXT_texture_format_BGRA8888
+12-24 14:46:39.275 V/GL      ( 5443):    GL_APPLE_texture_format_BGRA8888
+12-24 14:46:39.291 V/GL      ( 5443):    ANDROID_EMU_CHECKSUM_HELPER_v1
+12-24 14:46:39.291 V/GL      ( 5443):    ANDROID_EMU_native_sync_v2
+12-24 14:46:39.292 V/GL      ( 5443):    ANDROID_EMU_dma_v1
+12-24 14:46:39.292 V/GL      ( 5443):    ANDROID_EMU_direct_mem
+12-24 14:46:39.293 V/GL      ( 5443):    ANDROID_EMU_host_composition_v1
+12-24 14:46:39.294 V/GL      ( 5443):    ANDROID_EMU_host_composition_v2
+12-24 14:46:39.296 V/GL      ( 5443):    ANDROID_EMU_vulkan
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_deferred_vulkan_commands
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_vulkan_null_optional_strings
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_vulkan_create_resources_with_requirements
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_YUV_Cache
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_vulkan_ignored_handles
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_has_shared_slots_host_memory_allocator
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_vulkan_free_memory_sync
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_vulkan_shader_float16_int8
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_vulkan_async_queue_submit
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_vulkan_queue_submit_with_commands
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_sync_buffer_data
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_vulkan_async_qsri
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_read_color_buffer_dma
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_hwc_multi_configs
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_hwc_color_transform
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_hwc_display_power_mode
+12-24 14:46:39.303 V/GL      ( 5443):    GL_OES_EGL_image_external_essl3
+12-24 14:46:39.306 V/GL      ( 5443):    GL_OES_vertex_array_object
+12-24 14:46:39.306 V/GL      ( 5443):    GL_KHR_texture_compression_astc_ldr
+12-24 14:46:39.307 V/GL      ( 5443):    ANDROID_EMU_host_side_tracing
+12-24 14:46:39.307 V/GL      ( 5443):    ANDROID_EMU_gles_max_version_3_0
+12-24 14:46:39.310 V/GL      ( 5443):    
+12-24 14:46:39.330 I/Choreographer( 5443): Skipped 66 frames!  The application may be doing too much work on its main thread.
+12-24 14:46:39.815 D/MonoGame( 5443): GraphicsDeviceManager.ResetClientBounds: newClientBounds={X:0 Y:0 Width:640 Height:360}
+12-24 14:46:40.115 D/MonoGame( 5443): GraphicsDeviceManager.ResetClientBounds: newClientBounds={X:0 Y:0 Width:640 Height:360}
+12-24 14:46:40.190 D/MonoGame( 5443): GraphicsDeviceManager.ResetClientBounds: newClientBounds={X:0 Y:0 Width:640 Height:360}
+12-24 14:46:41.319 I/DOTNET  ( 5443): Beginning load...
+12-24 14:46:41.326 I/DOTNET  ( 5443): Reading loc text...
+12-24 14:46:41.508 I/DOTNET  ( 5443): Read loc text.
+12-24 14:46:41.757 I/Choreographer( 5443): Skipped 100 frames!  The application may be doing too much work on its main thread.
+12-24 14:47:33.055 D/openal  ( 5443): [ALSOFT] (II) Initializing library v1.24.3-dc7d705 HEAD
+12-24 14:47:33.056 D/openal  ( 5443): [ALSOFT] (II) Supported backends: opensl, null, wave
+12-24 14:47:33.057 D/openal  ( 5443): [ALSOFT] (II) Loading config /etc/openal/alsoft.conf...
+12-24 14:47:33.069 D/openal  ( 5443): [ALSOFT] (II) Loading config /etc/xdg/alsoft.conf...
+12-24 14:47:33.071 D/openal  ( 5443): [ALSOFT] (II) Loading config /data/user/0/com.Imasoda.SasMobile/files/.alsoftrc...
+12-24 14:47:33.071 D/openal  ( 5443): [ALSOFT] (II) Loading config /data/user/0/com.Imasoda.SasMobile/files/.config/alsoft.conf...
+12-24 14:47:33.072 D/openal  ( 5443): [ALSOFT] (II) Got binary: "/system/bin/arm64", "app_process64"
+12-24 14:47:33.073 D/openal  ( 5443): [ALSOFT] (II) Loading config /system/bin/arm64/alsoft.conf...
+12-24 14:47:33.076 D/openal  ( 5443): [ALSOFT] (II) Extensions: +NEON
+12-24 14:47:33.086 D/openal  ( 5443): [ALSOFT] (II) Initialized backend "opensl"
+12-24 14:47:33.087 D/openal  ( 5443): [ALSOFT] (II) Added "opensl" for playback
+12-24 14:47:33.087 D/openal  ( 5443): [ALSOFT] (II) Added "opensl" for capture
+12-24 14:47:33.087 D/openal  ( 5443): [ALSOFT] (II) Opening default playback device
+12-24 14:47:33.092 D/openal  ( 5443): [ALSOFT] (II) Created device 0x7eac930f39c0, "OpenSL"
+12-24 14:47:33.128 D/OAL     ( 5443): Does not support low latency audio playback.
+12-24 14:47:33.153 D/OAL     ( 5443): Using sample rate 48000Hz and 1 buffers of 1088 frames.
+12-24 14:47:33.159 D/openal  ( 5443): [ALSOFT] (II) ALC_FREQUENCY = 48000
+12-24 14:47:33.165 D/openal  ( 5443): [ALSOFT] (II) 0x1014 = 1088 (0x440)
+12-24 14:47:33.166 D/openal  ( 5443): [ALSOFT] (II) 0x1015 = 1 (0x1)
+12-24 14:47:33.169 D/openal  ( 5443): [ALSOFT] (II) Pre-reset: Stereo, Float32, *48000hz, 960 / 2880 buffer
+12-24 14:47:33.173 D/SasMobile:probe( 5443): PlayerBase::PlayerBase()
+12-24 14:47:33.177 D/SasMobile:probe( 5443): TrackPlayerBase::TrackPlayerBase()
+12-24 14:47:33.178 I/libOpenSLES( 5443): Emulating old channel mask behavior (ignoring positional mask 0x3, using default mask 0x3 based on channel count of 2)
+12-24 14:47:33.206 D/openal  ( 5443): [ALSOFT] (II) Post-reset: Stereo, Int16, 48000hz, 960 / 2880 buffer
+12-24 14:47:33.210 D/openal  ( 5443): [ALSOFT] (II) Stereo rendering
+12-24 14:47:33.213 D/openal  ( 5443): [ALSOFT] (II) Channel config, Main: 3, Real: 2
+12-24 14:47:33.213 D/openal  ( 5443): [ALSOFT] (II) Allocating 5 channels, 20480 bytes
+12-24 14:47:33.214 D/openal  ( 5443): [ALSOFT] (II) Enabling single-band first-order ambisonic decoder
+12-24 14:47:33.215 D/openal  ( 5443): [ALSOFT] (II) Max sources: 256 (255 + 1), effect slots: 64, sends: 2
+12-24 14:47:33.225 D/openal  ( 5443): [ALSOFT] (II) Dithering enabled (16-bit, 32768)
+12-24 14:47:33.238 D/openal  ( 5443): [ALSOFT] (II) Output limiter enabled, -0.0005dB limit
+12-24 14:47:33.238 D/openal  ( 5443): [ALSOFT] (II) Fixed device latency: 1000000ns
+12-24 14:47:33.243 W/openal  ( 5443): [ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+12-24 14:47:33.245 D/openal  ( 5443): [ALSOFT] (II) Post-start: Stereo, Int16, 48000hz, 960 / 2880 buffer
+12-24 14:47:33.253 W/openal  ( 5443): [ALSOFT] (WW) Failed to load libdbus-1.so.3
+12-24 14:47:33.255 W/openal  ( 5443): [ALSOFT] (WW) D-Bus not available
+12-24 14:47:33.266 D/openal  ( 5443): [ALSOFT] (II) Increasing allocated voices to 256
+12-24 14:47:33.274 D/openal  ( 5443): [ALSOFT] (II) Created context 0x7eab37cd5870
+12-24 14:47:33.304 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:47:33.305 D/AudioTrack( 5443): stop(57): called with 2880 frames delivered
+12-24 14:49:21.749 I/DOTNET  ( 5443): Done
+12-24 14:49:27.605 D/openal  ( 5443): [ALSOFT] (II) Increasing allocated context properties to 2
+12-24 14:49:27.634 D/openal  ( 5443): [ALSOFT] (II) Increasing allocated voice properties to 32
+12-24 14:49:27.716 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:49:27.716 D/AudioTrack( 5443): stop(57): called with 5493120 frames delivered
+12-24 14:49:27.738 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:49:27.739 D/AudioTrack( 5443): stop(57): called with 960 frames delivered
+12-24 14:49:35.416 W/monodroid-assembly( 5443): Shared library 'CSteamworks' not loaded, p/invoke 'SteamClient_' may fail
+12-24 14:49:35.421 W/monodroid-assembly( 5443): Shared library 'CSteamworks' not loaded, p/invoke 'SteamClient_' may fail
+12-24 14:49:35.430 I/DOTNET  ( 5443): Starting work thread for P[0]: 2: -1...
+12-24 14:49:35.838 I/DOTNET  ( 5443): Finished work thread for P[0]: 2: -1.
+12-24 14:49:59.643 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:49:59.643 D/AudioTrack( 5443): stop(57): called with 1533120 frames delivered
+12-24 14:50:42.815 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:50:42.815 D/AudioTrack( 5443): stop(57): called with 2070720 frames delivered
+12-24 14:51:06.026 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:51:06.028 D/AudioTrack( 5443): stop(57): called with 1114560 frames delivered
+12-24 14:52:44.623 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:52:44.623 D/AudioTrack( 5443): stop(57): called with 4732800 frames delivered
+12-24 14:54:22.160 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:54:22.160 D/AudioTrack( 5443): stop(57): called with 4680960 frames delivered
+12-24 14:54:32.560 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:54:32.560 D/AudioTrack( 5443): stop(57): called with 485760 frames delivered
+12-24 14:55:21.023 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:55:21.023 D/AudioTrack( 5443): stop(57): called with 2325120 frames delivered

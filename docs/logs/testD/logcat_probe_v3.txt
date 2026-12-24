@@ -1,0 +1,804 @@
+﻿--------- beginning of main
+12-24 14:46:27.577 I/SasMobile:probe( 5443): Late-enabling -Xcheck:jni
+12-24 14:46:27.612 I/SasMobile:probe( 5443): Using CollectorTypeCMC GC.
+12-24 14:46:27.614 W/SasMobile:probe( 5443): Unexpected CPU variant for x86: x86_64.
+12-24 14:46:27.614 W/SasMobile:probe( 5443): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-24 14:46:27.706 I/berberis( 5443): Initialized Berberis (aarch64), version 0.2.3
+12-24 14:46:27.821 D/nativeloader( 5443): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-24 14:46:27.940 W/ziparchive( 5443): Unable to open '/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.dm': No such file or directory
+12-24 14:46:27.941 W/ziparchive( 5443): Unable to open '/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.dm': No such file or directory
+12-24 14:46:27.957 D/nativeloader( 5443): Configuring clns-7 for other apk /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64:/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.Imasoda.SasMobile
+12-24 14:46:28.077 V/GraphicsEnvironment( 5443): Currently set values for:
+12-24 14:46:28.078 V/GraphicsEnvironment( 5443):   angle_gl_driver_selection_pkgs=[]
+12-24 14:46:28.078 V/GraphicsEnvironment( 5443):   angle_gl_driver_selection_values=[]
+12-24 14:46:28.081 V/GraphicsEnvironment( 5443): Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-24 14:46:28.084 V/GraphicsEnvironment( 5443): Neither updatable production driver nor prerelease driver is supported.
+12-24 14:46:28.209 D/nativeloader( 5443): Load /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64/libmonosgen-2.0.so using ns clns-7 from class loader (caller=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk): ok
+12-24 14:46:28.219 D/nativeloader( 5443): Load /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64/libxamarin-app.so using ns clns-7 from class loader (caller=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk): ok
+12-24 14:46:28.363 D/nativeloader( 5443): Load /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64/libmonodroid.so using ns clns-7 from class loader (caller=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk): ok
+12-24 14:46:28.418 W/monodroid( 5443): Failed to create directory '/data/user/0/com.Imasoda.SasMobile/files/.__override__/arm64-v8a'. File exists
+12-24 14:46:28.426 W/monodroid( 5443): Creating public update directory: `/data/user/0/com.Imasoda.SasMobile/files/.__override__/arm64-v8a`
+12-24 14:46:28.438 W/SasMobile:probe( 5443): Attempt to remove non-JNI local reference
+12-24 14:46:28.424 W/SasMobile:probe( 5443): type=1400 audit(0.0:1402): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:28.446 W/monodroid( 5443): runtime args empty
+12-24 14:46:28.424 W/SasMobile:probe( 5443): type=1400 audit(0.0:1403): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:28.424 W/SasMobile:probe( 5443): type=1400 audit(0.0:1404): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:28.623 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:29.441 D/nativeloader( 5443): Load /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64/libSystem.Security.Cryptography.Native.Android.so using ns clns-7 from class loader (caller=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk): ok
+12-24 14:46:29.442 D/DOTNET  ( 5443): AndroidCryptoNative_InitLibraryOnLoad: jint AndroidCryptoNative_InitLibraryOnLoad(JavaVM *, void *) in /__w/1/s/src/runtime/src/native/libs/System.Security.Cryptography.Native.Android/pal_jni.c
+12-24 14:46:29.446 D/DOTNET  ( 5443): GetOptionalClassGRef: optional class com/android/org/conscrypt/OpenSSLEngineImpl was not found
+12-24 14:46:29.476 D/nativeloader( 5443): Load /data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/lib/arm64/libxamarin-debug-app-helper.so using ns clns-7 from class loader (caller=/data/app/~~FnnYyb-0M49Erkv7hw_nFg==/com.Imasoda.SasMobile-ZmSq7dO4pVMD2yJ9J8IrnA==/base.apk): ok
+12-24 14:46:31.490 W/SasMobile:probe( 5443): Attempt to remove non-JNI local reference
+12-24 14:46:34.259 D/com.Imasoda.SasMobile:probe( 5443): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-24 14:46:34.262 D/com.Imasoda.SasMobile:probe( 5443): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-24 14:46:34.256 W/SasMobile:probe( 5443): type=1400 audit(0.0:1405): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:34.256 W/SasMobile:probe( 5443): type=1400 audit(0.0:1406): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:34.256 W/SasMobile:probe( 5443): type=1400 audit(0.0:1407): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=829 scontext=u:r:untrusted_app:s0:c213,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.Imasoda.SasMobile
+12-24 14:46:34.325 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly Steamworks.NET.dll
+12-24 14:46:34.326 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.326 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:34.326 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly Steamworks.NET.dll
+12-24 14:46:34.326 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.532 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.ServiceModel.dll
+12-24 14:46:34.532 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.532 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:34.533 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.ServiceModel.dll
+12-24 14:46:34.533 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.554 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.Windows.Forms.dll
+12-24 14:46:34.555 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.555 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:34.555 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.Windows.Forms.dll
+12-24 14:46:34.555 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.618 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.ServiceModel.dll
+12-24 14:46:34.619 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:34.621 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:34.622 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.ServiceModel.dll
+12-24 14:46:34.622 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:35.339 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.Windows.Forms.dll
+12-24 14:46:35.341 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:35.341 W/monodroid-assembly( 5443): open_from_update_dir: assembly file DOES NOT EXIST
+12-24 14:46:35.341 W/monodroid-assembly( 5443): open_from_bundles: failed to load bundled assembly System.Windows.Forms.dll
+12-24 14:46:35.341 W/monodroid-assembly( 5443): open_from_bundles: the assembly might have been uploaded to the device with FastDev instead
+12-24 14:46:35.524 W/monodroid-assembly( 5443): Shared library 'CSteamworks' not loaded, p/invoke 'InitSafe' may fail
+12-24 14:46:35.535 W/monodroid-assembly( 5443): Shared library 'CSteamworks' not loaded, p/invoke 'InitSafe' may fail
+12-24 14:46:36.807 W/HWUI    ( 5443): Unknown dataspace 0
+12-24 14:46:36.955 I/EGL_emulation( 5443): Opening libGLESv1_CM_emulation.so
+12-24 14:46:36.962 I/EGL_emulation( 5443): Opening libGLESv2_emulation.so
+12-24 14:46:36.994 W/HWUI    ( 5443): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-24 14:46:37.040 I/Gralloc4( 5443): mapper 4.x is not supported
+12-24 14:46:37.412 I/SasMobile:probe( 5443): Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-24 14:46:37.619 I/Choreographer( 5443): Skipped 43 frames!  The application may be doing too much work on its main thread.
+12-24 14:46:37.638 I/HWUI    ( 5443): Davey! duration=768ms; Flags=1, FrameTimelineVsyncId=2629505, IntendedVsync=86246670247284, Vsync=86246720247282, InputEventId=0, HandleInputStart=86246732867800, AnimationStart=86246733808800, PerformTraversalsStart=86246733857300, DrawStart=86246912788300, FrameDeadline=86246686913950, FrameInterval=86246732818900, FrameStartTime=16666666, SyncQueued=86247018110900, SyncStart=86247018464800, IssueDrawCommandsStart=86247019670900, SwapBuffers=86247316071600, FrameCompleted=86247439018600, DequeueBufferDuration=899200, QueueBufferDuration=2740600, GpuCompleted=86247439018600, SwapBuffersCompleted=86247436376100, DisplayPresentTime=0, CommandSubmissionCompleted=86247316071600, 
+12-24 14:46:37.669 I/SasMobile:probe( 5443): Compiler allocated 5417KB to compile void android.view.ViewRootImpl.performTraversals()
+12-24 14:46:38.160 I/SasMobile:probe( 5443): Background concurrent mark compact GC freed 2513KB AllocSpace bytes, 68(11MB) LOS objects, 49% free, 2056KB/4113KB, paused 1.663ms,6.321ms total 81.195ms
+12-24 14:46:38.448 V/AndroidGameView( 5443): Device Supports
+12-24 14:46:38.461 V/AndroidGameView( 5443):  Red:5 Green:6 Blue:5 Alpha:0 Depth:24 Stencil:8 SampleBuffers:0 Samples:0
+12-24 14:46:38.463 V/AndroidGameView( 5443):  Red:5 Green:6 Blue:5 Alpha:0 Depth:24 Stencil:8 SampleBuffers:1 Samples:2
+12-24 14:46:38.466 V/AndroidGameView( 5443):  Red:8 Green:8 Blue:8 Alpha:0 Depth:24 Stencil:8 SampleBuffers:0 Samples:0
+12-24 14:46:38.471 V/AndroidGameView( 5443):  Red:8 Green:8 Blue:8 Alpha:0 Depth:24 Stencil:8 SampleBuffers:1 Samples:2
+12-24 14:46:38.474 V/AndroidGameView( 5443):  Red:8 Green:8 Blue:8 Alpha:8 Depth:24 Stencil:8 SampleBuffers:0 Samples:0
+12-24 14:46:38.477 V/AndroidGameView( 5443):  Red:8 Green:8 Blue:8 Alpha:8 Depth:24 Stencil:8 SampleBuffers:0 Samples:0
+12-24 14:46:38.478 V/AndroidGameView( 5443):  Red:8 Green:8 Blue:8 Alpha:8 Depth:24 Stencil:8 SampleBuffers:1 Samples:2
+12-24 14:46:38.480 V/AndroidGameView( 5443): Checking Config : Red:8 Green:8 Blue:8 Alpha:8 Depth:24 Stencil:0 SampleBuffers:0 Samples:0
+12-24 14:46:38.507 V/AndroidGameView( 5443): EglChooseConfig returned True and 1
+12-24 14:46:38.510 V/AndroidGameView( 5443): Selected Config : Red:8 Green:8 Blue:8 Alpha:8 Depth:24 Stencil:0 SampleBuffers:0 Samples:0
+12-24 14:46:38.542 W/monodroid-assembly( 5443): Shared library 'dl' not loaded, p/invoke 'dlopen' may fail
+12-24 14:46:38.592 W/InteractionJankMonitor( 5443): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.Imasoda.SasMobile
+12-24 14:46:38.678 W/monodroid-assembly( 5443): Shared library 'liblog' not loaded, p/invoke '__android_log_print' may fail
+12-24 14:46:38.688 I/DOTNET  ( 5443): FuncLoader.LoadLibrary libGLESv1_CM.so
+12-24 14:46:38.734 I/DOTNET  ( 5443): FuncLoader.LoadLibrary libGLESv2.so
+12-24 14:46:38.773 I/DOTNET  ( 5443): FuncLoader.LoadLibrary libGLESv3.so
+12-24 14:46:38.795 I/DOTNET  ( 5443): FuncLoader.LoadLibrary libGL.so Not Found!
+12-24 14:46:38.798 V/AndroidGameView( 5443): Creating GLES 3.2 Context
+12-24 14:46:38.810 E/EGL_emulation( 5443): eglCreateContext: EGL_BAD_CONFIG: no ES 3.2 support
+12-24 14:46:38.810 E/EGL_emulation( 5443): tid 5443: eglCreateContext(1830): error 0x3005 (EGL_BAD_CONFIG)
+12-24 14:46:38.812 V/AndroidGameView( 5443): GLES 3.2 Not Supported. Bad Config
+12-24 14:46:38.813 V/AndroidGameView( 5443): Creating GLES 3.1 Context
+12-24 14:46:38.813 E/EGL_emulation( 5443): eglCreateContext: EGL_BAD_CONFIG: no ES 3.1 support
+12-24 14:46:38.813 E/EGL_emulation( 5443): tid 5443: eglCreateContext(1824): error 0x3005 (EGL_BAD_CONFIG)
+12-24 14:46:38.814 V/AndroidGameView( 5443): GLES 3.1 Not Supported. Bad Config
+12-24 14:46:38.815 V/AndroidGameView( 5443): Creating GLES 3.0 Context
+12-24 14:46:38.827 V/AndroidGameView( 5443): Created GLES 3.0 Context
+12-24 14:46:38.873 V/GL      ( 5443): Loading Entry Points
+12-24 14:46:38.873 W/monodroid-assembly( 5443): Shared library 'dl' not loaded, p/invoke 'dlsym' may fail
+12-24 14:46:38.877 V/GL      ( 5443): Bound ES
+12-24 14:46:39.262 V/GL      ( 5443): Supported Extensions
+12-24 14:46:39.264 V/GL      ( 5443):    GL_EXT_debug_marker
+12-24 14:46:39.264 V/GL      ( 5443):    GL_EXT_robustness
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_EGL_sync
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_EGL_image
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_EGL_image_external
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_depth24
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_depth32
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_element_index_uint
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_texture_float
+12-24 14:46:39.265 V/GL      ( 5443):    GL_OES_texture_float_linear
+12-24 14:46:39.266 V/GL      ( 5443):    GL_OES_compressed_paletted_texture
+12-24 14:46:39.266 V/GL      ( 5443):    GL_OES_compressed_ETC1_RGB8_texture
+12-24 14:46:39.266 V/GL      ( 5443):    GL_OES_depth_texture
+12-24 14:46:39.266 V/GL      ( 5443):    GL_OES_texture_half_float
+12-24 14:46:39.266 V/GL      ( 5443):    GL_OES_texture_half_float_linear
+12-24 14:46:39.269 V/GL      ( 5443):    GL_OES_packed_depth_stencil
+12-24 14:46:39.270 V/GL      ( 5443):    GL_OES_vertex_half_float
+12-24 14:46:39.270 V/GL      ( 5443):    GL_OES_standard_derivatives
+12-24 14:46:39.270 V/GL      ( 5443):    GL_OES_texture_npot
+12-24 14:46:39.271 V/GL      ( 5443):    GL_OES_rgb8_rgba8
+12-24 14:46:39.272 V/GL      ( 5443):    GL_EXT_color_buffer_float
+12-24 14:46:39.272 V/GL      ( 5443):    GL_EXT_color_buffer_half_float
+12-24 14:46:39.274 V/GL      ( 5443):    GL_EXT_texture_format_BGRA8888
+12-24 14:46:39.275 V/GL      ( 5443):    GL_APPLE_texture_format_BGRA8888
+12-24 14:46:39.291 V/GL      ( 5443):    ANDROID_EMU_CHECKSUM_HELPER_v1
+12-24 14:46:39.291 V/GL      ( 5443):    ANDROID_EMU_native_sync_v2
+12-24 14:46:39.292 V/GL      ( 5443):    ANDROID_EMU_dma_v1
+12-24 14:46:39.292 V/GL      ( 5443):    ANDROID_EMU_direct_mem
+12-24 14:46:39.293 V/GL      ( 5443):    ANDROID_EMU_host_composition_v1
+12-24 14:46:39.294 V/GL      ( 5443):    ANDROID_EMU_host_composition_v2
+12-24 14:46:39.296 V/GL      ( 5443):    ANDROID_EMU_vulkan
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_deferred_vulkan_commands
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_vulkan_null_optional_strings
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_vulkan_create_resources_with_requirements
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_YUV_Cache
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_vulkan_ignored_handles
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_has_shared_slots_host_memory_allocator
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_vulkan_free_memory_sync
+12-24 14:46:39.298 V/GL      ( 5443):    ANDROID_EMU_vulkan_shader_float16_int8
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_vulkan_async_queue_submit
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_vulkan_queue_submit_with_commands
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_sync_buffer_data
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_vulkan_async_qsri
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_read_color_buffer_dma
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_hwc_multi_configs
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_hwc_color_transform
+12-24 14:46:39.299 V/GL      ( 5443):    ANDROID_EMU_hwc_display_power_mode
+12-24 14:46:39.303 V/GL      ( 5443):    GL_OES_EGL_image_external_essl3
+12-24 14:46:39.306 V/GL      ( 5443):    GL_OES_vertex_array_object
+12-24 14:46:39.306 V/GL      ( 5443):    GL_KHR_texture_compression_astc_ldr
+12-24 14:46:39.307 V/GL      ( 5443):    ANDROID_EMU_host_side_tracing
+12-24 14:46:39.307 V/GL      ( 5443):    ANDROID_EMU_gles_max_version_3_0
+12-24 14:46:39.310 V/GL      ( 5443):    
+12-24 14:46:39.330 I/Choreographer( 5443): Skipped 66 frames!  The application may be doing too much work on its main thread.
+12-24 14:46:39.815 D/MonoGame( 5443): GraphicsDeviceManager.ResetClientBounds: newClientBounds={X:0 Y:0 Width:640 Height:360}
+12-24 14:46:40.115 D/MonoGame( 5443): GraphicsDeviceManager.ResetClientBounds: newClientBounds={X:0 Y:0 Width:640 Height:360}
+12-24 14:46:40.190 D/MonoGame( 5443): GraphicsDeviceManager.ResetClientBounds: newClientBounds={X:0 Y:0 Width:640 Height:360}
+12-24 14:46:40.788 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 392KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 1.078ms,2.561ms total 19.907ms
+12-24 14:46:40.895 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 1.778ms,1.054ms total 11.472ms
+12-24 14:46:41.319 I/DOTNET  ( 5443): Beginning load...
+12-24 14:46:41.326 I/DOTNET  ( 5443): Reading loc text...
+12-24 14:46:41.508 I/DOTNET  ( 5443): Read loc text.
+12-24 14:46:41.757 I/Choreographer( 5443): Skipped 100 frames!  The application may be doing too much work on its main thread.
+12-24 14:46:42.200 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 1.426ms,8.881ms total 40.334ms
+12-24 14:46:42.246 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 580us,2.613ms total 22.817ms
+12-24 14:46:42.331 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 614us,4.520ms total 20.972ms
+12-24 14:46:45.414 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 607us,5.437ms total 42.388ms
+12-24 14:46:46.399 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 564us,3.850ms total 17.453ms
+12-24 14:46:46.494 D/EGL_emulation( 5443): app_time_stats: avg=364.35ms min=16.50ms max=4204.88ms count=13
+12-24 14:46:47.013 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 1.544ms,2.097ms total 18.340ms
+12-24 14:46:47.056 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 569us,6.466ms total 16.370ms
+12-24 14:46:47.167 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 565us,1.376ms total 18.146ms
+12-24 14:46:47.259 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 771us,6.018ms total 23.850ms
+12-24 14:46:59.032 D/EGL_emulation( 5443): app_time_stats: avg=2505.87ms min=14.50ms max=11823.21ms count=5
+12-24 14:46:59.086 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 645us,7.021ms total 29.455ms
+12-24 14:46:59.169 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 736us,2.529ms total 19.204ms
+12-24 14:46:59.282 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 597us,3.598ms total 18.458ms
+12-24 14:47:04.842 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 686us,2.921ms total 16.876ms
+12-24 14:47:04.902 D/EGL_emulation( 5443): app_time_stats: avg=1956.45ms min=36.18ms max=5661.23ms count=3
+12-24 14:47:04.941 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 2.323ms,2.654ms total 27.568ms
+12-24 14:47:04.977 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 604us,1.884ms total 14.339ms
+12-24 14:47:13.728 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 678us,1.644ms total 19.040ms
+12-24 14:47:13.771 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 1.316ms,4.630ms total 20.926ms
+12-24 14:47:13.811 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 560us,2.966ms total 12.195ms
+12-24 14:47:13.875 D/EGL_emulation( 5443): app_time_stats: avg=1492.30ms min=17.59ms max=8782.96ms count=6
+12-24 14:47:13.955 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 1.364ms,4.821ms total 22.124ms
+12-24 14:47:22.791 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 4.775ms,1.285ms total 14.219ms
+12-24 14:47:22.851 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 602us,2.284ms total 22.381ms
+12-24 14:47:22.946 D/EGL_emulation( 5443): app_time_stats: avg=4534.23ms min=20.30ms max=9048.16ms count=2
+12-24 14:47:22.995 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 903us,3.728ms total 17.250ms
+12-24 14:47:23.126 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 3.516ms,1.500ms total 17.608ms
+12-24 14:47:28.846 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 575us,4.913ms total 23.658ms
+12-24 14:47:28.912 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 778us,7.326ms total 34.660ms
+12-24 14:47:28.953 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 1.824ms,2.409ms total 16.744ms
+12-24 14:47:28.993 D/EGL_emulation( 5443): app_time_stats: avg=1206.92ms min=13.83ms max=5906.42ms count=5
+12-24 14:47:31.878 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 737us,2.069ms total 18.860ms
+12-24 14:47:32.633 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2016KB/4033KB, paused 557us,6.308ms total 20.751ms
+12-24 14:47:32.878 D/EGL_emulation( 5443): app_time_stats: avg=3885.27ms min=3885.27ms max=3885.27ms count=1
+12-24 14:47:33.055 D/openal  ( 5443): [ALSOFT] (II) Initializing library v1.24.3-dc7d705 HEAD
+12-24 14:47:33.056 D/openal  ( 5443): [ALSOFT] (II) Supported backends: opensl, null, wave
+12-24 14:47:33.057 D/openal  ( 5443): [ALSOFT] (II) Loading config /etc/openal/alsoft.conf...
+12-24 14:47:33.069 D/openal  ( 5443): [ALSOFT] (II) Loading config /etc/xdg/alsoft.conf...
+12-24 14:47:33.071 D/openal  ( 5443): [ALSOFT] (II) Loading config /data/user/0/com.Imasoda.SasMobile/files/.alsoftrc...
+12-24 14:47:33.071 D/openal  ( 5443): [ALSOFT] (II) Loading config /data/user/0/com.Imasoda.SasMobile/files/.config/alsoft.conf...
+12-24 14:47:33.072 D/openal  ( 5443): [ALSOFT] (II) Got binary: "/system/bin/arm64", "app_process64"
+12-24 14:47:33.073 D/openal  ( 5443): [ALSOFT] (II) Loading config /system/bin/arm64/alsoft.conf...
+12-24 14:47:33.076 D/openal  ( 5443): [ALSOFT] (II) Extensions: +NEON
+12-24 14:47:33.086 D/openal  ( 5443): [ALSOFT] (II) Initialized backend "opensl"
+12-24 14:47:33.087 D/openal  ( 5443): [ALSOFT] (II) Added "opensl" for playback
+12-24 14:47:33.087 D/openal  ( 5443): [ALSOFT] (II) Added "opensl" for capture
+12-24 14:47:33.087 D/openal  ( 5443): [ALSOFT] (II) Opening default playback device
+12-24 14:47:33.092 D/openal  ( 5443): [ALSOFT] (II) Created device 0x7eac930f39c0, "OpenSL"
+12-24 14:47:33.128 D/OAL     ( 5443): Does not support low latency audio playback.
+12-24 14:47:33.153 D/OAL     ( 5443): Using sample rate 48000Hz and 1 buffers of 1088 frames.
+12-24 14:47:33.159 D/openal  ( 5443): [ALSOFT] (II) ALC_FREQUENCY = 48000
+12-24 14:47:33.165 D/openal  ( 5443): [ALSOFT] (II) 0x1014 = 1088 (0x440)
+12-24 14:47:33.166 D/openal  ( 5443): [ALSOFT] (II) 0x1015 = 1 (0x1)
+12-24 14:47:33.169 D/openal  ( 5443): [ALSOFT] (II) Pre-reset: Stereo, Float32, *48000hz, 960 / 2880 buffer
+12-24 14:47:33.173 D/SasMobile:probe( 5443): PlayerBase::PlayerBase()
+12-24 14:47:33.177 D/SasMobile:probe( 5443): TrackPlayerBase::TrackPlayerBase()
+12-24 14:47:33.178 I/libOpenSLES( 5443): Emulating old channel mask behavior (ignoring positional mask 0x3, using default mask 0x3 based on channel count of 2)
+12-24 14:47:33.206 D/openal  ( 5443): [ALSOFT] (II) Post-reset: Stereo, Int16, 48000hz, 960 / 2880 buffer
+12-24 14:47:33.210 D/openal  ( 5443): [ALSOFT] (II) Stereo rendering
+12-24 14:47:33.213 D/openal  ( 5443): [ALSOFT] (II) Channel config, Main: 3, Real: 2
+12-24 14:47:33.213 D/openal  ( 5443): [ALSOFT] (II) Allocating 5 channels, 20480 bytes
+12-24 14:47:33.214 D/openal  ( 5443): [ALSOFT] (II) Enabling single-band first-order ambisonic decoder
+12-24 14:47:33.215 D/openal  ( 5443): [ALSOFT] (II) Max sources: 256 (255 + 1), effect slots: 64, sends: 2
+12-24 14:47:33.225 D/openal  ( 5443): [ALSOFT] (II) Dithering enabled (16-bit, 32768)
+12-24 14:47:33.238 D/openal  ( 5443): [ALSOFT] (II) Output limiter enabled, -0.0005dB limit
+12-24 14:47:33.238 D/openal  ( 5443): [ALSOFT] (II) Fixed device latency: 1000000ns
+12-24 14:47:33.243 W/openal  ( 5443): [ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+12-24 14:47:33.245 D/openal  ( 5443): [ALSOFT] (II) Post-start: Stereo, Int16, 48000hz, 960 / 2880 buffer
+12-24 14:47:33.253 W/openal  ( 5443): [ALSOFT] (WW) Failed to load libdbus-1.so.3
+12-24 14:47:33.255 W/openal  ( 5443): [ALSOFT] (WW) D-Bus not available
+12-24 14:47:33.266 D/openal  ( 5443): [ALSOFT] (II) Increasing allocated voices to 256
+12-24 14:47:33.274 D/openal  ( 5443): [ALSOFT] (II) Created context 0x7eab37cd5870
+12-24 14:47:33.304 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:47:33.305 D/AudioTrack( 5443): stop(57): called with 2880 frames delivered
+12-24 14:47:33.662 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 472KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 950us,1.376ms total 26.176ms
+12-24 14:47:33.726 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 4.850ms,1.332ms total 22.177ms
+12-24 14:47:33.891 D/EGL_emulation( 5443): app_time_stats: avg=25.56ms min=9.11ms max=90.31ms count=36
+12-24 14:47:34.105 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.694ms,1.221ms total 21.709ms
+12-24 14:47:34.139 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 7.866ms,1.276ms total 19.452ms
+12-24 14:47:34.718 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 288KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 4.458ms,2.846ms total 24.888ms
+12-24 14:47:34.770 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.739ms,1.587ms total 23.004ms
+12-24 14:47:34.898 D/EGL_emulation( 5443): app_time_stats: avg=27.19ms min=8.77ms max=120.79ms count=34
+12-24 14:47:34.985 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 5.152ms,3.064ms total 22.967ms
+12-24 14:47:35.025 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 621us,1.509ms total 17.237ms
+12-24 14:47:35.322 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.114ms,3.756ms total 22.820ms
+12-24 14:47:35.381 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 598us,2.184ms total 25.310ms
+12-24 14:47:35.600 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 7.985ms,2.398ms total 32.667ms
+12-24 14:47:35.636 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 5.856ms,1.128ms total 16.786ms
+12-24 14:47:35.850 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.340ms,2.988ms total 38.045ms
+12-24 14:47:35.897 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.927ms,8.767ms total 25.095ms
+12-24 14:47:35.953 D/EGL_emulation( 5443): app_time_stats: avg=35.35ms min=11.93ms max=171.06ms count=27
+12-24 14:47:36.204 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.874ms,2.982ms total 37.756ms
+12-24 14:47:36.266 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 6.278ms,2.157ms total 35.677ms
+12-24 14:47:36.537 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.971ms,3.062ms total 26.504ms
+12-24 14:47:36.586 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.184ms,4.775ms total 30.576ms
+12-24 14:47:36.780 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.848ms,3.715ms total 22.012ms
+12-24 14:47:36.978 D/EGL_emulation( 5443): app_time_stats: avg=47.34ms min=10.65ms max=249.58ms count=21
+12-24 14:47:37.088 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.468ms,8.899ms total 32.963ms
+12-24 14:47:37.130 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 749us,6.339ms total 24.009ms
+12-24 14:47:37.499 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.114ms,1.486ms total 17.526ms
+12-24 14:47:37.549 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.535ms,3.964ms total 29.291ms
+12-24 14:47:37.882 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 740us,8.307ms total 39.491ms
+12-24 14:47:37.920 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.327ms,2.366ms total 20.532ms
+12-24 14:47:38.024 D/EGL_emulation( 5443): app_time_stats: avg=28.79ms min=9.66ms max=135.29ms count=33
+12-24 14:47:38.551 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 320KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 5.056ms,1.283ms total 21.093ms
+12-24 14:47:38.611 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 576us,2.905ms total 26.598ms
+12-24 14:47:38.983 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.456ms,5.722ms total 24.470ms
+12-24 14:47:39.031 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 638us,3.528ms total 22.422ms
+12-24 14:47:39.058 D/EGL_emulation( 5443): app_time_stats: avg=27.59ms min=11.71ms max=117.68ms count=34
+12-24 14:47:39.419 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.766ms,5.922ms total 36.113ms
+12-24 14:47:39.495 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.139ms,6.573ms total 28.323ms
+12-24 14:47:40.028 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 256KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 592us,3.022ms total 41.475ms
+12-24 14:47:40.077 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.625ms,5.130ms total 18.278ms
+12-24 14:47:40.094 D/EGL_emulation( 5443): app_time_stats: avg=31.37ms min=11.76ms max=109.76ms count=31
+12-24 14:47:40.325 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 616us,7.204ms total 26.479ms
+12-24 14:47:40.378 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.384ms,1.170ms total 15.461ms
+12-24 14:47:40.658 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.632ms,1.977ms total 17.321ms
+12-24 14:47:40.694 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 616us,2.107ms total 18.320ms
+12-24 14:47:41.043 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 881us,1.141ms total 20.735ms
+12-24 14:47:41.090 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.618ms,1.893ms total 15.954ms
+12-24 14:47:41.112 D/EGL_emulation( 5443): app_time_stats: avg=29.49ms min=11.88ms max=177.47ms count=32
+12-24 14:47:41.493 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 5.456ms,2.031ms total 28.237ms
+12-24 14:47:42.043 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 616us,1.511ms total 24.399ms
+12-24 14:47:42.234 D/EGL_emulation( 5443): app_time_stats: avg=70.97ms min=11.39ms max=785.50ms count=15
+12-24 14:47:42.888 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.621ms,4.030ms total 22.293ms
+12-24 14:47:42.952 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.507ms,4.381ms total 30.189ms
+12-24 14:47:43.239 D/EGL_emulation( 5443): app_time_stats: avg=39.49ms min=10.94ms max=233.65ms count=24
+12-24 14:47:43.640 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 352KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 605us,3.593ms total 18.087ms
+12-24 14:47:44.248 D/EGL_emulation( 5443): app_time_stats: avg=20.70ms min=8.36ms max=67.27ms count=42
+12-24 14:47:44.520 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 480KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.149ms,2.229ms total 16.681ms
+12-24 14:47:45.266 D/EGL_emulation( 5443): app_time_stats: avg=19.80ms min=11.63ms max=62.36ms count=44
+12-24 14:47:45.416 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 480KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.320ms,4.363ms total 16.809ms
+12-24 14:47:46.267 D/EGL_emulation( 5443): app_time_stats: avg=20.30ms min=10.25ms max=71.20ms count=39
+12-24 14:47:46.432 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 480KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 641us,6.912ms total 34.172ms
+12-24 14:47:46.934 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 288KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 631us,1.258ms total 19.176ms
+12-24 14:47:47.313 D/EGL_emulation( 5443): app_time_stats: avg=24.65ms min=9.22ms max=80.40ms count=37
+12-24 14:47:47.821 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 416KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.306ms,14.014ms total 29.618ms
+12-24 14:47:48.326 D/EGL_emulation( 5443): app_time_stats: avg=21.79ms min=9.69ms max=80.28ms count=40
+12-24 14:47:48.642 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 480KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 4.543ms,4.904ms total 28.806ms
+12-24 14:47:49.347 D/EGL_emulation( 5443): app_time_stats: avg=20.41ms min=10.88ms max=85.04ms count=43
+12-24 14:47:49.471 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 416KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.534ms,7.054ms total 26.105ms
+12-24 14:47:50.235 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 384KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.933ms,4.654ms total 28.258ms
+12-24 14:47:50.352 D/EGL_emulation( 5443): app_time_stats: avg=22.57ms min=8.18ms max=79.75ms count=39
+12-24 14:47:50.950 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 384KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.533ms,5.609ms total 31.918ms
+12-24 14:47:51.373 D/EGL_emulation( 5443): app_time_stats: avg=19.62ms min=10.55ms max=75.09ms count=44
+12-24 14:47:51.943 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 544KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 637us,4.027ms total 17.773ms
+12-24 14:47:52.387 D/EGL_emulation( 5443): app_time_stats: avg=18.75ms min=8.86ms max=64.19ms count=44
+12-24 14:47:52.764 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 384KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.119ms,3.629ms total 33.563ms
+12-24 14:47:53.407 D/EGL_emulation( 5443): app_time_stats: avg=28.62ms min=11.20ms max=111.40ms count=33
+12-24 14:47:53.727 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 416KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.971ms,4.218ms total 29.477ms
+12-24 14:47:54.435 D/EGL_emulation( 5443): app_time_stats: avg=25.26ms min=9.36ms max=105.86ms count=36
+12-24 14:47:54.602 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 448KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.695ms,1.191ms total 22.659ms
+12-24 14:47:55.442 D/EGL_emulation( 5443): app_time_stats: avg=18.32ms min=10.39ms max=78.61ms count=46
+12-24 14:47:55.545 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 512KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 760us,3.982ms total 24.804ms
+12-24 14:47:56.433 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 480KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.203ms,1.288ms total 19.170ms
+12-24 14:47:56.450 D/EGL_emulation( 5443): app_time_stats: avg=18.59ms min=9.63ms max=64.62ms count=44
+12-24 14:47:57.313 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 480KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 9.143ms,4.785ms total 30.766ms
+12-24 14:47:57.464 D/EGL_emulation( 5443): app_time_stats: avg=18.87ms min=8.75ms max=81.61ms count=43
+12-24 14:47:58.290 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 512KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.926ms,2.431ms total 27.140ms
+12-24 14:47:58.471 D/EGL_emulation( 5443): app_time_stats: avg=18.99ms min=7.87ms max=80.78ms count=43
+12-24 14:47:59.106 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 416KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.421ms,4.571ms total 31.334ms
+12-24 14:47:59.225 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 889us,4.209ms total 21.850ms
+12-24 14:48:02.358 D/EGL_emulation( 5443): app_time_stats: avg=143.85ms min=10.61ms max=3200.59ms count=26
+12-24 14:48:02.398 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 608us,4.087ms total 17.011ms
+12-24 14:48:02.495 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 703us,4.945ms total 21.091ms
+12-24 14:48:05.703 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.932ms,1.015ms total 14.751ms
+12-24 14:48:06.710 D/EGL_emulation( 5443): app_time_stats: avg=1446.63ms min=17.08ms max=4261.71ms count=3
+12-24 14:48:06.796 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 599us,7.188ms total 17.644ms
+12-24 14:48:06.877 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 637us,2.523ms total 19.308ms
+12-24 14:48:10.381 D/EGL_emulation( 5443): app_time_stats: avg=1222.35ms min=40.24ms max=3567.34ms count=3
+12-24 14:48:10.494 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.825ms,3.212ms total 15.481ms
+12-24 14:48:14.361 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.186ms,3.856ms total 18.514ms
+12-24 14:48:14.629 D/EGL_emulation( 5443): app_time_stats: avg=2123.80ms min=67.59ms max=4180.01ms count=2
+12-24 14:48:15.958 D/EGL_emulation( 5443): app_time_stats: avg=1328.70ms min=1328.70ms max=1328.70ms count=1
+12-24 14:48:16.053 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 561us,4.123ms total 16.828ms
+12-24 14:48:16.138 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 580us,3.625ms total 21.491ms
+12-24 14:48:19.304 D/EGL_emulation( 5443): app_time_stats: avg=836.42ms min=19.08ms max=3237.90ms count=4
+12-24 14:48:20.345 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.533ms,4.911ms total 26.852ms
+12-24 14:48:20.382 D/EGL_emulation( 5443): app_time_stats: avg=251.09ms min=20.74ms max=870.95ms count=4
+12-24 14:48:20.403 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 582us,6.969ms total 21.187ms
+12-24 14:48:23.657 D/EGL_emulation( 5443): app_time_stats: avg=1085.56ms min=7.60ms max=3200.60ms count=3
+12-24 14:48:23.712 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 575us,6.163ms total 28.344ms
+12-24 14:48:23.755 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.265ms,5.349ms total 22.017ms
+12-24 14:48:23.873 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 643us,4.397ms total 27.930ms
+12-24 14:48:30.095 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 6.757ms,4.845ms total 28.964ms
+12-24 14:48:32.032 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 4.035ms,3.756ms total 22.582ms
+12-24 14:48:32.185 D/EGL_emulation( 5443): app_time_stats: avg=2836.27ms min=13.60ms max=8371.26ms count=3
+12-24 14:48:35.521 D/EGL_emulation( 5443): app_time_stats: avg=1665.35ms min=21.49ms max=3309.21ms count=2
+12-24 14:48:35.569 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 572us,8.877ms total 24.136ms
+12-24 14:48:35.617 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.916ms,3.686ms total 22.192ms
+12-24 14:48:38.728 D/EGL_emulation( 5443): app_time_stats: avg=1065.78ms min=11.65ms max=3072.33ms count=3
+12-24 14:48:38.783 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.935ms,5.455ms total 24.758ms
+12-24 14:48:38.816 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 6.540ms,1.244ms total 18.171ms
+12-24 14:48:42.111 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 630us,7.631ms total 25.996ms
+12-24 14:48:42.946 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.886ms,2.238ms total 16.413ms
+12-24 14:48:43.225 D/EGL_emulation( 5443): app_time_stats: avg=2248.45ms min=113.23ms max=4383.67ms count=2
+12-24 14:48:45.015 D/EGL_emulation( 5443): app_time_stats: avg=447.12ms min=44.56ms max=860.56ms count=4
+12-24 14:48:45.084 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 580us,1.947ms total 27.667ms
+12-24 14:48:45.133 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 789us,2.345ms total 21.478ms
+12-24 14:48:49.140 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.385ms,6.212ms total 24.963ms
+12-24 14:48:49.410 D/EGL_emulation( 5443): app_time_stats: avg=2197.23ms min=166.70ms max=4227.76ms count=2
+12-24 14:48:49.517 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 559us,2.394ms total 21.727ms
+12-24 14:48:52.605 D/EGL_emulation( 5443): app_time_stats: avg=1596.99ms min=46.00ms max=3147.99ms count=2
+12-24 14:48:52.645 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 569us,1.782ms total 15.432ms
+12-24 14:48:52.953 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 605us,2.166ms total 28.504ms
+12-24 14:48:56.093 D/EGL_emulation( 5443): app_time_stats: avg=695.14ms min=9.85ms max=3204.02ms count=5
+12-24 14:48:56.135 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 1.450ms,1.754ms total 18.135ms
+12-24 14:48:59.553 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.119ms,10.119ms total 33.828ms
+12-24 14:49:00.527 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 32KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 624us,5.797ms total 28.916ms
+12-24 14:49:00.847 D/EGL_emulation( 5443): app_time_stats: avg=1584.04ms min=33.32ms max=4655.87ms count=3
+12-24 14:49:01.920 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 384KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.040ms,9.757ms total 30.712ms
+12-24 14:49:01.959 D/EGL_emulation( 5443): app_time_stats: avg=30.40ms min=10.65ms max=191.16ms count=32
+12-24 14:49:02.583 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 320KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 9.955ms,2.097ms total 50.888ms
+12-24 14:49:02.975 D/EGL_emulation( 5443): app_time_stats: avg=25.27ms min=10.73ms max=106.25ms count=35
+12-24 14:49:03.920 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 544KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 5.022ms,2.559ms total 30.199ms
+12-24 14:49:03.981 D/EGL_emulation( 5443): app_time_stats: avg=24.71ms min=8.76ms max=111.23ms count=34
+12-24 14:49:04.411 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 256KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 590us,3.893ms total 23.365ms
+12-24 14:49:04.990 D/EGL_emulation( 5443): app_time_stats: avg=24.74ms min=11.35ms max=79.32ms count=35
+12-24 14:49:05.235 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 352KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 4.815ms,2.492ms total 52.692ms
+12-24 14:49:06.011 D/EGL_emulation( 5443): app_time_stats: avg=26.90ms min=11.30ms max=73.86ms count=33
+12-24 14:49:06.199 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 384KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.007ms,7.975ms total 35.994ms
+12-24 14:49:06.691 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 848us,2.920ms total 30.133ms
+12-24 14:49:07.022 D/EGL_emulation( 5443): app_time_stats: avg=32.40ms min=13.18ms max=126.05ms count=27
+12-24 14:49:07.178 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.416ms,7.221ms total 36.094ms
+12-24 14:49:08.578 D/EGL_emulation( 5443): app_time_stats: avg=189.00ms min=11.28ms max=1254.80ms count=8
+12-24 14:49:09.782 D/EGL_emulation( 5443): app_time_stats: avg=1203.52ms min=1203.52ms max=1203.52ms count=1
+12-24 14:49:10.994 D/EGL_emulation( 5443): app_time_stats: avg=1204.68ms min=1204.68ms max=1204.68ms count=1
+12-24 14:49:11.049 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 3.002ms,2.630ms total 27.481ms
+12-24 14:49:11.129 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 641us,5.191ms total 30.350ms
+12-24 14:49:15.936 D/EGL_emulation( 5443): app_time_stats: avg=1233.03ms min=22.66ms max=4756.18ms count=4
+12-24 14:49:16.011 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.011ms,7.785ms total 26.627ms
+12-24 14:49:16.115 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.726ms,2.460ms total 19.631ms
+12-24 14:49:17.010 D/EGL_emulation( 5443): app_time_stats: avg=46.96ms min=9.59ms max=447.11ms count=21
+12-24 14:49:17.101 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 256KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 570us,5.165ms total 25.881ms
+12-24 14:49:17.559 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 595us,3.077ms total 18.474ms
+12-24 14:49:18.026 D/EGL_emulation( 5443): app_time_stats: avg=55.99ms min=14.08ms max=626.60ms count=17
+12-24 14:49:18.485 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 384KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 2.078ms,5.434ms total 43.440ms
+12-24 14:49:19.058 D/EGL_emulation( 5443): app_time_stats: avg=26.99ms min=7.60ms max=137.84ms count=32
+12-24 14:49:19.499 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 416KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 640us,2.714ms total 52.539ms
+12-24 14:49:20.085 D/EGL_emulation( 5443): app_time_stats: avg=32.58ms min=10.37ms max=123.81ms count=29
+12-24 14:49:21.115 D/EGL_emulation( 5443): app_time_stats: avg=29.32ms min=10.66ms max=197.91ms count=31
+12-24 14:49:21.749 I/DOTNET  ( 5443): Done
+12-24 14:49:22.131 D/EGL_emulation( 5443): app_time_stats: avg=22.23ms min=8.34ms max=41.94ms count=39
+12-24 14:49:23.551 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1252KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2020KB/4041KB, paused 2.180ms,4.521ms total 22.080ms
+12-24 14:49:26.523 D/EGL_emulation( 5443): app_time_stats: avg=159.35ms min=11.51ms max=3775.55ms count=27
+12-24 14:49:27.532 D/EGL_emulation( 5443): app_time_stats: avg=336.50ms min=58.70ms max=781.50ms count=3
+12-24 14:49:27.605 D/openal  ( 5443): [ALSOFT] (II) Increasing allocated context properties to 2
+12-24 14:49:27.634 D/openal  ( 5443): [ALSOFT] (II) Increasing allocated voice properties to 32
+12-24 14:49:27.716 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:49:27.716 D/AudioTrack( 5443): stop(57): called with 5493120 frames delivered
+12-24 14:49:27.738 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:49:27.739 D/AudioTrack( 5443): stop(57): called with 960 frames delivered
+12-24 14:49:28.573 D/EGL_emulation( 5443): app_time_stats: avg=64.66ms min=45.34ms max=135.67ms count=16
+12-24 14:49:28.838 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 316KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2024KB/4049KB, paused 776us,2.339ms total 21.243ms
+12-24 14:49:29.594 D/EGL_emulation( 5443): app_time_stats: avg=58.94ms min=37.28ms max=127.58ms count=17
+12-24 14:49:30.674 D/EGL_emulation( 5443): app_time_stats: avg=62.60ms min=37.49ms max=95.15ms count=17
+12-24 14:49:31.741 D/EGL_emulation( 5443): app_time_stats: avg=106.38ms min=60.30ms max=307.23ms count=10
+12-24 14:49:32.787 D/EGL_emulation( 5443): app_time_stats: avg=57.85ms min=40.90ms max=87.46ms count=18
+12-24 14:49:33.813 D/EGL_emulation( 5443): app_time_stats: avg=59.35ms min=34.99ms max=109.84ms count=17
+12-24 14:49:34.991 D/EGL_emulation( 5443): app_time_stats: avg=78.31ms min=42.08ms max=242.17ms count=15
+12-24 14:49:35.317 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1080KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 2.624ms,4.155ms total 23.682ms
+12-24 14:49:35.416 W/monodroid-assembly( 5443): Shared library 'CSteamworks' not loaded, p/invoke 'SteamClient_' may fail
+12-24 14:49:35.421 W/monodroid-assembly( 5443): Shared library 'CSteamworks' not loaded, p/invoke 'SteamClient_' may fail
+12-24 14:49:35.430 I/DOTNET  ( 5443): Starting work thread for P[0]: 2: -1...
+12-24 14:49:35.838 I/DOTNET  ( 5443): Finished work thread for P[0]: 2: -1.
+12-24 14:49:35.997 D/EGL_emulation( 5443): app_time_stats: avg=143.31ms min=55.21ms max=484.63ms count=7
+12-24 14:49:37.045 D/EGL_emulation( 5443): app_time_stats: avg=60.48ms min=40.46ms max=108.19ms count=17
+12-24 14:49:38.051 D/EGL_emulation( 5443): app_time_stats: avg=52.37ms min=34.24ms max=68.23ms count=19
+12-24 14:49:38.360 D/EGL_emulation( 5443): app_time_stats: avg=60252.31ms min=275.48ms max=178257.59ms count=3
+12-24 14:49:39.031 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 800KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 3.821ms,6.059ms total 28.270ms
+12-24 14:49:39.183 D/EGL_emulation( 5443): app_time_stats: avg=102.67ms min=48.38ms max=340.24ms count=11
+12-24 14:49:39.902 D/EGL_emulation( 5443): app_time_stats: avg=255.76ms min=40.55ms max=1180.90ms count=6
+12-24 14:49:40.194 D/EGL_emulation( 5443): app_time_stats: avg=58.86ms min=36.93ms max=90.93ms count=17
+12-24 14:49:41.205 D/EGL_emulation( 5443): app_time_stats: avg=66.98ms min=49.05ms max=98.70ms count=15
+12-24 14:49:42.240 D/EGL_emulation( 5443): app_time_stats: avg=79.12ms min=55.50ms max=105.78ms count=13
+12-24 14:49:42.875 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 672KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 4.510ms,19.762ms total 45.586ms
+12-24 14:49:43.059 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 3.237ms,7.318ms total 39.422ms
+12-24 14:49:43.804 D/EGL_emulation( 5443): app_time_stats: avg=390.84ms min=87.87ms max=937.67ms count=4
+12-24 14:49:44.045 D/EGL_emulation( 5443): app_time_stats: avg=2071.20ms min=562.75ms max=3579.66ms count=2
+12-24 14:49:45.261 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 3.243ms,3.007ms total 28.203ms
+12-24 14:49:48.085 D/EGL_emulation( 5443): app_time_stats: avg=713.36ms min=95.80ms max=3600.66ms count=6
+12-24 14:49:48.206 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 3.417ms,9.540ms total 32.479ms
+12-24 14:49:49.851 D/EGL_emulation( 5443): app_time_stats: avg=1765.35ms min=1765.35ms max=1765.35ms count=1
+12-24 14:49:50.955 D/EGL_emulation( 5443): app_time_stats: avg=367.92ms min=250.03ms max=497.02ms count=3
+12-24 14:49:51.871 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 256KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 928us,3.527ms total 22.637ms
+12-24 14:49:52.183 D/EGL_emulation( 5443): app_time_stats: avg=613.78ms min=242.70ms max=984.87ms count=2
+12-24 14:49:52.278 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 645us,4.604ms total 24.201ms
+12-24 14:49:53.726 D/EGL_emulation( 5443): app_time_stats: avg=1542.80ms min=1542.80ms max=1542.80ms count=1
+12-24 14:49:54.853 D/EGL_emulation( 5443): app_time_stats: avg=562.48ms min=548.87ms max=576.09ms count=2
+12-24 14:49:55.875 D/EGL_emulation( 5443): app_time_stats: avg=170.18ms min=59.14ms max=365.46ms count=6
+12-24 14:49:56.915 D/EGL_emulation( 5443): app_time_stats: avg=79.87ms min=67.85ms max=93.65ms count=13
+12-24 14:49:58.107 D/EGL_emulation( 5443): app_time_stats: avg=118.89ms min=59.63ms max=296.02ms count=10
+12-24 14:49:59.304 D/EGL_emulation( 5443): app_time_stats: avg=85.21ms min=60.89ms max=205.05ms count=14
+12-24 14:49:59.643 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:49:59.643 D/AudioTrack( 5443): stop(57): called with 1533120 frames delivered
+12-24 14:50:00.403 D/EGL_emulation( 5443): app_time_stats: avg=99.87ms min=79.76ms max=134.93ms count=11
+12-24 14:50:01.462 D/EGL_emulation( 5443): app_time_stats: avg=81.38ms min=51.07ms max=110.79ms count=13
+12-24 14:50:02.493 D/EGL_emulation( 5443): app_time_stats: avg=93.48ms min=59.96ms max=256.71ms count=11
+12-24 14:50:03.507 D/EGL_emulation( 5443): app_time_stats: avg=72.08ms min=59.46ms max=104.32ms count=14
+12-24 14:50:04.556 D/EGL_emulation( 5443): app_time_stats: avg=69.60ms min=47.34ms max=101.38ms count=15
+12-24 14:50:04.942 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1344KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 1.605ms,8.652ms total 35.012ms
+12-24 14:50:05.565 D/EGL_emulation( 5443): app_time_stats: avg=71.86ms min=49.53ms max=164.82ms count=14
+12-24 14:50:06.599 D/EGL_emulation( 5443): app_time_stats: avg=103.32ms min=54.94ms max=279.41ms count=10
+12-24 14:50:07.700 D/EGL_emulation( 5443): app_time_stats: avg=157.06ms min=67.08ms max=503.61ms count=7
+12-24 14:50:08.708 D/EGL_emulation( 5443): app_time_stats: avg=71.57ms min=51.47ms max=107.46ms count=14
+12-24 14:50:09.754 D/EGL_emulation( 5443): app_time_stats: avg=65.26ms min=51.89ms max=82.05ms count=16
+12-24 14:50:10.771 D/EGL_emulation( 5443): app_time_stats: avg=84.67ms min=49.24ms max=273.88ms count=12
+12-24 14:50:11.807 D/EGL_emulation( 5443): app_time_stats: avg=73.86ms min=52.25ms max=103.13ms count=14
+12-24 14:50:12.809 D/EGL_emulation( 5443): app_time_stats: avg=76.65ms min=46.18ms max=110.66ms count=13
+12-24 14:50:13.815 D/EGL_emulation( 5443): app_time_stats: avg=76.44ms min=52.01ms max=104.80ms count=13
+12-24 14:50:14.851 D/EGL_emulation( 5443): app_time_stats: avg=86.26ms min=55.04ms max=271.49ms count=12
+12-24 14:50:15.865 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1504KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 4.173ms,1.558ms total 22.081ms
+12-24 14:50:15.979 D/EGL_emulation( 5443): app_time_stats: avg=74.97ms min=49.13ms max=179.26ms count=15
+12-24 14:50:17.044 D/EGL_emulation( 5443): app_time_stats: avg=75.93ms min=58.69ms max=105.40ms count=14
+12-24 14:50:18.069 D/EGL_emulation( 5443): app_time_stats: avg=72.85ms min=53.72ms max=102.66ms count=14
+12-24 14:50:19.120 D/EGL_emulation( 5443): app_time_stats: avg=95.08ms min=42.73ms max=248.90ms count=11
+12-24 14:50:20.198 D/EGL_emulation( 5443): app_time_stats: avg=89.65ms min=62.74ms max=124.05ms count=12
+12-24 14:50:21.282 D/EGL_emulation( 5443): app_time_stats: avg=89.94ms min=67.19ms max=142.62ms count=12
+12-24 14:50:22.339 D/EGL_emulation( 5443): app_time_stats: avg=88.01ms min=56.00ms max=264.28ms count=12
+12-24 14:50:23.350 D/EGL_emulation( 5443): app_time_stats: avg=76.80ms min=54.32ms max=96.24ms count=13
+12-24 14:50:24.402 D/EGL_emulation( 5443): app_time_stats: avg=74.91ms min=53.89ms max=98.91ms count=14
+12-24 14:50:25.444 D/EGL_emulation( 5443): app_time_stats: avg=69.36ms min=44.14ms max=92.39ms count=15
+12-24 14:50:26.539 D/EGL_emulation( 5443): app_time_stats: avg=109.47ms min=59.90ms max=447.71ms count=10
+12-24 14:50:26.611 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1440KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 644us,6.828ms total 30.829ms
+12-24 14:50:27.548 D/EGL_emulation( 5443): app_time_stats: avg=125.91ms min=70.48ms max=262.04ms count=8
+12-24 14:50:28.599 D/EGL_emulation( 5443): app_time_stats: avg=87.46ms min=61.41ms max=148.57ms count=12
+12-24 14:50:29.889 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 288KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 608us,5.391ms total 27.281ms
+12-24 14:50:33.048 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 841us,7.057ms total 37.029ms
+12-24 14:50:34.003 D/EGL_emulation( 5443): app_time_stats: avg=2694.17ms min=234.22ms max=5154.11ms count=2
+12-24 14:50:35.017 D/EGL_emulation( 5443): app_time_stats: avg=100.27ms min=58.96ms max=340.34ms count=10
+12-24 14:50:36.028 D/EGL_emulation( 5443): app_time_stats: avg=71.73ms min=51.33ms max=94.61ms count=14
+12-24 14:50:37.042 D/EGL_emulation( 5443): app_time_stats: avg=72.26ms min=45.23ms max=87.70ms count=14
+12-24 14:50:38.042 D/EGL_emulation( 5443): app_time_stats: avg=71.22ms min=56.30ms max=84.00ms count=14
+12-24 14:50:39.110 D/EGL_emulation( 5443): app_time_stats: avg=88.83ms min=58.91ms max=267.77ms count=12
+12-24 14:50:40.158 D/EGL_emulation( 5443): app_time_stats: avg=74.44ms min=47.87ms max=122.19ms count=14
+12-24 14:50:41.197 D/EGL_emulation( 5443): app_time_stats: avg=68.89ms min=54.41ms max=79.57ms count=15
+12-24 14:50:42.403 D/EGL_emulation( 5443): app_time_stats: avg=85.91ms min=50.52ms max=247.19ms count=14
+12-24 14:50:42.463 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1216KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 3.075ms,5.643ms total 23.340ms
+12-24 14:50:42.815 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:50:42.815 D/AudioTrack( 5443): stop(57): called with 2070720 frames delivered
+12-24 14:50:43.441 D/EGL_emulation( 5443): app_time_stats: avg=86.45ms min=54.06ms max=143.66ms count=12
+12-24 14:50:44.447 D/EGL_emulation( 5443): app_time_stats: avg=76.93ms min=66.90ms max=93.27ms count=13
+12-24 14:50:45.543 D/EGL_emulation( 5443): app_time_stats: avg=83.37ms min=59.65ms max=96.45ms count=13
+12-24 14:50:46.598 D/EGL_emulation( 5443): app_time_stats: avg=95.66ms min=56.57ms max=232.80ms count=11
+12-24 14:50:47.633 D/EGL_emulation( 5443): app_time_stats: avg=68.48ms min=47.15ms max=92.07ms count=15
+12-24 14:50:48.674 D/EGL_emulation( 5443): app_time_stats: avg=74.16ms min=55.60ms max=96.35ms count=14
+12-24 14:50:49.693 D/EGL_emulation( 5443): app_time_stats: avg=67.69ms min=52.64ms max=80.59ms count=15
+12-24 14:50:50.759 D/EGL_emulation( 5443): app_time_stats: avg=88.75ms min=55.81ms max=325.38ms count=12
+12-24 14:50:51.828 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1248KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 628us,8.445ms total 28.142ms
+12-24 14:50:53.344 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 64KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 2.041ms,2.320ms total 26.403ms
+12-24 14:50:55.961 D/EGL_emulation( 5443): app_time_stats: avg=1733.56ms min=95.35ms max=5006.02ms count=3
+12-24 14:50:56.211 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 96KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 3.617ms,10.125ms total 31.407ms
+12-24 14:50:57.927 D/EGL_emulation( 5443): app_time_stats: avg=1964.28ms min=1964.28ms max=1964.28ms count=1
+12-24 14:50:58.939 D/EGL_emulation( 5443): app_time_stats: avg=126.00ms min=85.13ms max=221.70ms count=8
+12-24 14:50:59.943 D/EGL_emulation( 5443): app_time_stats: avg=111.48ms min=90.01ms max=163.04ms count=9
+12-24 14:51:01.032 D/EGL_emulation( 5443): app_time_stats: avg=135.89ms min=97.02ms max=324.76ms count=8
+12-24 14:51:02.040 D/EGL_emulation( 5443): app_time_stats: avg=111.00ms min=96.34ms max=126.58ms count=9
+12-24 14:51:03.113 D/EGL_emulation( 5443): app_time_stats: avg=119.01ms min=105.52ms max=130.47ms count=9
+12-24 14:51:04.169 D/EGL_emulation( 5443): app_time_stats: avg=117.14ms min=104.05ms max=144.92ms count=9
+12-24 14:51:05.236 D/EGL_emulation( 5443): app_time_stats: avg=152.01ms min=100.61ms max=325.60ms count=7
+12-24 14:51:06.026 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:51:06.028 D/AudioTrack( 5443): stop(57): called with 1114560 frames delivered
+12-24 14:51:06.384 D/EGL_emulation( 5443): app_time_stats: avg=114.68ms min=99.99ms max=155.31ms count=10
+12-24 14:51:07.434 D/EGL_emulation( 5443): app_time_stats: avg=131.17ms min=113.09ms max=158.29ms count=8
+12-24 14:51:08.492 D/EGL_emulation( 5443): app_time_stats: avg=131.84ms min=93.23ms max=301.59ms count=8
+12-24 14:51:08.557 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1024KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 1.963ms,4.332ms total 33.141ms
+12-24 14:51:09.506 D/EGL_emulation( 5443): app_time_stats: avg=112.54ms min=94.96ms max=182.90ms count=9
+12-24 14:51:10.596 D/EGL_emulation( 5443): app_time_stats: avg=108.61ms min=93.70ms max=129.42ms count=10
+12-24 14:51:11.615 D/EGL_emulation( 5443): app_time_stats: avg=113.20ms min=98.30ms max=135.38ms count=9
+12-24 14:51:12.641 D/EGL_emulation( 5443): app_time_stats: avg=145.84ms min=101.08ms max=309.33ms count=7
+12-24 14:51:13.741 D/EGL_emulation( 5443): app_time_stats: avg=122.14ms min=107.82ms max=152.63ms count=9
+12-24 14:51:14.766 D/EGL_emulation( 5443): app_time_stats: avg=113.79ms min=98.48ms max=129.93ms count=9
+12-24 14:51:15.868 D/EGL_emulation( 5443): app_time_stats: avg=122.10ms min=109.64ms max=181.54ms count=9
+12-24 14:51:16.872 D/EGL_emulation( 5443): app_time_stats: avg=165.66ms min=105.20ms max=324.17ms count=6
+12-24 14:51:17.964 D/EGL_emulation( 5443): app_time_stats: avg=120.19ms min=105.99ms max=145.88ms count=9
+12-24 14:51:18.994 D/EGL_emulation( 5443): app_time_stats: avg=114.38ms min=95.91ms max=148.60ms count=9
+12-24 14:51:20.258 D/EGL_emulation( 5443): app_time_stats: avg=252.49ms min=160.08ms max=411.76ms count=5
+12-24 14:51:21.281 D/EGL_emulation( 5443): app_time_stats: avg=510.46ms min=301.28ms max=719.64ms count=2
+12-24 14:51:22.358 D/EGL_emulation( 5443): app_time_stats: avg=134.42ms min=90.11ms max=305.63ms count=8
+12-24 14:51:22.412 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1184KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 600us,7.874ms total 27.466ms
+12-24 14:51:23.437 D/EGL_emulation( 5443): app_time_stats: avg=107.64ms min=84.85ms max=178.44ms count=10
+12-24 14:51:24.450 D/EGL_emulation( 5443): app_time_stats: avg=112.19ms min=100.66ms max=127.12ms count=9
+12-24 14:51:25.517 D/EGL_emulation( 5443): app_time_stats: avg=133.04ms min=96.23ms max=295.44ms count=8
+12-24 14:51:26.641 D/EGL_emulation( 5443): app_time_stats: avg=111.58ms min=92.32ms max=125.82ms count=10
+12-24 14:51:27.774 D/EGL_emulation( 5443): app_time_stats: avg=161.49ms min=117.76ms max=198.87ms count=7
+12-24 14:51:29.174 D/EGL_emulation( 5443): app_time_stats: avg=199.69ms min=124.74ms max=443.92ms count=7
+12-24 14:51:30.218 D/EGL_emulation( 5443): app_time_stats: avg=115.48ms min=84.52ms max=171.48ms count=9
+12-24 14:51:31.248 D/EGL_emulation( 5443): app_time_stats: avg=102.78ms min=89.22ms max=115.05ms count=10
+12-24 14:51:32.320 D/EGL_emulation( 5443): app_time_stats: avg=97.35ms min=88.33ms max=121.71ms count=11
+12-24 14:51:33.366 D/EGL_emulation( 5443): app_time_stats: avg=115.87ms min=71.37ms max=273.20ms count=9
+12-24 14:51:34.388 D/EGL_emulation( 5443): app_time_stats: avg=113.14ms min=97.23ms max=127.87ms count=9
+12-24 14:51:35.148 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1216KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 697us,8.047ms total 39.087ms
+12-24 14:51:35.495 D/EGL_emulation( 5443): app_time_stats: avg=122.92ms min=104.22ms max=201.60ms count=9
+12-24 14:51:36.517 D/EGL_emulation( 5443): app_time_stats: avg=113.48ms min=99.60ms max=144.93ms count=9
+12-24 14:51:37.577 D/EGL_emulation( 5443): app_time_stats: avg=175.95ms min=101.64ms max=371.48ms count=6
+12-24 14:51:38.628 D/EGL_emulation( 5443): app_time_stats: avg=131.06ms min=116.46ms max=143.64ms count=8
+12-24 14:51:39.692 D/EGL_emulation( 5443): app_time_stats: avg=106.10ms min=85.06ms max=139.44ms count=10
+12-24 14:51:40.719 D/EGL_emulation( 5443): app_time_stats: avg=113.81ms min=103.53ms max=131.58ms count=9
+12-24 14:51:41.785 D/EGL_emulation( 5443): app_time_stats: avg=132.30ms min=99.30ms max=300.56ms count=8
+12-24 14:51:42.843 D/EGL_emulation( 5443): app_time_stats: avg=117.15ms min=91.07ms max=151.42ms count=9
+12-24 14:51:43.954 D/EGL_emulation( 5443): app_time_stats: avg=185.00ms min=144.71ms max=249.95ms count=6
+12-24 14:51:44.959 D/EGL_emulation( 5443): app_time_stats: avg=167.04ms min=136.09ms max=192.44ms count=6
+12-24 14:51:46.048 D/EGL_emulation( 5443): app_time_stats: avg=154.88ms min=99.46ms max=365.82ms count=7
+12-24 14:51:47.062 D/EGL_emulation( 5443): app_time_stats: avg=126.73ms min=104.25ms max=187.48ms count=8
+12-24 14:51:48.110 D/EGL_emulation( 5443): app_time_stats: avg=116.41ms min=95.70ms max=150.07ms count=9
+12-24 14:51:48.555 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1184KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 3.339ms,1.922ms total 44.840ms
+12-24 14:51:49.303 D/EGL_emulation( 5443): app_time_stats: avg=148.68ms min=97.58ms max=278.29ms count=8
+12-24 14:51:50.375 D/EGL_emulation( 5443): app_time_stats: avg=118.63ms min=102.61ms max=146.55ms count=9
+12-24 14:51:51.430 D/EGL_emulation( 5443): app_time_stats: avg=105.31ms min=83.79ms max=132.44ms count=10
+12-24 14:51:52.459 D/EGL_emulation( 5443): app_time_stats: avg=102.80ms min=87.73ms max=140.20ms count=10
+12-24 14:51:53.567 D/EGL_emulation( 5443): app_time_stats: avg=137.94ms min=90.69ms max=360.46ms count=8
+12-24 14:51:54.627 D/EGL_emulation( 5443): app_time_stats: avg=117.52ms min=97.95ms max=144.30ms count=9
+12-24 14:51:55.679 D/EGL_emulation( 5443): app_time_stats: avg=105.07ms min=82.42ms max=128.75ms count=10
+12-24 14:51:56.683 D/EGL_emulation( 5443): app_time_stats: avg=110.94ms min=100.61ms max=128.91ms count=9
+12-24 14:51:57.735 D/EGL_emulation( 5443): app_time_stats: avg=131.12ms min=83.73ms max=285.87ms count=8
+12-24 14:51:58.773 D/EGL_emulation( 5443): app_time_stats: avg=102.91ms min=77.40ms max=183.94ms count=10
+12-24 14:51:59.845 D/EGL_emulation( 5443): app_time_stats: avg=118.49ms min=97.80ms max=150.36ms count=9
+12-24 14:52:00.870 D/EGL_emulation( 5443): app_time_stats: avg=127.91ms min=111.13ms max=172.89ms count=8
+12-24 14:52:01.057 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1248KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 722us,7.407ms total 42.225ms
+12-24 14:52:01.915 D/EGL_emulation( 5443): app_time_stats: avg=149.06ms min=93.14ms max=280.78ms count=7
+12-24 14:52:02.944 D/EGL_emulation( 5443): app_time_stats: avg=128.03ms min=102.89ms max=183.63ms count=8
+12-24 14:52:04.015 D/EGL_emulation( 5443): app_time_stats: avg=152.90ms min=106.33ms max=201.72ms count=7
+12-24 14:52:05.219 D/EGL_emulation( 5443): app_time_stats: avg=171.76ms min=128.93ms max=220.19ms count=7
+12-24 14:52:06.267 D/EGL_emulation( 5443): app_time_stats: avg=261.00ms min=138.45ms max=584.82ms count=4
+12-24 14:52:07.275 D/EGL_emulation( 5443): app_time_stats: avg=111.98ms min=87.53ms max=171.03ms count=9
+12-24 14:52:08.379 D/EGL_emulation( 5443): app_time_stats: avg=110.08ms min=95.07ms max=120.44ms count=10
+12-24 14:52:09.621 D/EGL_emulation( 5443): app_time_stats: avg=123.95ms min=82.65ms max=309.57ms count=10
+12-24 14:52:10.630 D/EGL_emulation( 5443): app_time_stats: avg=111.92ms min=99.73ms max=127.59ms count=9
+12-24 14:52:11.690 D/EGL_emulation( 5443): app_time_stats: avg=132.24ms min=116.66ms max=180.91ms count=8
+12-24 14:52:12.750 D/EGL_emulation( 5443): app_time_stats: avg=117.41ms min=105.08ms max=146.32ms count=9
+12-24 14:52:13.470 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1088KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 696us,12.242ms total 37.643ms
+12-24 14:52:13.778 D/EGL_emulation( 5443): app_time_stats: avg=171.28ms min=117.46ms max=400.76ms count=6
+12-24 14:52:14.807 D/EGL_emulation( 5443): app_time_stats: avg=114.11ms min=89.24ms max=158.25ms count=9
+12-24 14:52:15.916 D/EGL_emulation( 5443): app_time_stats: avg=110.86ms min=88.94ms max=134.98ms count=10
+12-24 14:52:16.953 D/EGL_emulation( 5443): app_time_stats: avg=129.38ms min=108.16ms max=138.43ms count=8
+12-24 14:52:17.956 D/EGL_emulation( 5443): app_time_stats: avg=143.14ms min=107.93ms max=300.16ms count=7
+12-24 14:52:19.011 D/EGL_emulation( 5443): app_time_stats: avg=105.44ms min=85.65ms max=127.24ms count=10
+12-24 14:52:20.116 D/EGL_emulation( 5443): app_time_stats: avg=122.31ms min=100.35ms max=186.61ms count=9
+12-24 14:52:21.192 D/EGL_emulation( 5443): app_time_stats: avg=107.17ms min=96.99ms max=124.60ms count=10
+12-24 14:52:22.285 D/EGL_emulation( 5443): app_time_stats: avg=155.95ms min=95.95ms max=333.74ms count=7
+12-24 14:52:23.310 D/EGL_emulation( 5443): app_time_stats: avg=128.09ms min=94.18ms max=178.30ms count=8
+12-24 14:52:24.407 D/EGL_emulation( 5443): app_time_stats: avg=121.23ms min=98.17ms max=139.62ms count=9
+12-24 14:52:25.444 D/EGL_emulation( 5443): app_time_stats: avg=148.02ms min=117.32ms max=174.42ms count=7
+12-24 14:52:25.705 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1120KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 4.079ms,5.251ms total 29.875ms
+12-24 14:52:26.467 D/EGL_emulation( 5443): app_time_stats: avg=170.03ms min=99.48ms max=384.89ms count=6
+12-24 14:52:27.487 D/EGL_emulation( 5443): app_time_stats: avg=127.07ms min=101.62ms max=172.66ms count=8
+12-24 14:52:28.582 D/EGL_emulation( 5443): app_time_stats: avg=109.29ms min=96.48ms max=125.23ms count=10
+12-24 14:52:29.699 D/EGL_emulation( 5443): app_time_stats: avg=139.27ms min=96.05ms max=178.15ms count=8
+12-24 14:52:30.762 D/EGL_emulation( 5443): app_time_stats: avg=263.56ms min=199.14ms max=418.99ms count=4
+12-24 14:52:31.771 D/EGL_emulation( 5443): app_time_stats: avg=125.18ms min=93.46ms max=171.50ms count=8
+12-24 14:52:32.814 D/EGL_emulation( 5443): app_time_stats: avg=103.81ms min=81.72ms max=133.30ms count=10
+12-24 14:52:34.042 D/EGL_emulation( 5443): app_time_stats: avg=111.17ms min=80.60ms max=299.02ms count=11
+12-24 14:52:35.064 D/EGL_emulation( 5443): app_time_stats: avg=101.91ms min=84.88ms max=119.04ms count=10
+12-24 14:52:36.078 D/EGL_emulation( 5443): app_time_stats: avg=92.10ms min=75.59ms max=103.18ms count=11
+12-24 14:52:37.173 D/EGL_emulation( 5443): app_time_stats: avg=109.27ms min=76.46ms max=138.82ms count=10
+12-24 14:52:38.133 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1184KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 565us,6.390ms total 30.039ms
+12-24 14:52:38.253 D/EGL_emulation( 5443): app_time_stats: avg=133.97ms min=90.25ms max=285.38ms count=8
+12-24 14:52:39.339 D/EGL_emulation( 5443): app_time_stats: avg=90.15ms min=68.57ms max=117.18ms count=12
+12-24 14:52:40.420 D/EGL_emulation( 5443): app_time_stats: avg=98.21ms min=88.74ms max=106.93ms count=11
+12-24 14:52:41.487 D/EGL_emulation( 5443): app_time_stats: avg=106.39ms min=79.61ms max=146.51ms count=10
+12-24 14:52:42.533 D/EGL_emulation( 5443): app_time_stats: avg=149.25ms min=106.80ms max=344.62ms count=7
+12-24 14:52:43.593 D/EGL_emulation( 5443): app_time_stats: avg=116.79ms min=91.85ms max=140.85ms count=9
+12-24 14:52:44.623 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:52:44.623 D/AudioTrack( 5443): stop(57): called with 4732800 frames delivered
+12-24 14:52:44.713 D/EGL_emulation( 5443): app_time_stats: avg=111.84ms min=95.05ms max=133.61ms count=10
+12-24 14:52:45.791 D/EGL_emulation( 5443): app_time_stats: avg=107.52ms min=90.80ms max=155.12ms count=10
+12-24 14:52:46.819 D/EGL_emulation( 5443): app_time_stats: avg=146.83ms min=103.91ms max=309.55ms count=7
+12-24 14:52:47.901 D/EGL_emulation( 5443): app_time_stats: avg=154.40ms min=80.76ms max=262.17ms count=7
+12-24 14:52:48.909 D/EGL_emulation( 5443): app_time_stats: avg=200.90ms min=149.76ms max=290.49ms count=5
+12-24 14:52:49.950 D/EGL_emulation( 5443): app_time_stats: avg=147.64ms min=123.85ms max=165.10ms count=7
+12-24 14:52:51.011 D/EGL_emulation( 5443): app_time_stats: avg=132.19ms min=80.64ms max=350.92ms count=8
+12-24 14:52:51.083 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1216KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 2.978ms,3.320ms total 27.318ms
+12-24 14:52:52.074 D/EGL_emulation( 5443): app_time_stats: avg=106.02ms min=82.88ms max=178.75ms count=10
+12-24 14:52:53.116 D/EGL_emulation( 5443): app_time_stats: avg=94.61ms min=73.70ms max=126.42ms count=11
+12-24 14:52:54.276 D/EGL_emulation( 5443): app_time_stats: avg=128.17ms min=88.31ms max=319.15ms count=9
+12-24 14:52:55.327 D/EGL_emulation( 5443): app_time_stats: avg=175.21ms min=149.30ms max=195.46ms count=6
+12-24 14:52:56.383 D/EGL_emulation( 5443): app_time_stats: avg=175.04ms min=153.17ms max=213.76ms count=6
+12-24 14:52:57.454 D/EGL_emulation( 5443): app_time_stats: avg=118.45ms min=93.46ms max=166.86ms count=9
+12-24 14:52:58.492 D/EGL_emulation( 5443): app_time_stats: avg=129.37ms min=94.18ms max=295.27ms count=8
+12-24 14:52:59.537 D/EGL_emulation( 5443): app_time_stats: avg=104.11ms min=90.12ms max=119.11ms count=10
+12-24 14:53:00.690 D/EGL_emulation( 5443): app_time_stats: avg=143.58ms min=92.62ms max=234.08ms count=8
+12-24 14:53:01.706 D/EGL_emulation( 5443): app_time_stats: avg=126.97ms min=95.64ms max=152.68ms count=8
+12-24 14:53:02.729 D/EGL_emulation( 5443): app_time_stats: avg=113.51ms min=84.93ms max=261.64ms count=9
+12-24 14:53:03.779 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1184KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 1.987ms,5.767ms total 46.032ms
+12-24 14:53:03.911 D/EGL_emulation( 5443): app_time_stats: avg=131.12ms min=100.76ms max=212.90ms count=9
+12-24 14:53:04.943 D/EGL_emulation( 5443): app_time_stats: avg=113.86ms min=83.78ms max=172.87ms count=9
+12-24 14:53:06.028 D/EGL_emulation( 5443): app_time_stats: avg=108.37ms min=93.73ms max=123.93ms count=10
+12-24 14:53:07.069 D/EGL_emulation( 5443): app_time_stats: avg=172.69ms min=121.70ms max=360.05ms count=6
+12-24 14:53:08.166 D/EGL_emulation( 5443): app_time_stats: avg=109.53ms min=92.91ms max=127.43ms count=10
+12-24 14:53:09.206 D/EGL_emulation( 5443): app_time_stats: avg=115.04ms min=94.40ms max=131.30ms count=9
+12-24 14:53:10.242 D/EGL_emulation( 5443): app_time_stats: avg=102.91ms min=90.60ms max=118.13ms count=10
+12-24 14:53:11.331 D/EGL_emulation( 5443): app_time_stats: avg=135.67ms min=84.35ms max=319.79ms count=8
+12-24 14:53:12.389 D/EGL_emulation( 5443): app_time_stats: avg=131.09ms min=109.42ms max=147.89ms count=8
+12-24 14:53:13.430 D/EGL_emulation( 5443): app_time_stats: avg=114.21ms min=96.17ms max=143.54ms count=9
+12-24 14:53:14.687 D/EGL_emulation( 5443): app_time_stats: avg=179.44ms min=112.67ms max=392.06ms count=7
+12-24 14:53:15.695 D/EGL_emulation( 5443): app_time_stats: avg=143.41ms min=132.04ms max=160.15ms count=7
+12-24 14:53:16.752 D/EGL_emulation( 5443): app_time_stats: avg=150.90ms min=118.15ms max=195.68ms count=7
+12-24 14:53:17.005 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1216KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 2.352ms,12.723ms total 32.395ms
+12-24 14:53:17.830 D/EGL_emulation( 5443): app_time_stats: avg=107.71ms min=78.54ms max=170.23ms count=10
+12-24 14:53:18.934 D/EGL_emulation( 5443): app_time_stats: avg=137.32ms min=93.93ms max=310.86ms count=8
+12-24 14:53:19.967 D/EGL_emulation( 5443): app_time_stats: avg=114.71ms min=98.74ms max=144.61ms count=9
+12-24 14:53:21.018 D/EGL_emulation( 5443): app_time_stats: avg=104.91ms min=90.89ms max=122.00ms count=10
+12-24 14:53:22.096 D/EGL_emulation( 5443): app_time_stats: avg=119.38ms min=100.29ms max=133.58ms count=9
+12-24 14:53:23.121 D/EGL_emulation( 5443): app_time_stats: avg=127.06ms min=86.04ms max=288.01ms count=8
+12-24 14:53:24.138 D/EGL_emulation( 5443): app_time_stats: avg=112.44ms min=92.45ms max=125.64ms count=9
+12-24 14:53:25.150 D/EGL_emulation( 5443): app_time_stats: avg=126.35ms min=100.20ms max=156.35ms count=8
+12-24 14:53:26.209 D/EGL_emulation( 5443): app_time_stats: avg=132.18ms min=107.27ms max=187.63ms count=8
+12-24 14:53:27.305 D/EGL_emulation( 5443): app_time_stats: avg=156.24ms min=108.30ms max=323.65ms count=7
+12-24 14:53:28.308 D/EGL_emulation( 5443): app_time_stats: avg=100.06ms min=76.02ms max=119.38ms count=10
+12-24 14:53:29.323 D/EGL_emulation( 5443): app_time_stats: avg=112.61ms min=96.68ms max=140.35ms count=9
+12-24 14:53:29.715 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1248KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 793us,5.653ms total 30.539ms
+12-24 14:53:30.345 D/EGL_emulation( 5443): app_time_stats: avg=127.51ms min=109.03ms max=181.55ms count=8
+12-24 14:53:31.407 D/EGL_emulation( 5443): app_time_stats: avg=132.69ms min=96.95ms max=306.38ms count=8
+12-24 14:53:32.459 D/EGL_emulation( 5443): app_time_stats: avg=130.83ms min=102.95ms max=166.76ms count=8
+12-24 14:53:33.507 D/EGL_emulation( 5443): app_time_stats: avg=130.64ms min=111.52ms max=153.77ms count=8
+12-24 14:53:34.745 D/EGL_emulation( 5443): app_time_stats: avg=123.63ms min=84.61ms max=271.65ms count=10
+12-24 14:53:35.811 D/EGL_emulation( 5443): app_time_stats: avg=106.25ms min=92.42ms max=140.54ms count=10
+12-24 14:53:36.838 D/EGL_emulation( 5443): app_time_stats: avg=113.96ms min=96.11ms max=126.70ms count=9
+12-24 14:53:37.841 D/EGL_emulation( 5443): app_time_stats: avg=111.31ms min=97.57ms max=127.29ms count=9
+12-24 14:53:38.851 D/EGL_emulation( 5443): app_time_stats: avg=126.05ms min=81.67ms max=280.41ms count=8
+12-24 14:53:39.892 D/EGL_emulation( 5443): app_time_stats: avg=104.08ms min=86.24ms max=132.37ms count=10
+12-24 14:53:40.907 D/EGL_emulation( 5443): app_time_stats: avg=112.51ms min=93.24ms max=141.92ms count=9
+12-24 14:53:41.963 D/EGL_emulation( 5443): app_time_stats: avg=105.22ms min=94.57ms max=119.18ms count=10
+12-24 14:53:42.228 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1248KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 610us,11.052ms total 27.829ms
+12-24 14:53:43.026 D/EGL_emulation( 5443): app_time_stats: avg=132.32ms min=89.56ms max=279.91ms count=8
+12-24 14:53:44.062 D/EGL_emulation( 5443): app_time_stats: avg=115.04ms min=97.81ms max=143.09ms count=9
+12-24 14:53:45.068 D/EGL_emulation( 5443): app_time_stats: avg=111.24ms min=96.55ms max=129.87ms count=9
+12-24 14:53:46.102 D/EGL_emulation( 5443): app_time_stats: avg=114.76ms min=97.36ms max=130.92ms count=9
+12-24 14:53:47.110 D/EGL_emulation( 5443): app_time_stats: avg=143.30ms min=93.73ms max=320.18ms count=7
+12-24 14:53:48.175 D/EGL_emulation( 5443): app_time_stats: avg=106.41ms min=88.32ms max=144.49ms count=10
+12-24 14:53:49.238 D/EGL_emulation( 5443): app_time_stats: avg=117.77ms min=98.08ms max=171.79ms count=9
+12-24 14:53:50.334 D/EGL_emulation( 5443): app_time_stats: avg=98.82ms min=87.67ms max=118.13ms count=11
+12-24 14:53:51.339 D/EGL_emulation( 5443): app_time_stats: avg=143.34ms min=98.71ms max=337.69ms count=7
+12-24 14:53:52.386 D/EGL_emulation( 5443): app_time_stats: avg=116.02ms min=103.10ms max=149.48ms count=9
+12-24 14:53:53.386 D/EGL_emulation( 5443): app_time_stats: avg=110.68ms min=96.37ms max=137.57ms count=9
+12-24 14:53:54.477 D/EGL_emulation( 5443): app_time_stats: avg=108.77ms min=87.52ms max=141.44ms count=10
+12-24 14:53:54.682 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1248KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 6.045ms,7.582ms total 35.236ms
+12-24 14:53:55.523 D/EGL_emulation( 5443): app_time_stats: avg=148.61ms min=101.49ms max=360.73ms count=7
+12-24 14:53:56.589 D/EGL_emulation( 5443): app_time_stats: avg=106.30ms min=93.73ms max=122.17ms count=10
+12-24 14:53:57.605 D/EGL_emulation( 5443): app_time_stats: avg=101.41ms min=84.53ms max=119.98ms count=10
+12-24 14:53:58.726 D/EGL_emulation( 5443): app_time_stats: avg=110.98ms min=97.82ms max=129.97ms count=10
+12-24 14:53:59.822 D/EGL_emulation( 5443): app_time_stats: avg=136.95ms min=82.31ms max=329.03ms count=8
+12-24 14:54:00.848 D/EGL_emulation( 5443): app_time_stats: avg=113.95ms min=93.65ms max=130.99ms count=9
+12-24 14:54:01.918 D/EGL_emulation( 5443): app_time_stats: avg=106.34ms min=93.11ms max=114.45ms count=10
+12-24 14:54:03.089 D/EGL_emulation( 5443): app_time_stats: avg=129.96ms min=97.47ms max=312.19ms count=9
+12-24 14:54:04.138 D/EGL_emulation( 5443): app_time_stats: avg=104.50ms min=97.74ms max=118.56ms count=10
+12-24 14:54:05.225 D/EGL_emulation( 5443): app_time_stats: avg=108.07ms min=91.40ms max=127.81ms count=10
+12-24 14:54:06.226 D/EGL_emulation( 5443): app_time_stats: avg=111.06ms min=99.54ms max=125.41ms count=9
+12-24 14:54:06.729 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1216KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 659us,11.456ms total 36.775ms
+12-24 14:54:07.409 D/EGL_emulation( 5443): app_time_stats: avg=196.24ms min=87.31ms max=471.63ms count=6
+12-24 14:54:08.542 D/EGL_emulation( 5443): app_time_stats: avg=161.70ms min=143.36ms max=215.35ms count=7
+12-24 14:54:09.623 D/EGL_emulation( 5443): app_time_stats: avg=134.95ms min=98.51ms max=168.90ms count=8
+12-24 14:54:10.733 D/EGL_emulation( 5443): app_time_stats: avg=137.90ms min=115.95ms max=212.45ms count=8
+12-24 14:54:11.754 D/EGL_emulation( 5443): app_time_stats: avg=145.87ms min=96.13ms max=302.02ms count=7
+12-24 14:54:12.851 D/EGL_emulation( 5443): app_time_stats: avg=121.44ms min=101.99ms max=164.12ms count=9
+12-24 14:54:13.872 D/EGL_emulation( 5443): app_time_stats: avg=101.98ms min=93.39ms max=120.18ms count=10
+12-24 14:54:14.906 D/EGL_emulation( 5443): app_time_stats: avg=114.15ms min=93.07ms max=167.59ms count=9
+12-24 14:54:16.006 D/EGL_emulation( 5443): app_time_stats: avg=219.40ms min=139.39ms max=444.60ms count=5
+12-24 14:54:17.095 D/EGL_emulation( 5443): app_time_stats: avg=136.00ms min=119.12ms max=169.76ms count=8
+12-24 14:54:18.129 D/EGL_emulation( 5443): app_time_stats: avg=113.13ms min=87.40ms max=161.76ms count=9
+12-24 14:54:19.163 D/EGL_emulation( 5443): app_time_stats: avg=93.88ms min=73.86ms max=123.87ms count=11
+12-24 14:54:19.246 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1088KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 5.557ms,6.828ms total 40.052ms
+12-24 14:54:20.250 D/EGL_emulation( 5443): app_time_stats: avg=135.28ms min=98.83ms max=312.34ms count=8
+12-24 14:54:21.292 D/EGL_emulation( 5443): app_time_stats: avg=103.52ms min=87.49ms max=136.29ms count=10
+12-24 14:54:22.160 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:54:22.160 D/AudioTrack( 5443): stop(57): called with 4680960 frames delivered
+12-24 14:54:22.294 D/EGL_emulation( 5443): app_time_stats: avg=110.93ms min=95.46ms max=178.74ms count=9
+12-24 14:54:23.906 D/EGL_emulation( 5443): app_time_stats: avg=229.78ms min=150.93ms max=663.30ms count=7
+12-24 14:54:25.020 D/EGL_emulation( 5443): app_time_stats: avg=1102.74ms min=1102.74ms max=1102.74ms count=1
+12-24 14:54:26.322 D/EGL_emulation( 5443): app_time_stats: avg=1302.22ms min=1302.22ms max=1302.22ms count=1
+12-24 14:54:27.431 D/EGL_emulation( 5443): app_time_stats: avg=367.21ms min=200.88ms max=602.39ms count=3
+12-24 14:54:28.505 D/EGL_emulation( 5443): app_time_stats: avg=178.94ms min=97.26ms max=450.04ms count=6
+12-24 14:54:29.677 D/EGL_emulation( 5443): app_time_stats: avg=167.06ms min=91.34ms max=271.09ms count=7
+12-24 14:54:31.019 D/EGL_emulation( 5443): app_time_stats: avg=334.88ms min=160.30ms max=452.49ms count=4
+12-24 14:54:32.271 D/EGL_emulation( 5443): app_time_stats: avg=625.68ms min=479.25ms max=772.12ms count=2
+12-24 14:54:32.495 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 704KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 2.238ms,4.922ms total 44.388ms
+12-24 14:54:32.560 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:54:32.560 D/AudioTrack( 5443): stop(57): called with 485760 frames delivered
+12-24 14:54:33.510 D/EGL_emulation( 5443): app_time_stats: avg=619.20ms min=579.15ms max=659.26ms count=2
+12-24 14:54:34.802 D/EGL_emulation( 5443): app_time_stats: avg=429.38ms min=344.10ms max=509.59ms count=3
+12-24 14:54:36.343 D/EGL_emulation( 5443): app_time_stats: avg=385.14ms min=233.73ms max=641.75ms count=4
+12-24 14:54:37.488 D/EGL_emulation( 5443): app_time_stats: avg=381.51ms min=351.55ms max=403.08ms count=3
+12-24 14:54:38.614 D/EGL_emulation( 5443): app_time_stats: avg=281.02ms min=212.54ms max=361.55ms count=4
+12-24 14:54:39.631 D/EGL_emulation( 5443): app_time_stats: avg=200.34ms min=103.62ms max=464.74ms count=5
+12-24 14:54:40.699 D/EGL_emulation( 5443): app_time_stats: avg=133.33ms min=92.83ms max=307.49ms count=8
+12-24 14:54:41.754 D/EGL_emulation( 5443): app_time_stats: avg=116.83ms min=95.99ms max=153.96ms count=9
+12-24 14:54:42.833 D/EGL_emulation( 5443): app_time_stats: avg=119.59ms min=88.21ms max=182.41ms count=9
+12-24 14:54:44.111 D/EGL_emulation( 5443): app_time_stats: avg=127.50ms min=91.32ms max=286.22ms count=10
+12-24 14:54:45.231 D/EGL_emulation( 5443): app_time_stats: avg=124.19ms min=99.89ms max=150.33ms count=9
+12-24 14:54:46.297 D/EGL_emulation( 5443): app_time_stats: avg=118.12ms min=98.88ms max=150.50ms count=9
+12-24 14:54:47.345 D/EGL_emulation( 5443): app_time_stats: avg=104.62ms min=89.94ms max=126.58ms count=10
+12-24 14:54:47.998 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1088KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 5.125ms,8.475ms total 33.184ms
+12-24 14:54:48.383 D/EGL_emulation( 5443): app_time_stats: avg=148.01ms min=95.99ms max=362.30ms count=7
+12-24 14:54:49.485 D/EGL_emulation( 5443): app_time_stats: avg=99.93ms min=90.60ms max=116.14ms count=11
+12-24 14:54:50.512 D/EGL_emulation( 5443): app_time_stats: avg=113.77ms min=96.33ms max=125.14ms count=9
+12-24 14:54:51.528 D/EGL_emulation( 5443): app_time_stats: avg=112.65ms min=97.41ms max=128.41ms count=9
+12-24 14:54:52.547 D/EGL_emulation( 5443): app_time_stats: avg=127.08ms min=94.54ms max=291.77ms count=8
+12-24 14:54:53.578 D/EGL_emulation( 5443): app_time_stats: avg=114.20ms min=98.38ms max=143.78ms count=9
+12-24 14:54:54.701 D/EGL_emulation( 5443): app_time_stats: avg=101.51ms min=82.59ms max=133.13ms count=11
+12-24 14:54:55.758 D/EGL_emulation( 5443): app_time_stats: avg=117.15ms min=88.61ms max=171.02ms count=9
+12-24 14:54:56.809 D/EGL_emulation( 5443): app_time_stats: avg=116.61ms min=78.35ms max=281.39ms count=9
+12-24 14:54:57.852 D/EGL_emulation( 5443): app_time_stats: avg=103.80ms min=72.52ms max=120.23ms count=10
+12-24 14:54:58.901 D/EGL_emulation( 5443): app_time_stats: avg=116.55ms min=91.89ms max=150.18ms count=9
+12-24 14:54:59.945 D/EGL_emulation( 5443): app_time_stats: avg=173.08ms min=133.45ms max=207.14ms count=6
+12-24 14:55:00.159 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1184KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 6.464ms,2.916ms total 26.712ms
+12-24 14:55:00.953 D/EGL_emulation( 5443): app_time_stats: avg=251.70ms min=152.51ms max=490.75ms count=4
+12-24 14:55:02.076 D/EGL_emulation( 5443): app_time_stats: avg=159.48ms min=127.94ms max=191.36ms count=7
+12-24 14:55:03.134 D/EGL_emulation( 5443): app_time_stats: avg=116.82ms min=100.40ms max=123.79ms count=9
+12-24 14:55:04.332 D/EGL_emulation( 5443): app_time_stats: avg=149.64ms min=104.74ms max=321.12ms count=8
+12-24 14:55:05.379 D/EGL_emulation( 5443): app_time_stats: avg=116.10ms min=97.41ms max=130.95ms count=9
+12-24 14:55:06.464 D/EGL_emulation( 5443): app_time_stats: avg=108.25ms min=92.07ms max=128.61ms count=10
+12-24 14:55:07.512 D/EGL_emulation( 5443): app_time_stats: avg=116.26ms min=102.39ms max=144.12ms count=9
+12-24 14:55:08.630 D/EGL_emulation( 5443): app_time_stats: avg=159.22ms min=120.15ms max=307.36ms count=7
+12-24 14:55:09.679 D/EGL_emulation( 5443): app_time_stats: avg=116.51ms min=91.68ms max=133.20ms count=9
+12-24 14:55:10.773 D/EGL_emulation( 5443): app_time_stats: avg=136.51ms min=116.20ms max=169.50ms count=8
+12-24 14:55:11.814 D/EGL_emulation( 5443): app_time_stats: avg=115.50ms min=99.09ms max=143.48ms count=9
+12-24 14:55:12.526 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1088KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 701us,10.986ms total 31.815ms
+12-24 14:55:12.920 D/EGL_emulation( 5443): app_time_stats: avg=157.71ms min=101.82ms max=305.44ms count=7
+12-24 14:55:13.947 D/EGL_emulation( 5443): app_time_stats: avg=114.05ms min=90.36ms max=122.39ms count=9
+12-24 14:55:15.058 D/EGL_emulation( 5443): app_time_stats: avg=100.84ms min=80.17ms max=120.23ms count=11
+12-24 14:55:16.105 D/EGL_emulation( 5443): app_time_stats: avg=95.03ms min=88.64ms max=106.72ms count=11
+12-24 14:55:17.124 D/EGL_emulation( 5443): app_time_stats: avg=169.28ms min=110.11ms max=371.75ms count=6
+12-24 14:55:18.128 D/EGL_emulation( 5443): app_time_stats: avg=111.47ms min=88.72ms max=130.07ms count=9
+12-24 14:55:19.232 D/EGL_emulation( 5443): app_time_stats: avg=157.32ms min=136.10ms max=199.95ms count=7
+12-24 14:55:20.303 D/EGL_emulation( 5443): app_time_stats: avg=177.99ms min=141.98ms max=250.29ms count=6
+12-24 14:55:21.023 D/SasMobile:probe( 5443): PlayerBase::stop() from IPlayer
+12-24 14:55:21.023 D/AudioTrack( 5443): stop(57): called with 2325120 frames delivered
+12-24 14:55:21.336 D/EGL_emulation( 5443): app_time_stats: avg=257.38ms min=145.03ms max=464.31ms count=4
+12-24 14:55:22.442 D/EGL_emulation( 5443): app_time_stats: avg=100.13ms min=89.99ms max=111.06ms count=11
+12-24 14:55:23.533 D/EGL_emulation( 5443): app_time_stats: avg=108.75ms min=99.29ms max=121.22ms count=10
+12-24 14:55:24.697 D/EGL_emulation( 5443): app_time_stats: avg=128.55ms min=100.40ms max=278.57ms count=9
+12-24 14:55:25.714 D/EGL_emulation( 5443): app_time_stats: avg=112.31ms min=96.39ms max=128.11ms count=9
+12-24 14:55:25.772 I/SasMobile:probe( 5443): Explicit concurrent mark compact GC freed 1216KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2032KB/4065KB, paused 1.517ms,3.646ms total 24.998ms
+12-24 14:55:26.779 D/EGL_emulation( 5443): app_time_stats: avg=132.73ms min=96.29ms max=198.05ms count=8
+12-24 14:55:27.834 D/EGL_emulation( 5443): app_time_stats: avg=175.76ms min=138.64ms max=254.55ms count=6
