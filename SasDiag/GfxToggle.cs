@@ -119,6 +119,7 @@ static bool segDumpPending, l5DumpPending;
         int l5hide = -1, l5only = -1;
         var l5hideSegs = new HashSet<int>();
         bool? simple = null;
+        bool? compat = null;
         bool wantSegDump = false, wantL5Dump = false, wantRtDump = false;
         string norm = mode.Replace('\n', ' ').Replace('\r', ' ').Replace(';', ' ').Trim();
         foreach (var tok in norm.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries))
@@ -145,6 +146,7 @@ static bool segDumpPending, l5DumpPending;
                 foreach (var part in v.Split(',')) if (int.TryParse(part.Trim(), out int n) && n >= 0) l5hideSegs.Add(n);
             }
             else if (k == "simple") simple = !(v == "0" || v.Equals("off", StringComparison.OrdinalIgnoreCase) || v.Equals("false", StringComparison.OrdinalIgnoreCase));
+            else if (k == "teste") compat = !(v == "0" || v.Equals("off", StringComparison.OrdinalIgnoreCase) || v.Equals("false", StringComparison.OrdinalIgnoreCase));
             else if (k == "segdump") wantSegDump = true;
             else if (k == "l5dump") wantL5Dump = true;
             else if (k == "rtdump" || k == "testd" || k == "rt") wantRtDump = true;
@@ -165,6 +167,11 @@ static bool segDumpPending, l5DumpPending;
         {
             TestD.RequestCapture();
             Report.Add(ctx, "[testD] rtdump запрошен (обработка в GL-потоке после кадра)");
+        }
+        if (compat.HasValue)
+        {
+            TestD.RequestCompat(compat.Value);
+            Report.Add(ctx, "[teste] запрошена подмена detailBloomTintEffect -> " + (compat.Value ? "fx/teste_compat" : "оригинал"));
         }
     }
 

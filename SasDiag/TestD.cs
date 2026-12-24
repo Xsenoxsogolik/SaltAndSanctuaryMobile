@@ -16,6 +16,8 @@ public static class TestD
     static string logPath, metricsPath;
     static readonly object logLock = new object();
     static int captureRequested;
+    static int compatReq = -1;
+    static Effect compatEffect, origDetailEffect;
     static int frameNo;
     static bool inited;
 
@@ -54,6 +56,51 @@ public static class TestD
     public static void RequestCapture()
     {
         Interlocked.Exchange(ref captureRequested, 1);
+    }
+
+    // Test E, этап 1: по запросу из GfxToggle (UI-поток) подменяет на GL-потоке
+    // ТОЛЬКО поле GameDraw.detailBloomTintEffect диагностическим Effect fx/teste_compat.
+    public static void RequestCompat(bool on)
+    {
+        Interlocked.Exchange(ref compatReq, on ? 1 : 0);
+    }
+
+    static void ApplyCompat(bool on)
+    {
+        try
+        {
+            var tGd = T("GameDraw");
+            var f = tGd?.GetField("detailBloomTintEffect", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            if (f == null)
+            {
+                Log("[teste] GameDraw.detailBloomTintEffect field=null");
+                return;
+            }
+            if (on)
+            {
+                if (compatEffect == null)
+                {
+                    var content = Probe.GameObj?.Content;
+                    if (content == null) { Log("[teste] Content=null"); return; }
+                    compatEffect = content.Load<Effect>("fx/teste_compat");
+                }
+                var cur = f.GetValue(null) as Effect;
+                if (origDetailEffect == null && cur != null && !ReferenceEquals(cur, compatEffect)) origDetailEffect = cur;
+                f.SetValue(null, compatEffect);
+                var names = new List<string>();
+                try { foreach (var p in compatEffect.Parameters) names.Add(p.Name); } catch { }
+                Log("[teste] detailBloomTintEffect -> compat param=" + (compatEffect != null) + " name=" + compatEffect?.Name + " params=[" + string.Join(",", names) + "]");
+            }
+            else
+            {
+                if (origDetailEffect != null) f.SetValue(null, origDetailEffect);
+                Log("[teste] detailBloomTintEffect -> original=" + (origDetailEffect != null) + " name=" + origDetailEffect?.Name);
+            }
+        }
+        catch (Exception e)
+        {
+            Log("[teste] ApplyCompat ошибка: " + e.GetType().Name + ": " + e.Message);
+        }
     }
 
     // Создаёт динамический подкласс ProjectTower.Game1, перекрывающий Draw:
@@ -101,6 +148,15 @@ public static class TestD
         try
         {
             frameNo++;
+            int cr = Interlocked.Exchange(ref compatReq, -1);
+            if (cr >= 0)
+            {
+                ApplyCompat(cr == 1);
+                // Если в том же токене был rtdump=1 — снимок должен быть уже после кадра с новым Effect,
+                // поэтому переносим захват на следующий AfterDraw.
+                if (Interlocked.Exchange(ref captureRequested, 0) == 1) Interlocked.Exchange(ref captureRequested, 1);
+                return;
+            }
             if (Interlocked.Exchange(ref captureRequested, 0) == 0) return;
             var game = Probe.GameObj;
             var gd = game?.GraphicsDevice;
