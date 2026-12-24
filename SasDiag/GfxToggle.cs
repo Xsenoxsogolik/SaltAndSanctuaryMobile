@@ -150,6 +150,7 @@ static bool segDumpPending, l5DumpPending;
             else if (k == "segdump") wantSegDump = true;
             else if (k == "l5dump") wantL5Dump = true;
             else if (k == "rtdump" || k == "testd" || k == "rt") wantRtDump = true;
+            else if (k == "soundtest") { if (int.TryParse(v, out int stc) && stc > 0) { TestD.RequestSoundTest(stc); Report.Add(ctx, "[audio] soundtest запрошен: " + stc); } }
         }
         curHidden = hs;
         curGlowOff = !glowOn;

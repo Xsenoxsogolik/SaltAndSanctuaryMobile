@@ -17,6 +17,7 @@ public static class TestD
     static readonly object logLock = new object();
     static int captureRequested;
     static int compatReq = -1;
+    static int soundTestReq;
     static Effect compatEffect, origDetailEffect;
     static int frameNo;
     static bool inited;
@@ -56,6 +57,34 @@ public static class TestD
     public static void RequestCapture()
     {
         Interlocked.Exchange(ref captureRequested, 1);
+    }
+
+    public static void RequestSoundTest(int count)
+    {
+        Interlocked.Exchange(ref soundTestReq, count > 0 ? count : 1);
+    }
+
+    static void RunSoundTest(int count)
+    {
+        try
+        {
+            var tSound = T("Sound");
+            var m = tSound?.GetMethod("Play3DSound", BindingFlags.Public | BindingFlags.Static, null,
+                new[] { typeof(string), typeof(Vector2), typeof(int) }, null);
+            var guard = Probe.GameObj?.GetType().BaseType?.Assembly.GetType("ProjectTower.audio.SasSoundGuard");
+            var fDropped = guard?.GetField("DroppedCount", BindingFlags.Public | BindingFlags.Static);
+            int before = fDropped != null ? Convert.ToInt32(fDropped.GetValue(null)) : -1;
+            Log("[audio] soundtest start count=" + count + " method=" + (m != null) + " guard=" + (guard != null) + " droppedBefore=" + before);
+            if (m == null) return;
+            var loc = new Vector2(900f, 14848f);
+            for (int i = 0; i < count; i++) m.Invoke(null, new object[] { "hit", loc, 2 });
+            int after = fDropped != null ? Convert.ToInt32(fDropped.GetValue(null)) : -1;
+            Log("[audio] soundtest done count=" + count + " droppedBefore=" + before + " droppedAfter=" + after + " droppedDelta=" + (after - before));
+        }
+        catch (Exception e)
+        {
+            Log("[audio] soundtest exception: " + (e.InnerException ?? e));
+        }
     }
 
     public static void ReportDiag(string s)
@@ -220,6 +249,12 @@ public static class TestD
         try
         {
             frameNo++;
+            int st = Interlocked.Exchange(ref soundTestReq, 0);
+            if (st > 0)
+            {
+                if (GameBridge.Ready && GameBridge.MainPlayer() != null) RunSoundTest(st);
+                else Interlocked.Exchange(ref soundTestReq, st);
+            }
             int cr = Interlocked.Exchange(ref compatReq, -1);
             if (cr >= 0)
             {

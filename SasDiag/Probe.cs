@@ -70,6 +70,7 @@ static class Probe
 
         Log("\n-- 1. Загрузка salt.exe --");
         var loadBytes = Test7Fix.PatchAssembly(bytes, Log);
+        loadBytes = AudioFix.PatchAssembly(loadBytes, Log);
         Assembly game;
         try { game = AssemblyLoadContext.Default.LoadFromStream(new MemoryStream(loadBytes)); Log("PASS " + game.FullName); }
         catch (Exception e) { Log("FAIL " + e); return; }
