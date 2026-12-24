@@ -1,0 +1,239 @@
+== СТАРТ ==
+Запускается процесс проверки...
+ProbeActivity: вход в OnCreate
+ProbeActivity: OnCreate(base) пройден; Game.Activity==this: True
+fx-фикс: файлы Content/fx уже актуальны
+Android 15 (API 35), sdk_gphone64_x86_64
+Процесс: Arm64; .NET 10.0.16
+MonoGame в APK: MonoGame.Framework, Version=3.8.6.1, Culture=neutral, PublicKeyToken=null
+Lifecycle: Game.Activity задан AndroidGameActivity: True
+salt.exe SHA-256: FF5247D933B14190C62D3F1EE9A499B889A4851BB9A99CD8E5A829B1A5CD0C53
+CorFlags: ILOnly, Requires32Bit; Machine: I386
+
+-- 1. Загрузка salt.exe --
+[test7] IL patch Map.Draw entry: ok (effect==null -> GameDraw.detailBloomTintEffect), bytes 1775104 -> 1774592
+PASS salt, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+
+-- 2. Зависимости --
+OK   mscorlib 4.0.0.0 -> 4.0.0.0
+OK   System 4.0.0.0 -> 4.0.0.0
+OK   MonoGame.Framework 3.7.1.189 -> 3.8.6.1
+resolve: Steamworks.NET, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null -> выбранный файл
+OK   Steamworks.NET 7.0.0.0 -> 7.0.0.0
+resolve: System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=null -> НЕТ ФАЙЛА
+FAIL System.ServiceModel 4.0.0.0: FileNotFoundException
+OK   System.Data 4.0.0.0 -> 4.0.0.0
+resolve: System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=null -> НЕТ ФАЙЛА
+FAIL System.Windows.Forms 4.0.0.0: FileNotFoundException
+OK   System.Core 4.0.0.0 -> 4.0.0.0
+
+-- 3. Типы и сигнатуры --
+resolve: System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089 -> НЕТ ФАЙЛА
+FAIL тип игры ProjectTower.ServiceReference1.GameServiceClient: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип игры ProjectTower.sanctuary.Creeds: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+Типов загружено: 636; с ошибками сигнатур: 0
+
+-- 4. Внешние типы и члены --
+resolve: System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089 -> НЕТ ФАЙЛА
+FAIL тип [MonoGame.Framework] Microsoft.Xna.Framework.Graphics.SpriteBatch: FileNotFoundException: Could not load file or assembly 'System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [MonoGame.Framework] Microsoft.Xna.Framework.Graphics.BlendState: FileNotFoundException: Could not load file or assembly 'System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [MonoGame.Framework] Microsoft.Xna.Framework.Matrix: FileNotFoundException: Could not load file or assembly 'System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [MonoGame.Framework] Microsoft.Xna.Framework.Graphics.Effect: FileNotFoundException: Could not load file or assembly 'System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [mscorlib] System.Console: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [mscorlib] System.Environment: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [mscorlib] System.AppDomain: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [mscorlib] System.UnhandledExceptionEventHandler: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип .SpecialFolder: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [mscorlib] System.IO.FileMode: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [mscorlib] System.IO.Stream: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [System.Windows.Forms] System.Windows.Forms.MessageBox: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [System.Windows.Forms] System.Windows.Forms.DialogResult: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL тип [System.Windows.Forms] System.Windows.Forms.MessageBoxButtons: FileNotFoundException: Could not load file or assembly 'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' or one of its dependencies.
+FAIL [mscorlib] System.IO.File::ReadAllLines: FileNotFoundException
+FAIL [MonoGame.Framework] Microsoft.Xna.Framework.Graphics.DisplayMode::get_Width: MissingMethodException
+FAIL [MonoGame.Framework] Microsoft.Xna.Framework.Point::.ctor: FileNotFoundException
+НЕ ПРОВЕРЕНО (generic/другое)::get_Item: FileNotFoundException
+НЕ ПРОВЕРЕНО (generic/другое)::get_Count: FileNotFoundException
+НЕ ПРОВЕРЕНО (generic/другое)::get_Count: FileNotFoundException
+FAIL [MonoGame.Framework] Microsoft.Xna.Framework.Rectangle::.ctor: FileNotFoundException
+FAIL [MonoGame.Framework] Microsoft.Xna.Framework.Rectangle::Height: FileNotFoundException
+FAIL [MonoGame.Framework] Microsoft.Xna.Framework.Rectangle::Y: FileNotFoundException
+FAIL [MonoGame.Framework] Microsoft.Xna.Framework.Vector2::op_Multiply: FileNotFoundException
+Ссылки: OK=968, FAIL=21, не проверено=3
+(Ожидаемо могут не найтись System.Windows.Forms и System.ServiceModel.)
+Тела методов не компилировались: ошибки внутри них возможны позже.
+
+-- 5. Класс ProjectTower.Game1 --
+Найден. Наследник Game из APK: True
+Это ещё НЕ означает, что объект создаётся.
+
+-- 6. Создание объекта Game1 (без Run) --
+SteamServiceMgr.Init() выполнен (как в Program.Main)
+[testD] Game1 proxy: ok: SasDiag.DiagGame1 : ProjectTower.Game1
+PASS объект Game1 создан (конструктор отработал)
+
+-- 7. Инициализация графики / Game.Run --
+GameView из Services: Microsoft.Xna.Framework.MonoGameAndroidGameView
+Тач-оверлей управления: добавлен, Keyboard.KeyDown/KeyUp найдены
+ContentProvider установлен, корень: /data/user/0/com.Imasoda.SasMobile/files/input
+Вызываю Game.Run()...
+Game.Run() вернулся
+ContentProvider: запросов=0, не найдено=0, строк трассы=0
+salt.exe не изменён: True
+ProbeActivity: Probe.Run завершён (до OnResume)
+ProbeActivity: OnResume (base.OnResume поднял Resumed)
+[testA] DebugMgr.simpleDraw = True
+[testC] mode=[simple=1]
+Статус через 30 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=13, не найдено=0, строк трассы=13
+Статус через 60 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=16, не найдено=0, строк трассы=16
+Статус через 90 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=541, не найдено=0, строк трассы=541
+Статус через 120 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=551, не найдено=0, строк трассы=551
+[ctx] скрыто: playerID=0 state=0 gs=3 loc={X:0 Y:0} anim=? face=0 promptPoint=0,0
+[music] пропатчено путей Song: 11
+[ctx] diag: playerID=0 state=0 gs=3 loc={X:0 Y:0} anim=? face=0 promptPoint=0,0 ready=True pad=True padErr= mode=None btns=0
+[testC] L5 tex-vis: hideTex=-1 onlyTex=-1 hiddenHeads=[] changed=0 keptTextures=15 totalTextures=15
+[testC] L5 seg-hide (vis-rect): hidden=[] count=0
+Статус через 150 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=567, не найдено=0, строк трассы=567
+[testC] применено: mode=[simple=1] hidden=[] glowOff=False atmoOff=False l5hideTex=-1 l5onlyTex=-1 l5hideSegs=[] simple=True
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=0,0 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 180 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=567, не найдено=0, строк трассы=567
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 210 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=567, не найдено=0, строк трассы=567
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[pad] нажата Jump
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 240 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=567, не найдено=0, строк трассы=567
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[pad] нажата Jump
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 270 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=575, не найдено=0, строк трассы=575
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=1 gs=2 loc={X:700 Y:14848} anim=fly face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[pad] нажата Jump
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 300 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=577, не найдено=0, строк трассы=577
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 330 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=577, не найдено=0, строк трассы=577
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 360 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=577, не найдено=0, строк трассы=577
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[testC] mode=[simple=0 rtdump=1]
+[testD] rtdump запрошен (обработка в GL-потоке после кадра)
+[testC] L5 tex-vis: hideTex=-1 onlyTex=-1 hiddenHeads=[] changed=0 keptTextures=15 totalTextures=15
+[testC] L5 seg-hide (vis-rect): hidden=[] count=0
+[testC] DebugMgr.simpleDraw=False
+[testC] применено: mode=[simple=0 rtdump=1] hidden=[] glowOff=False atmoOff=False l5hideTex=-1 l5onlyTex=-1 l5hideSegs=[] simple=False
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 390 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=578, не найдено=0, строк трассы=578
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 420 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=578, не найдено=0, строк трассы=578
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 450 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=578, не найдено=0, строк трассы=578
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 480 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=578, не найдено=0, строк трассы=578
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[testC] mode=[simple=0 rtdump=1 x=1]
+[testD] rtdump запрошен (обработка в GL-потоке после кадра)
+[testC] применено: mode=[simple=0 rtdump=1 x=1] hidden=[] glowOff=False atmoOff=False l5hideTex=-1 l5onlyTex=-1 l5hideSegs=[] simple=False
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 510 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=578, не найдено=0, строк трассы=578
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+Статус через 540 с: IsActive=True, GraphicsDevice=есть, Content=Content
+ContentProvider: запросов=578, не найдено=0, строк трассы=578
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
+[ctx] diag: playerID=0 state=0 gs=1 loc={X:900 Y:14848} anim=idle face=1 promptPoint=-1,-1 ready=True pad=True padErr= mode=None btns=0
