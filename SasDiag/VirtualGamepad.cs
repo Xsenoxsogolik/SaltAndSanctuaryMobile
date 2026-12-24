@@ -18,7 +18,10 @@ static class VirtualGamepad
     public static string Err;
     public static bool Ready => ready;
 
-    static object pad;                // AndroidGamePad
+    static object pad;                // AndroidGamePad (виртуальный тач-пад)
+    static Type tPadType;
+    static Array gamePadsArr;
+    static bool physicalActive;
     static FieldInfo fButtons, fLeft, fRight, fConnected, fDPadButtons, fDeviceId, fLTrig, fRTrig;
 
     public static void Init()
@@ -31,6 +34,7 @@ static class VirtualGamepad
             var tPad = asm.GetType("Microsoft.Xna.Framework.Input.AndroidGamePad", false);
             var tGP = asm.GetType("Microsoft.Xna.Framework.Input.GamePad", false);
             if (tPad == null || tGP == null) { Err = "AndroidGamePad/GamePad not found"; return; }
+            tPadType = tPad;
 
             fButtons = tPad.GetField("_buttons", BindingFlags.Public | BindingFlags.Instance);
             fLeft = tPad.GetField("_leftStick", BindingFlags.Public | BindingFlags.Instance);
@@ -59,6 +63,7 @@ static class VirtualGamepad
             var gamePadsField = tGP.GetField("GamePads", BindingFlags.NonPublic | BindingFlags.Static);
             var arr = gamePadsField?.GetValue(null) as Array;
             if (arr == null) { Err = "GamePads field not found"; return; }
+            gamePadsArr = arr;
             arr.SetValue(pad, PadIndex);
 
             ready = true;
@@ -67,9 +72,46 @@ static class VirtualGamepad
         catch (Exception e) { Err = e.GetType().Name + ": " + e.Message; ready = false; }
     }
 
+    // Физический геймпад: отдаём слот GamePads[0] реальному AndroidGamePad,
+    // чтобы оригинальная геймпад-ветка игры получала его события.
+    public static void UsePhysical(Android.Views.InputDevice device)
+    {
+        if (!ready || device == null) return;
+        try
+        {
+            var ctor = tPadType.GetConstructor(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, new[] { typeof(Android.Views.InputDevice) }, null);
+            if (ctor == null) { Err = "AndroidGamePad ctor not found"; return; }
+            var real = ctor.Invoke(new object[] { device });
+            gamePadsArr.SetValue(real, PadIndex);
+            physicalActive = true;
+            Err = null;
+        }
+        catch (Exception e) { Err = e.GetType().Name + ": " + (e.InnerException?.Message ?? e.Message); }
+    }
+
+    // Возврат тач-управления после отключения физического геймпада.
+    public static void UseVirtual()
+    {
+        if (!ready || !physicalActive) return;
+        try
+        {
+            fConnected.SetValue(pad, true);
+            fButtons.SetValue(pad, (Buttons)0);
+            fLeft.SetValue(pad, Vector2.Zero);
+            fRight.SetValue(pad, Vector2.Zero);
+            fLTrig?.SetValue(pad, 0f);
+            fRTrig?.SetValue(pad, 0f);
+            fDPadButtons?.SetValue(pad, false);
+            gamePadsArr.SetValue(pad, PadIndex);
+            physicalActive = false;
+            BindToPlayer();
+        }
+        catch { }
+    }
+
     public static void SetButtons(Buttons b)
     {
-        if (!ready) return;
+        if (!ready || physicalActive) return;
         try
         {
             fConnected.SetValue(pad, true);
@@ -82,7 +124,7 @@ static class VirtualGamepad
 
     public static void SetTriggers(float left, float right)
     {
-        if (!ready) return;
+        if (!ready || physicalActive) return;
         try
         {
             fLTrig?.SetValue(pad, left);
@@ -93,7 +135,7 @@ static class VirtualGamepad
 
     public static void SetLeftStick(Vector2 v)
     {
-        if (!ready) return;
+        if (!ready || physicalActive) return;
         try { fLeft.SetValue(pad, v); } catch { }
     }
 

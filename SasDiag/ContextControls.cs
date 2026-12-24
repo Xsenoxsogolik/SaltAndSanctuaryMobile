@@ -141,8 +141,9 @@ public class ContextControls
         if (!running) return;
         try
         {
+            bool gpChanged = GamepadWatcher.Update();
             Sample();
-            if (vis > 0.01f || TargetVis > 0.01f || buttons.Count > 0 || notifs.Count > 0)
+            if (gpChanged || GamepadWatcher.HasGamepad || vis > 0.01f || TargetVis > 0.01f || buttons.Count > 0 || notifs.Count > 0)
                 invalidate?.Invoke();
         }
         catch (Exception e) { Report.Add(ctx, "[ctx] ошибка обновления: " + e.GetType().Name + ": " + e.Message); }

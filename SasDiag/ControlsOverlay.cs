@@ -79,6 +79,7 @@ public class ControlsOverlay : View
     float qnx, qny;
     float wx, wy, wr;
     bool wasHidden;
+    bool wasGamepad;
 
     readonly Dictionary<int, PadBtn> pointerBtn = new();
     readonly Dictionary<PadBtn, int> held = new();
@@ -317,6 +318,12 @@ public class ControlsOverlay : View
     public override bool OnTouchEvent(MotionEvent e)
     {
         if (e == null) return true;
+        if (GamepadWatcher.HasGamepad)
+        {
+            Ctx?.CancelAll();
+            ReleaseAll();
+            return true;
+        }
         int action = (int)e.ActionMasked;
         // Диалог/подтверждение: обычные кнопки скрыты, касания не уходят персонажу.
         if (Ctx != null && Ctx.HidesGameplay)
@@ -409,6 +416,24 @@ public class ControlsOverlay : View
     {
         base.OnDraw(canvas);
         if (canvas == null || sr <= 0) return;
+
+        if (GamepadWatcher.HasGamepad)
+        {
+            if (!wasGamepad)
+            {
+                wasGamepad = true;
+                ReleaseAll();
+                Ctx?.CancelAll();
+                Report.Add(ctx, "[pad] физический геймпад подключён: " + GamepadWatcher.ActiveName + " — тач-оверлей скрыт");
+            }
+            return;
+        }
+        if (wasGamepad)
+        {
+            wasGamepad = false;
+            Ctx?.CancelAll();
+            Report.Add(ctx, "[pad] физический геймпад отключён — возвращено сенсорное управление");
+        }
 
         bool hidden = Ctx != null && Ctx.HidesGameplay;
         bool menuOnly = Ctx != null && Ctx.MenuActive && !hidden;
