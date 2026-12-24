@@ -36,6 +36,7 @@ public class MainActivity : Activity
     protected override void OnCreate(Bundle state)
     {
         base.OnCreate(state);
+        Loc.Init(this);
         if (Window != null)
         {
             Window.SetFlags(WindowManagerFlags.Fullscreen, WindowManagerFlags.Fullscreen);
@@ -89,10 +90,12 @@ public class MainActivity : Activity
         mlp.TopMargin = (int)Dp(12);
         col.AddView(menuLayout, mlp);
 
-        AddItem("Играть", Play);
-        AddItem("Импортировать данные игры", Import);
-        AddItem("Отчёт", ShowReport);
-        AddItem("Выход", () => Finish());
+        AddItem(Loc.T("launcher.play"), Play);
+        AddItem(Loc.T("launcher.import_data"), Import);
+        AddItem(Loc.T("launcher.saves"), OpenSaves);
+        AddItem(Loc.T("launcher.report"), ShowReport);
+        AddItem(Loc.T("launcher.language") + ": " + (Loc.Lang == "ru" ? "Русский" : "English"), ToggleLanguage);
+        AddItem(Loc.T("launcher.exit"), () => Finish());
 
         progressView = new TextView(this) { Gravity = GravityFlags.CenterHorizontal };
         progressView.SetTextSize(ComplexUnitType.Sp, 12);
@@ -115,7 +118,7 @@ public class MainActivity : Activity
         col.AddView(tg, glp);
 
         var footer = new TextView(this) { Gravity = GravityFlags.CenterHorizontal };
-        footer.Text = "запускает оригинальный salt.exe\nданные игры в APK не входят";
+        footer.Text = Loc.T("launcher.footer");
         footer.SetTextSize(ComplexUnitType.Sp, 10);
         footer.SetTextColor(Color.ParseColor("#6F6B62"));
         var flp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent);
@@ -185,25 +188,37 @@ public class MainActivity : Activity
             if (File.Exists(Path.Combine(dir, "salt.exe")))
             {
                 int files = Directory.GetFiles(dir, "*", SearchOption.AllDirectories).Length;
-                statusView.Text = $"Данные игры готовы • файлов: {files}";
+                statusView.Text = Loc.F("launcher.status.data_ready", files);
             }
             else
             {
-                statusView.Text = "Данные игры не найдены\nНажмите «Импортировать данные игры» и укажите папку игры";
+                statusView.Text = Loc.T("launcher.status.no_data");
             }
         }
-        catch (Exception e) { statusView.Text = "Ошибка проверки данных: " + e.Message; }
+        catch (Exception e) { statusView.Text = Loc.T("launcher.status.error") + e.Message; }
     }
 
     // ---- Пункты меню ----
 
+    void OpenSaves()
+    {
+        try { StartActivity(new Intent(this, typeof(SavesActivity))); }
+        catch (Exception e) { Toast.MakeText(this, e.Message, ToastLength.Long).Show(); }
+    }
+
+    void ToggleLanguage()
+    {
+        Loc.Toggle(this);
+        Recreate();
+    }
+
     void Play()
     {
-        if (importing) { Toast.MakeText(this, "Идёт импорт, подождите", ToastLength.Short).Show(); return; }
+        if (importing) { Toast.MakeText(this, Loc.T("launcher.toast.importing"), ToastLength.Short).Show(); return; }
         var input = Report.Input(this);
         if (!File.Exists(Path.Combine(input, "salt.exe")))
         {
-            Toast.MakeText(this, "Сначала импортируйте данные игры", ToastLength.Long).Show();
+            Toast.MakeText(this, Loc.T("launcher.toast.import_first"), ToastLength.Long).Show();
             return;
         }
         try { if (File.Exists(Report.File_(this))) File.Delete(Report.File_(this)); } catch { }
@@ -214,7 +229,7 @@ public class MainActivity : Activity
 
     void Import()
     {
-        if (importing) { Toast.MakeText(this, "Импорт уже идёт", ToastLength.Short).Show(); return; }
+        if (importing) { Toast.MakeText(this, Loc.T("launcher.toast.import_running"), ToastLength.Short).Show(); return; }
         try
         {
             var intent = new Intent(Intent.ActionOpenDocumentTree);
@@ -222,7 +237,7 @@ public class MainActivity : Activity
         }
         catch (Exception e)
         {
-            Toast.MakeText(this, "Не удалось открыть выбор папки: " + e.Message, ToastLength.Long).Show();
+            Toast.MakeText(this, Loc.T("launcher.toast.folder_err") + e.Message, ToastLength.Long).Show();
         }
     }
 
@@ -244,7 +259,7 @@ public class MainActivity : Activity
             }
             catch
             {
-                Toast.MakeText(this, "Ссылка: " + TelegramUrl, ToastLength.Long).Show();
+                Toast.MakeText(this, Loc.T("launcher.link") + TelegramUrl, ToastLength.Long).Show();
             }
         }
     }
@@ -252,7 +267,7 @@ public class MainActivity : Activity
     void ShowReport()
     {
         var path = Report.File_(this);
-        string text = File.Exists(path) ? File.ReadAllText(path) : "Отчёта пока нет.";
+        string text = File.Exists(path) ? File.ReadAllText(path) : Loc.T("launcher.report.none");
         var tv = new TextView(this) { Text = text };
         tv.SetTextSize(ComplexUnitType.Sp, 11);
         tv.SetTextColor(Color.ParseColor("#DDD8CC"));
@@ -262,10 +277,10 @@ public class MainActivity : Activity
         var sv = new ScrollView(this);
         sv.AddView(tv);
         new AlertDialog.Builder(this)
-            .SetTitle("Отчёт")
+            .SetTitle(Loc.T("launcher.report.title"))
             .SetView(sv)
-            .SetPositiveButton("Закрыть", (s, e) => { })
-            .SetNeutralButton("Сохранить…", (s, e) => SaveReport())
+            .SetPositiveButton(Loc.T("launcher.report.close"), (s, e) => { })
+            .SetNeutralButton(Loc.T("launcher.report.save"), (s, e) => SaveReport())
             .Show();
     }
 
@@ -296,8 +311,8 @@ public class MainActivity : Activity
             {
                 using var o = ContentResolver.OpenOutputStream(data.Data, "wt");
                 using var w = new StreamWriter(o);
-                w.Write(File.Exists(Report.File_(this)) ? File.ReadAllText(Report.File_(this)) : "Отчёта нет.");
-                Toast.MakeText(this, "Отчёт сохранён", ToastLength.Short).Show();
+                w.Write(File.Exists(Report.File_(this)) ? File.ReadAllText(Report.File_(this)) : Loc.T("launcher.report.no_text"));
+                Toast.MakeText(this, Loc.T("launcher.report.saved"), ToastLength.Short).Show();
             }
             catch (Exception e) { Toast.MakeText(this, e.Message, ToastLength.Long).Show(); }
         }
@@ -307,7 +322,7 @@ public class MainActivity : Activity
     {
         if (importing) return;
         importing = true;
-        progressView.Text = "Импорт данных игры…";
+        progressView.Text = Loc.T("launcher.import.progress_title");
         string dst = Report.Input(this);
         int copied = 0, skipped = 0;
         long last = 0;
@@ -318,7 +333,7 @@ public class MainActivity : Activity
             await Task.Run(() => CollectDocs(treeUri, rootId, "", docs));
             if (docs.Count == 0)
             {
-                progressView.Text = "В выбранной папке не найдено файлов";
+                progressView.Text = Loc.T("launcher.import.empty");
                 return;
             }
             await Task.Run(() =>
@@ -345,16 +360,16 @@ public class MainActivity : Activity
                     if (now - last > 200)
                     {
                         last = now;
-                        string msg = $"Импорт: {copied + skipped} / {docs.Count} — {Path.GetFileName(doc.rel)}";
+                        string msg = Loc.F("launcher.import.progress", copied + skipped, docs.Count, Path.GetFileName(doc.rel));
                         RunOnUiThread(() => { if (progressView != null) progressView.Text = msg; });
                     }
                 }
             });
-            progressView.Text = $"Импорт завершён: скопировано {copied}, уже было {skipped} (всего {docs.Count})";
+            progressView.Text = Loc.F("launcher.import.done", copied, skipped, docs.Count);
         }
         catch (Exception e)
         {
-            progressView.Text = "Ошибка импорта: " + e.Message;
+            progressView.Text = Loc.T("launcher.import.error") + e.Message;
         }
         finally
         {
