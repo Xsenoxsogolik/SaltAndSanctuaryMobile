@@ -184,4 +184,90 @@ static class GameBridge
         var v = Get(o, name);
         return v?.ToString();
     }
+
+    // Оригинальный переключатель хвата: equipment.twoHanded[loadoutIdx] + анимация/звук,
+    // как в Character.Update (keySpecial) для оружия, не являющегося луком/посохом (type 8/10).
+    public static bool ToggleTwoHanded()
+    {
+        LastError = null;
+        try
+        {
+            var p = MainPlayer();
+            var c = PlayerCharacter(p);
+            var eq = Get(c, "equipment");
+            if (c == null || eq == null) { LastError = "нет персонажа/экипировки"; return false; }
+            if (!GetBool(eq, "active")) { LastError = "оружие сейчас не активно"; return false; }
+            int li = GetInt(eq, "loadoutIdx");
+            var two = Get(eq, "twoHanded") as bool[];
+            if (two == null || li < 0 || li >= two.Length) { LastError = "двуручный режим недоступен"; return false; }
+            int ci = -1;
+            if (Get(eq, "loadout") is Array loadout)
+            {
+                try { ci = GetInt(loadout.GetValue(li, 0), "catalogIdx"); } catch { }
+            }
+            if (ci >= 0 && tLootCat != null)
+            {
+                var cats = Static(tLootCat, "category") as Array;
+                var loot = cats != null && cats.Length > 0 ? Get(cats.GetValue(0), "loot") as Array : null;
+                if (loot != null && ci < loot.Length)
+                {
+                    int type = GetInt(loot.GetValue(ci), "type");
+                    if (type == 8 || type == 10) { LastError = "это оружие нельзя взять двуручным"; return false; }
+                }
+            }
+            var stats = Get(c, "stats");
+            try { stats?.GetType().GetMethod("PlayMove", Inst, null, Type.EmptyTypes, null)?.Invoke(stats, null); } catch { }
+            two[li] = !two[li];
+            var anim = Get(c, "anim");
+            try { anim?.GetType().GetMethod("SetAnimation", Inst, null, new[] { typeof(string) }, null)?.Invoke(anim, new object[] { "land" }); } catch { }
+            return true;
+        }
+        catch (Exception e) { LastError = e.InnerException?.Message ?? e.Message; return false; }
+    }
+
+    // Строка HUD быстрого слота: оригинальные equipment.selConsumable/selectedUseRow и PlayerInv.
+    public static string QuickHudText()
+    {
+        try
+        {
+            var p = MainPlayer();
+            var c = PlayerCharacter(p);
+            var eq = Get(c, "equipment");
+            var inv = Get(p, "playerInv");
+            if (c == null || eq == null || inv == null) return "";
+            var invArr = Get(inv, "inventory") as Array;
+            if (invArr == null) return "";
+            int row = GetInt(eq, "selectedUseRow");
+            object item; int cat;
+            if (row == 0)
+            {
+                var arr = Get(eq, "consumable") as Array;
+                int i = GetInt(eq, "selConsumable");
+                if (arr == null || i < 0 || i >= arr.Length) return "";
+                item = arr.GetValue(i); cat = 4;
+            }
+            else
+            {
+                var arr = Get(eq, "incantation") as Array;
+                int i = GetInt(eq, "selIncantation");
+                if (arr == null || i < 0 || i >= arr.Length) return "";
+                item = arr.GetValue(i); cat = 5;
+            }
+            int ci = GetInt(item, "catalogIdx");
+            int ii = GetInt(item, "invIdx");
+            string name = ci >= 0 ? ItemTitle(cat, ci) : null;
+            int cnt = 0;
+            if (ii >= 0 && ii < invArr.Length && invArr.GetValue(ii) != null)
+                cnt = GetInt(invArr.GetValue(ii), "count");
+            string txt = string.IsNullOrEmpty(name)
+                ? (row == 0 ? "Расходник: —" : "Заклинание: —")
+                : (row == 0 ? "Расходник: " : "Заклинание: ") + name + (cnt > 0 ? " ×" + cnt : "");
+            int li = GetInt(eq, "loadoutIdx");
+            var two = Get(eq, "twoHanded") as bool[];
+            if (two != null && li >= 0 && li < two.Length)
+                txt += two[li] ? " · двуручный хват" : " · одноручный хват";
+            return txt;
+        }
+        catch { return ""; }
+    }
 }

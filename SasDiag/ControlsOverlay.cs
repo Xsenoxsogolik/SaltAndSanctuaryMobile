@@ -15,7 +15,7 @@ namespace SasDiag;
 // одновременно с геймпадом.
 public class ControlsOverlay : View
 {
-    enum PadBtn { None, Light, Heavy, Dodge, Block, Jump, Heal, Inventory, Cancel }
+    enum PadBtn { None, Light, Heavy, Dodge, Block, Jump, Heal, Inventory, Cancel, QuickPrev, QuickNext, TwoHand }
 
     const long MinHoldMs = 120; // короткий тап короче кадра игры — держим кнопку минимум 120 мс
 
@@ -32,6 +32,8 @@ public class ControlsOverlay : View
     static readonly Keycode[] KeysDodge = { Keycode.ShiftLeft };
     static readonly Keycode[] KeysBlock = { Keycode.CtrlLeft };
     static readonly Keycode[] KeysHeal = { Keycode.F };
+    static readonly Keycode[] KeysQuickPrev = { Keycode.Q };
+    static readonly Keycode[] KeysQuickNext = { Keycode.E };
 
     static Keycode[] KeysOf(PadBtn b) => b switch
     {
@@ -40,6 +42,8 @@ public class ControlsOverlay : View
         PadBtn.Dodge => KeysDodge,
         PadBtn.Block => KeysBlock,
         PadBtn.Heal => KeysHeal,
+        PadBtn.QuickPrev => KeysQuickPrev,
+        PadBtn.QuickNext => KeysQuickNext,
         _ => NoKeys,
     };
 
@@ -71,6 +75,10 @@ public class ControlsOverlay : View
     float ex, ey, er;
     float ix, iy, ir;
     float px, py, pr;
+    float qpx, qpy, qpr;
+    float qnx, qny;
+    float wx, wy, wr;
+    bool wasHidden;
 
     readonly Dictionary<int, PadBtn> pointerBtn = new();
     readonly Dictionary<PadBtn, int> held = new();
@@ -137,7 +145,7 @@ public class ControlsOverlay : View
     {
         base.OnSizeChanged(w, h, oldw, oldh);
         if (w <= 0 || h <= 0) return;
-        s = h / 360f; // эталон 640x360
+        s = MathF.Max(0.35f, MathF.Min(w / 640f, h / 360f)); // вписываем в экран по обеим осям
 
         // Стик снизу слева
         sx = 86f * s;
@@ -157,11 +165,25 @@ public class ControlsOverlay : View
         ix = w - 30f * s; iy = 30f * s; ir = 21f * s;           // Start — инвентарь
         px = w - 86f * s; py = 30f * s; pr = 17f * s;           // B — отмена/пауза
 
+        // Быстрый слот (Q/E) и переключатель хвата над стиком / справа сверху
+        qpx = sx - 46f * s; qpy = sy - 86f * s; qpr = MathF.Max(12f, 17f * s);
+        qnx = sx + 46f * s; qny = qpy;
+        wx = w - 146f * s; wy = 30f * s; wr = MathF.Max(12f, 17f * s);
+
         stroke.StrokeWidth = MathF.Max(2f, 1.8f * s);
     }
 
     PadBtn HitTest(float x, float y)
     {
+        if (Ctx != null && Ctx.MenuActive)
+        {
+            if (InCircle(x, y, jx, jy, jr * 1.2f)) return PadBtn.Jump;   // A
+            if (InCircle(x, y, px, py, pr * 1.2f)) return PadBtn.Cancel; // B
+            return PadBtn.None;
+        }
+        if (InCircle(x, y, qpx, qpy, qpr * 1.25f)) return PadBtn.QuickPrev;
+        if (InCircle(x, y, qnx, qny, qpr * 1.25f)) return PadBtn.QuickNext;
+        if (InCircle(x, y, wx, wy, wr * 1.25f)) return PadBtn.TwoHand;
         if (InCircle(x, y, lx, ly, lr * 1.16f)) return PadBtn.Light;
         if (InCircle(x, y, hx, hy, hr * 1.16f)) return PadBtn.Heavy;
         if (InCircle(x, y, dx, dy, dr * 1.16f)) return PadBtn.Dodge;
@@ -252,6 +274,11 @@ public class ControlsOverlay : View
         {
             downAt[b] = Android.OS.SystemClock.UptimeMillis();
             foreach (var k in KeysOf(b)) SendKey(KeyDownMethod, k);
+            if (b == PadBtn.TwoHand)
+            {
+                bool ok = GameBridge.ToggleTwoHanded();
+                Report.Add(ctx, "[pad] хват: " + (ok ? "переключён" : (GameBridge.LastError ?? "недоступно")));
+            }
             Report.Add(ctx, "[pad] нажата " + b);
         }
         SyncPad();
@@ -291,6 +318,33 @@ public class ControlsOverlay : View
     {
         if (e == null) return true;
         int action = (int)e.ActionMasked;
+        // Диалог/подтверждение: обычные кнопки скрыты, касания не уходят персонажу.
+        if (Ctx != null && Ctx.HidesGameplay)
+        {
+            if (action == (int)MotionEventActions.Down || action == (int)MotionEventActions.PointerDown)
+            {
+                int i0 = e.ActionIndex;
+                Ctx.TryDown(e.GetPointerId(i0), e.GetX(i0), e.GetY(i0));
+                Invalidate();
+            }
+            else if (action == (int)MotionEventActions.Move)
+            {
+                for (int i = 0; i < e.PointerCount; i++)
+                    Ctx.TryMove(e.GetPointerId(i), e.GetX(i), e.GetY(i));
+            }
+            else if (action == (int)MotionEventActions.Up || action == (int)MotionEventActions.PointerUp)
+            {
+                int i1 = e.ActionIndex;
+                Ctx.TryUp(e.GetPointerId(i1), e.GetX(i1), e.GetY(i1));
+                Invalidate();
+            }
+            else if (action == (int)MotionEventActions.Cancel)
+            {
+                Ctx.CancelAll();
+                Invalidate();
+            }
+            return true;
+        }
         if (action == (int)MotionEventActions.Down || action == (int)MotionEventActions.PointerDown)
         {
             int idx = e.ActionIndex;
@@ -356,6 +410,29 @@ public class ControlsOverlay : View
         base.OnDraw(canvas);
         if (canvas == null || sr <= 0) return;
 
+        bool hidden = Ctx != null && Ctx.HidesGameplay;
+        bool menuOnly = Ctx != null && Ctx.MenuActive && !hidden;
+        bool restricted = hidden || menuOnly;
+        if (restricted != wasHidden)
+        {
+            wasHidden = restricted;
+            if (restricted) ReleaseAll();
+        }
+        if (hidden)
+        {
+            Ctx?.Draw(canvas, Width, Height, s);
+            return;
+        }
+        if (menuOnly)
+        {
+            // Состояние Menu: только стик для навигации и A/B (подтвердить/назад).
+            DrawStick(canvas);
+            DrawIcon(canvas, bmpJump, jx, jy, jr, PadBtn.Jump, "A");
+            DrawIcon(canvas, bmpCancel, px, py, pr, PadBtn.Cancel, "B");
+            Ctx?.Draw(canvas, Width, Height, s);
+            return;
+        }
+
         DrawStick(canvas);
 
         DrawIcon(canvas, bmpLight, lx, ly, lr, PadBtn.Light, "X");
@@ -366,8 +443,38 @@ public class ControlsOverlay : View
         DrawIcon(canvas, bmpHeal, ex, ey, er, PadBtn.Heal, "RB");
         DrawIcon(canvas, bmpInventory, ix, iy, ir, PadBtn.Inventory, "≡");
         DrawIcon(canvas, bmpCancel, px, py, pr, PadBtn.Cancel, "B");
+        DrawIcon(canvas, null, qpx, qpy, qpr, PadBtn.QuickPrev, "Q");
+        DrawIcon(canvas, null, qnx, qny, qpr, PadBtn.QuickNext, "E");
+        DrawIcon(canvas, null, wx, wy, wr, PadBtn.TwoHand, "2H");
 
+        DrawQuickHud(canvas);
         Ctx?.Draw(canvas, Width, Height, s);
+    }
+
+    void DrawQuickHud(Canvas canvas)
+    {
+        string hud = Ctx?.QuickHud;
+        if (string.IsNullOrEmpty(hud) || s <= 0) return;
+        float maxW = Width - 24f * s;
+        text.TextAlign = Paint.Align.Left;
+        float size = 10.5f * s;
+        text.TextSize = size;
+        float tw = text.MeasureText(hud);
+        if (tw > maxW && tw > 0)
+        {
+            size = MathF.Max(7f, size * maxW / tw);
+            text.TextSize = size;
+            tw = maxW;
+        }
+        float x = 12f * s;
+        float y = MathF.Max(14f * s, qpy - qpr - 5f * s);
+        var r = new RectF(x - 5f * s, y - size, x + tw + 5f * s, y + size * 0.45f);
+        fill.Color = Color.Argb(135, 10, 10, 12);
+        canvas.DrawRoundRect(r, 4f * s, 4f * s, fill);
+        text.Color = Color.Argb(240, 240, 235, 222);
+        canvas.DrawText(hud, x, y, text);
+        text.TextAlign = Paint.Align.Center;
+        text.Color = Color.Argb(235, 255, 255, 255);
     }
 
     void DrawStick(Canvas canvas)
