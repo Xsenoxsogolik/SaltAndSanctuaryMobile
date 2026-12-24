@@ -224,6 +224,7 @@ public class ContextControls
     {
         if (!GameBridge.Ready) GameBridge.Init();
         if (!testATried && GameBridge.Ready) { testATried = true; ApplyTestA(); }
+        try { GfxToggle.Tick(ctx); } catch { }
         if (!musicTried) { musicTried = true; MusicFix.Attach(ctx); MusicFix.Init(Report.Input(ctx)); }
         if (VirtualGamepad.Ready) VirtualGamepad.BindToPlayer();
         var p = GameBridge.MainPlayer();

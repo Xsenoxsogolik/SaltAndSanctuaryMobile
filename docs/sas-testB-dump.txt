@@ -1,0 +1,207 @@
+[testB] mode=[dump=1]
+[testB] применено: hidden=[] glowOff=False atmoOff=False
+[testB] dump: layers=20 hidden=[] texCount=629
+[testB] L0: segs=258 depth=20 distinctTex=7 hidden=False
+[tex] L0 idx=263 count=79 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L0 idx=479 count=78 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L0 idx=204 count=46 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L0 idx=596 count=28 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L0 idx=607 count=14 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L0 idx=567 count=11 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L0 idx=464 count=2 name=ocean xtype=2 isLoaded=True isLoading=False tex=Texture2D@B9D4B8B6 dims=2048x2048 fmt=Color alpha=likely
+[testB] L1: segs=1019 depth=12 distinctTex=9 hidden=False
+[tex] L1 idx=263 count=368 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L1 idx=596 count=224 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L1 idx=204 count=165 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L1 idx=567 count=130 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L1 idx=238 count=60 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L1 idx=607 count=40 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L1 idx=464 count=11 name=ocean xtype=2 isLoaded=True isLoading=False tex=Texture2D@B9D4B8B6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L1 idx=479 count=11 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L1 idx=206 count=10 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[testB] L2: segs=1739 depth=8 distinctTex=11 hidden=False
+[tex] L2 idx=263 count=490 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L2 idx=567 count=355 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L2 idx=596 count=275 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L2 idx=204 count=268 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L2 idx=479 count=165 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L2 idx=309 count=76 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L2 idx=607 count=61 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L2 idx=206 count=25 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L2 idx=519 count=10 name=ship xtype=2 isLoaded=True isLoading=False tex=Texture2D@CED53E32 dims=2048x2048 fmt=Color alpha=likely
+[tex] L2 idx=464 count=8 name=ocean xtype=2 isLoaded=True isLoading=False tex=Texture2D@B9D4B8B6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L2 idx=238 count=6 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[testB] L3: segs=2767 depth=4 distinctTex=13 hidden=False
+[tex] L3 idx=596 count=549 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L3 idx=263 count=541 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L3 idx=204 count=383 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L3 idx=309 count=321 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L3 idx=567 count=305 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L3 idx=238 count=268 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L3 idx=479 count=179 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L3 idx=206 count=131 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L3 idx=607 count=59 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L3 idx=464 count=15 name=ocean xtype=2 isLoaded=True isLoading=False tex=Texture2D@B9D4B8B6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L3 idx=234 count=6 name=dome xtype=2 isLoaded=True isLoading=False tex=Texture2D@097D20F2 dims=2248x2048 fmt=Color alpha=likely
+[tex] L3 idx=519 count=5 name=ship xtype=2 isLoaded=True isLoading=False tex=Texture2D@CED53E32 dims=2048x2048 fmt=Color alpha=likely
+[testB] L4: segs=3986 depth=2 distinctTex=12 hidden=False
+[tex] L4 idx=204 count=887 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L4 idx=309 count=757 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L4 idx=263 count=631 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L4 idx=596 count=515 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L4 idx=238 count=357 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L4 idx=567 count=307 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L4 idx=206 count=225 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L4 idx=479 count=161 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L4 idx=607 count=105 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L4 idx=437 count=31 name=lab xtype=2 isLoaded=True isLoading=False tex=Texture2D@0129B50E dims=2048x2048 fmt=Color alpha=likely
+[tex] L4 idx=464 count=9 name=ocean xtype=2 isLoaded=True isLoading=False tex=Texture2D@B9D4B8B6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L4 idx=240 count=1 name=entities xtype=2 isLoaded=True isLoading=False tex=Texture2D@C228249A dims=1600x1024 fmt=Color alpha=likely
+[testB] L5: segs=12775 depth=1 distinctTex=15 hidden=False
+[tex] L5 idx=204 count=4733 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L5 idx=263 count=2797 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L5 idx=309 count=971 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L5 idx=567 count=806 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L5 idx=596 count=728 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L5 idx=238 count=641 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L5 idx=240 count=566 name=entities xtype=2 isLoaded=True isLoading=False tex=Texture2D@C228249A dims=1600x1024 fmt=Color alpha=likely
+[tex] L5 idx=519 count=458 name=ship xtype=2 isLoaded=True isLoading=False tex=Texture2D@CED53E32 dims=2048x2048 fmt=Color alpha=likely
+[tex] L5 idx=206 count=365 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L5 idx=479 count=362 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L5 idx=234 count=107 name=dome xtype=2 isLoaded=True isLoading=False tex=Texture2D@097D20F2 dims=2248x2048 fmt=Color alpha=likely
+[tex] L5 idx=607 count=103 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[testB] L6: segs=6033 depth=1 distinctTex=12 hidden=False
+[tex] L6 idx=204 count=2421 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L6 idx=479 count=834 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L6 idx=596 count=629 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L6 idx=263 count=550 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L6 idx=567 count=526 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L6 idx=238 count=524 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L6 idx=519 count=167 name=ship xtype=2 isLoaded=True isLoading=False tex=Texture2D@CED53E32 dims=2048x2048 fmt=Color alpha=likely
+[tex] L6 idx=206 count=160 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L6 idx=234 count=99 name=dome xtype=2 isLoaded=True isLoading=False tex=Texture2D@097D20F2 dims=2248x2048 fmt=Color alpha=likely
+[tex] L6 idx=607 count=80 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L6 idx=309 count=32 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L6 idx=437 count=11 name=lab xtype=2 isLoaded=True isLoading=False tex=Texture2D@0129B50E dims=2048x2048 fmt=Color alpha=likely
+[testB] L7: segs=3429 depth=0 distinctTex=11 hidden=False
+[tex] L7 idx=263 count=951 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L7 idx=309 count=666 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L7 idx=238 count=393 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L7 idx=206 count=354 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L7 idx=479 count=268 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L7 idx=204 count=253 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L7 idx=596 count=204 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L7 idx=567 count=196 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L7 idx=607 count=103 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L7 idx=464 count=30 name=ocean xtype=2 isLoaded=True isLoading=False tex=Texture2D@B9D4B8B6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L7 idx=437 count=11 name=lab xtype=2 isLoaded=True isLoading=False tex=Texture2D@0129B50E dims=2048x2048 fmt=Color alpha=likely
+[testB] L8: segs=1637 depth=-1 distinctTex=9 hidden=False
+[tex] L8 idx=263 count=741 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L8 idx=596 count=262 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L8 idx=206 count=165 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L8 idx=238 count=163 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L8 idx=204 count=111 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L8 idx=567 count=90 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L8 idx=607 count=53 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L8 idx=309 count=45 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L8 idx=464 count=7 name=ocean xtype=2 isLoaded=True isLoading=False tex=Texture2D@B9D4B8B6 dims=2048x2048 fmt=Color alpha=likely
+[testB] L9: segs=288 depth=-2 distinctTex=7 hidden=False
+[tex] L9 idx=263 count=180 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L9 idx=607 count=25 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L9 idx=567 count=25 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L9 idx=238 count=20 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L9 idx=464 count=20 name=ocean xtype=2 isLoaded=True isLoading=False tex=Texture2D@B9D4B8B6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L9 idx=204 count=16 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L9 idx=309 count=2 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[testB] L10: segs=115 depth=-4 distinctTex=6 hidden=False
+[tex] L10 idx=263 count=66 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L10 idx=204 count=23 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L10 idx=607 count=9 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L10 idx=464 count=9 name=ocean xtype=2 isLoaded=True isLoading=False tex=Texture2D@B9D4B8B6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L10 idx=309 count=6 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L10 idx=567 count=2 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[testB] L11: segs=4 depth=12 distinctTex=1 hidden=False
+[tex] L11 idx=263 count=4 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[testB] L12: segs=2021 depth=8 distinctTex=10 hidden=False
+[tex] L12 idx=206 count=719 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L12 idx=479 count=447 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L12 idx=204 count=221 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L12 idx=234 count=199 name=dome xtype=2 isLoaded=True isLoading=False tex=Texture2D@097D20F2 dims=2248x2048 fmt=Color alpha=likely
+[tex] L12 idx=437 count=175 name=lab xtype=2 isLoaded=True isLoading=False tex=Texture2D@0129B50E dims=2048x2048 fmt=Color alpha=likely
+[tex] L12 idx=309 count=88 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L12 idx=596 count=79 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L12 idx=263 count=69 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L12 idx=238 count=12 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L12 idx=519 count=12 name=ship xtype=2 isLoaded=True isLoading=False tex=Texture2D@CED53E32 dims=2048x2048 fmt=Color alpha=likely
+[testB] L13: segs=4980 depth=4 distinctTex=12 hidden=False
+[tex] L13 idx=479 count=1509 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L13 idx=238 count=743 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L13 idx=206 count=648 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L13 idx=204 count=570 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L13 idx=437 count=444 name=lab xtype=2 isLoaded=True isLoading=False tex=Texture2D@0129B50E dims=2048x2048 fmt=Color alpha=likely
+[tex] L13 idx=596 count=386 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L13 idx=309 count=226 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L13 idx=234 count=159 name=dome xtype=2 isLoaded=True isLoading=False tex=Texture2D@097D20F2 dims=2248x2048 fmt=Color alpha=likely
+[tex] L13 idx=263 count=129 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L13 idx=607 count=77 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L13 idx=567 count=60 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L13 idx=519 count=29 name=ship xtype=2 isLoaded=True isLoading=False tex=Texture2D@CED53E32 dims=2048x2048 fmt=Color alpha=likely
+[testB] L14: segs=7271 depth=2 distinctTex=12 hidden=False
+[tex] L14 idx=204 count=1388 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L14 idx=309 count=1159 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L14 idx=238 count=1140 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L14 idx=479 count=939 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L14 idx=206 count=830 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L14 idx=596 count=441 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L14 idx=437 count=415 name=lab xtype=2 isLoaded=True isLoading=False tex=Texture2D@0129B50E dims=2048x2048 fmt=Color alpha=likely
+[tex] L14 idx=263 count=385 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L14 idx=234 count=218 name=dome xtype=2 isLoaded=True isLoading=False tex=Texture2D@097D20F2 dims=2248x2048 fmt=Color alpha=likely
+[tex] L14 idx=607 count=152 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[tex] L14 idx=567 count=124 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L14 idx=519 count=80 name=ship xtype=2 isLoaded=True isLoading=False tex=Texture2D@CED53E32 dims=2048x2048 fmt=Color alpha=likely
+[testB] L15: segs=16946 depth=1 distinctTex=14 hidden=False
+[tex] L15 idx=204 count=4596 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L15 idx=238 count=2832 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L15 idx=479 count=2576 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L15 idx=206 count=2070 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L15 idx=437 count=903 name=lab xtype=2 isLoaded=True isLoading=False tex=Texture2D@0129B50E dims=2048x2048 fmt=Color alpha=likely
+[tex] L15 idx=234 count=767 name=dome xtype=2 isLoaded=True isLoading=False tex=Texture2D@097D20F2 dims=2248x2048 fmt=Color alpha=likely
+[tex] L15 idx=240 count=740 name=entities xtype=2 isLoaded=True isLoading=False tex=Texture2D@C228249A dims=1600x1024 fmt=Color alpha=likely
+[tex] L15 idx=309 count=720 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L15 idx=596 count=453 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L15 idx=263 count=425 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L15 idx=541 count=331 name=smashables xtype=0 isLoaded=True isLoading=False tex=Texture2D@2B2AC006 dims=1024x1024 fmt=Color alpha=likely
+[tex] L15 idx=519 count=298 name=ship xtype=2 isLoaded=True isLoading=False tex=Texture2D@CED53E32 dims=2048x2048 fmt=Color alpha=likely
+[testB] L16: segs=5662 depth=1 distinctTex=11 hidden=False
+[tex] L16 idx=479 count=1861 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L16 idx=204 count=962 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L16 idx=238 count=652 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L16 idx=437 count=616 name=lab xtype=2 isLoaded=True isLoading=False tex=Texture2D@0129B50E dims=2048x2048 fmt=Color alpha=likely
+[tex] L16 idx=206 count=574 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L16 idx=596 count=471 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L16 idx=234 count=154 name=dome xtype=2 isLoaded=True isLoading=False tex=Texture2D@097D20F2 dims=2248x2048 fmt=Color alpha=likely
+[tex] L16 idx=263 count=141 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L16 idx=519 count=120 name=ship xtype=2 isLoaded=True isLoading=False tex=Texture2D@CED53E32 dims=2048x2048 fmt=Color alpha=likely
+[tex] L16 idx=567 count=104 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L16 idx=607 count=7 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[testB] L17: segs=8237 depth=0 distinctTex=12 hidden=False
+[tex] L17 idx=204 count=1998 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L17 idx=479 count=1289 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L17 idx=238 count=1279 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L17 idx=206 count=1132 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[tex] L17 idx=263 count=1070 name=forest xtype=2 isLoaded=True isLoading=False tex=Texture2D@7AD32842 dims=2048x2048 fmt=Color alpha=likely
+[tex] L17 idx=596 count=647 name=tomb xtype=2 isLoaded=True isLoading=False tex=Texture2D@22D75422 dims=2048x2048 fmt=Color alpha=likely
+[tex] L17 idx=437 count=201 name=lab xtype=2 isLoaded=True isLoading=False tex=Texture2D@0129B50E dims=2048x2048 fmt=Color alpha=likely
+[tex] L17 idx=234 count=196 name=dome xtype=2 isLoaded=True isLoading=False tex=Texture2D@097D20F2 dims=2248x2048 fmt=Color alpha=likely
+[tex] L17 idx=309 count=173 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L17 idx=567 count=109 name=swamp xtype=2 isLoaded=True isLoading=False tex=Texture2D@B1814CD2 dims=2048x2048 fmt=Color alpha=likely
+[tex] L17 idx=519 count=79 name=ship xtype=2 isLoaded=True isLoading=False tex=Texture2D@CED53E32 dims=2048x2048 fmt=Color alpha=likely
+[tex] L17 idx=607 count=64 name=village xtype=2 isLoaded=True isLoading=False tex=Texture2D@37D7D99E dims=2048x2048 fmt=Color alpha=likely
+[testB] L18: segs=161 depth=-1 distinctTex=5 hidden=False
+[tex] L18 idx=479 count=56 name=ruins xtype=2 isLoaded=True isLoading=False tex=Texture2D@727FBC5E dims=2048x2048 fmt=Color alpha=likely
+[tex] L18 idx=309 count=40 name=glows xtype=2 isLoaded=True isLoading=False tex=Texture2D@487EB166 dims=1024x1024 fmt=Color alpha=likely
+[tex] L18 idx=238 count=31 name=dungeon xtype=2 isLoaded=True isLoading=False tex=Texture2D@65D2A2C6 dims=2048x2048 fmt=Color alpha=likely
+[tex] L18 idx=204 count=21 name=castle xtype=2 isLoaded=True isLoading=False tex=Texture2D@DF7C15FA dims=2048x2048 fmt=Color alpha=likely
+[tex] L18 idx=206 count=13 name=cave xtype=2 isLoaded=True isLoading=False tex=Texture2D@F47C9B76 dims=2048x2048 fmt=Color alpha=likely
+[testB] L19: segs=1292 depth=1 distinctTex=1 hidden=False
+[tex] L19 idx=0 count=1292 name=alchemist xtype=4 isLoaded=False isLoading=False tex=null dims=null fmt=- alpha=?

@@ -60,6 +60,8 @@ static class GameBridge
         return null;
     }
 
+    public static Type FindSimpleType(string name) => FindSimple(name);
+
     public static FieldInfo FindField(Type t, string name)
     {
         for (var cur = t; cur != null; cur = cur.BaseType)
