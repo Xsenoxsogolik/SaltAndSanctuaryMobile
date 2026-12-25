@@ -327,6 +327,7 @@ public static class TestD
         try
         {
             frameNo++;
+            if (frameNo == 1) LogResolutionOnce();
             int st = Interlocked.Exchange(ref soundTestReq, 0);
             if (st > 0)
             {
@@ -352,6 +353,21 @@ public static class TestD
         {
             Log("[rtdump] ошибка AfterDraw: " + e.GetType().Name + ": " + e.Message);
         }
+    }
+
+    static void LogResolutionOnce()
+    {
+        try
+        {
+            var gd = Probe.GameObj?.GraphicsDevice;
+            if (gd == null) { ReportDiag("[res] GraphicsDevice=null"); return; }
+            var scroll = T("ScrollManager");
+            var cfg = T("ConfigMgr");
+            var ss = StaticField(scroll, "screenSize");
+            var ts = StaticField(scroll, "totalScreenSize");
+            ReportDiag($"[res] ConfigMgr: w={StaticField(cfg, "displayWidth")} h={StaticField(cfg, "displayHeight")} fullscreen={StaticField(cfg, "fullScreen")}; ScrollManager: screenSize={ss} totalScreenSize={ts}; viewport={gd.Viewport.Width}x{gd.Viewport.Height}@{gd.Viewport.X},{gd.Viewport.Y}; backbuffer={gd.PresentationParameters.BackBufferWidth}x{gd.PresentationParameters.BackBufferHeight}");
+        }
+        catch (Exception e) { ReportDiag("[res] ошибка диагностики: " + e.GetType().Name + ": " + e.Message); }
     }
 
     static object StaticField(Type t, string name)

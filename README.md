@@ -8,7 +8,7 @@ Android ARM64-порт (лаунчер) для запуска вашей соб�
 
 ## Скачать
 
-Актуальный релиз: **[v0.21](https://github.com/Xsenoxsogolik/SaltAndSanctuaryMobile/releases/tag/v0.21)**
+Актуальный релиз: **[v0.22](https://github.com/Xsenoxsogolik/SaltAndSanctuaryMobile/releases/tag/v0.22)**
 (APK, arm64-v8a, release-подпись).
 
 Все версии: [Releases](https://github.com/Xsenoxsogolik/SaltAndSanctuaryMobile/releases).
@@ -25,6 +25,8 @@ Android ARM64-порт (лаунчер) для запуска вашей соб�
 - исправления рендеринга: полный `DrawGame` с небом и фоновыми слоями, коррекция насыщенности фона;
 - музыка и звук: патч путей треков для Android;
 - полноэкранный Immersive Mode (скрытие системных панелей);
+- выбор разрешения рендеринга в лаунчере (нативное / 1920×1080 / 1600×900 / 1280×720);
+- исправление вибрации DualShock 4 при отключённой вибрации (#24);
 - диагностический отчёт `report.txt` и экспорт отчёта.
 
 ## Управление
