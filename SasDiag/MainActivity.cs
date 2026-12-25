@@ -100,6 +100,7 @@ public class MainActivity : Activity
         AddItem(Loc.T("launcher.play"), Play);
         AddItem(Loc.T("launcher.import_data"), Import);
         AddItem(Loc.T("launcher.saves"), OpenSaves);
+        AddItem(Loc.Lang == "ru" ? "Настроить управление" : "Edit controls", OpenPadEditor);
         AddItem(Loc.T("launcher.report"), ShowReport);
         AddItem(Loc.T("launcher.language") + ": " + (Loc.Lang == "ru" ? "Русский" : "English"), ToggleLanguage);
         AddItem(Loc.T("launcher.exit"), () => Finish());
@@ -211,6 +212,12 @@ public class MainActivity : Activity
     void OpenSaves()
     {
         try { StartActivity(new Intent(this, typeof(SavesActivity))); }
+        catch (Exception e) { Toast.MakeText(this, e.Message, ToastLength.Long).Show(); }
+    }
+
+    void OpenPadEditor()
+    {
+        try { StartActivity(new Intent(this, typeof(PadEditorActivity))); }
         catch (Exception e) { Toast.MakeText(this, e.Message, ToastLength.Long).Show(); }
     }
 

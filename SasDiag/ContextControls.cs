@@ -68,6 +68,7 @@ public class ContextControls
 
     public bool DialogActive { get; private set; }
     public bool MenuActive { get; private set; }
+    public bool InventoryOpen { get; private set; }
     public int GameState { get; private set; } = -1;
     bool interactionKeepControls;
     public string QuickHud { get; private set; } = "";
@@ -76,10 +77,9 @@ public class ContextControls
     // Титульный экран/меню (0, 2) и игровые меню (включая skill tree/hijackUpdate):
     // только стик + A (подтвердить) + B (назад).
     public bool IsMenuNav => !IsLoading && (GameState == 0 || GameState == 2 || (GameState == 1 && MenuActive));
-    // Interaction (Issue #20): джойстик остаётся доступным, боевые кнопки скрыты,
-    // контекстная кнопка взаимодействия рисуется отдельно.
+    // Interaction: полный набор кнопок остаётся, контекстная кнопка рисуется поверх.
     public bool IsInteraction => mode == Mode.Interaction;
-    public bool HidesCombat => mode == Mode.Interaction || mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
+    public bool HidesCombat => mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
     // Dialogue/Confirmation: движение и бой заблокированы; при отсутствии своих кнопок
     // диалоговое меню переходит в режим IsMenuNav.
     public bool HidesGameplay => mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
@@ -250,6 +250,7 @@ public class ContextControls
         {
             DialogActive = false;
             MenuActive = false;
+            InventoryOpen = false;
             QuickHud = "";
             if (mode != Mode.None) { mode = Mode.None; buttons.Clear(); }
             return;
@@ -259,6 +260,7 @@ public class ContextControls
 
         var inv = GameBridge.Get(p, "playerInv");
         bool invOpen = GameBridge.GetBool(inv, "active");
+        InventoryOpen = invOpen;
         var dlg = GameBridge.Get(p, "dialog");
         bool dialogActive = GameBridge.GetBool(dlg, "active");
         DialogActive = dialogActive;

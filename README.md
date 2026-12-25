@@ -8,7 +8,7 @@ Android ARM64-порт (лаунчер) для запуска вашей соб�
 
 ## Скачать
 
-Актуальный релиз: **[v0.19](https://github.com/Xsenoxsogolik/SaltAndSanctuaryMobile/releases/tag/v0.19)**
+Актуальный релиз: **[v0.20](https://github.com/Xsenoxsogolik/SaltAndSanctuaryMobile/releases/tag/v0.20)**
 (APK, arm64-v8a, release-подпись).
 
 Все версии: [Releases](https://github.com/Xsenoxsogolik/SaltAndSanctuaryMobile/releases).
