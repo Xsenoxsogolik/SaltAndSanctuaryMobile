@@ -44,6 +44,13 @@ public class MainActivity : Activity
             Window.SetStatusBarColor(Color.ParseColor("#050506"));
         }
         BuildUi();
+        UiMode.ApplyImmersive(this);
+    }
+
+    public override void OnWindowFocusChanged(bool hasFocus)
+    {
+        base.OnWindowFocusChanged(hasFocus);
+        UiMode.OnFocusChanged(this, hasFocus);
     }
 
     void BuildUi()
@@ -176,6 +183,7 @@ public class MainActivity : Activity
     protected override void OnResume()
     {
         base.OnResume();
+        UiMode.ApplyImmersive(this);
         RefreshStatus();
     }
 
