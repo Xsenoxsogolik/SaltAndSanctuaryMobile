@@ -387,7 +387,7 @@ public class ControlsOverlay : View
 
     PadBtn HitTest(float x, float y)
     {
-        if (Ctx != null && Ctx.IsMenuNav)
+        if (Ctx != null && Ctx.IsMenuNav && !Ctx.InventoryOpen && !Ctx.IsInteraction)
         {
             if (InCircle(x, y, jx, jy, jr * 1.2f)) return PadBtn.Jump;   // A
             if (InCircle(x, y, px, py, pr * 1.2f)) return PadBtn.Cancel; // B
@@ -540,11 +540,6 @@ public class ControlsOverlay : View
             ReleaseAll();
             return true;
         }
-        if (editMode)
-        {
-            HandleEditTouch(e);
-            return true;
-        }
         if (GamepadWatcher.HasGamepad)
         {
             Ctx?.CancelAll();
@@ -552,13 +547,6 @@ public class ControlsOverlay : View
             return true;
         }
         int action = (int)e.ActionMasked;
-        if (action == (int)MotionEventActions.Down
-            && (Ctx == null || !Ctx.HidesGameplay)
-            && HitEditButton(e.GetX(0), e.GetY(0)))
-        {
-            EnterEditMode();
-            return true;
-        }
         // Диалог/подтверждение: обычные кнопки скрыты, касания не уходят персонажу.
         if (Ctx != null && Ctx.HidesGameplay)
         {
@@ -600,8 +588,7 @@ public class ControlsOverlay : View
                 stickPointer = id;
                 UpdateStick(x, y);
             }
-            else if (Ctx == null || !Ctx.HidesCombat
-                || (Ctx.IsInteraction && InCircle(x, y, dx, dy, dr * 1.16f)))
+            else if (Ctx == null || !Ctx.HidesCombat)
             {
                 Press(id, HitTest(x, y));
             }
@@ -618,12 +605,7 @@ public class ControlsOverlay : View
                 if (pointerBtn.ContainsKey(id))
                 {
                     pointerBtn.TryGetValue(id, out var cur);
-                    PadBtn hit;
-                    if (Ctx != null && Ctx.HidesCombat)
-                        hit = (cur == PadBtn.Dodge && Ctx.IsInteraction && InCircle(x, y, dx, dy, dr * 1.16f))
-                            ? PadBtn.Dodge : PadBtn.None;
-                    else
-                        hit = HitTest(x, y);
+                    var hit = (Ctx != null && Ctx.HidesCombat) ? PadBtn.None : HitTest(x, y);
                     if (hit != cur)
                     {
                         Release(id);
@@ -677,14 +659,7 @@ public class ControlsOverlay : View
 
         bool loading = Ctx != null && Ctx.IsLoading;
         bool hidden = Ctx != null && Ctx.HidesGameplay;
-        bool interaction = !loading && !hidden && Ctx != null && Ctx.IsInteraction;
-        if (interaction && !wasInteraction)
-        {
-            ReleaseButtons();
-            Ctx?.CancelAll();
-        }
-        wasInteraction = interaction;
-        bool menuOnly = !loading && Ctx != null && !hidden && !interaction && Ctx.IsMenuNav;
+        bool menuOnly = !loading && !hidden && Ctx != null && !Ctx.IsInteraction && Ctx.IsMenuNav && !Ctx.InventoryOpen;
         bool restricted = loading || hidden || menuOnly;
         if (restricted != wasHidden)
         {
@@ -693,25 +668,8 @@ public class ControlsOverlay : View
             Ctx?.CancelAll();
         }
         if (loading) return;
-        if (editMode)
-        {
-            canvas.DrawColor(Color.Argb(70, 0, 0, 0));
-            DrawStick(canvas);
-            DrawCombatButtons(canvas);
-            DrawEditButton(canvas, true);
-            return;
-        }
         if (hidden)
         {
-            Ctx?.Draw(canvas, Width, Height, s);
-            return;
-        }
-        if (interaction)
-        {
-            // Interaction: джойстик и перекат остаются, остальные боевые кнопки скрыты.
-            DrawStick(canvas);
-            DrawIcon(canvas, bmpDodge, dx, dy, dr, PadBtn.Dodge, "RT");
-            DrawEditButton(canvas, false);
             Ctx?.Draw(canvas, Width, Height, s);
             return;
         }
@@ -721,15 +679,14 @@ public class ControlsOverlay : View
             DrawStick(canvas);
             DrawIcon(canvas, bmpJump, jx, jy, jr, PadBtn.Jump, "A");
             DrawIcon(canvas, bmpCancel, px, py, pr, PadBtn.Cancel, "B");
-            DrawEditButton(canvas, false);
             Ctx?.Draw(canvas, Width, Height, s);
             return;
         }
 
+        // Gameplay / Interaction / инвентарь: полный набор кнопок; контекстные кнопки рисует Ctx.
         DrawStick(canvas);
         DrawCombatButtons(canvas);
         DrawQuickHud(canvas);
-        DrawEditButton(canvas, false);
         Ctx?.Draw(canvas, Width, Height, s);
     }
 
