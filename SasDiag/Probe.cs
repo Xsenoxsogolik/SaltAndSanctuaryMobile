@@ -45,6 +45,8 @@ static class Probe
         }
         catch (Exception e) { Log("fx-фикс: ошибка " + e.GetType().Name + ": " + e.Message); }
 
+        DisplaySettings.ApplyToGameConfig(ctx, Log);
+
         var bytes = File.ReadAllBytes(exe);
         var hash = Convert.ToHexString(SHA256.HashData(bytes));
         var mg = typeof(Game).Assembly;
@@ -71,6 +73,7 @@ static class Probe
         Log("\n-- 1. Загрузка salt.exe --");
         var loadBytes = Test7Fix.PatchAssembly(bytes, Log);
         loadBytes = AudioFix.PatchAssembly(loadBytes, Log);
+        loadBytes = VibrationFix.PatchAssembly(loadBytes, Log);
         Assembly game;
         try { game = AssemblyLoadContext.Default.LoadFromStream(new MemoryStream(loadBytes)); Log("PASS " + game.FullName); }
         catch (Exception e) { Log("FAIL " + e); return; }

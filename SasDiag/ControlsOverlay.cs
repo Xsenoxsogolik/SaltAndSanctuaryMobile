@@ -78,7 +78,7 @@ public class ControlsOverlay : View
     float ix, iy, ir;
     float px, py, pr;
     float qpx, qpy, qpr;
-    float qnx, qny;
+    float qnx, qny, qnr;
     float wx, wy, wr;
     bool wasHidden;
     bool wasInteraction;
@@ -89,6 +89,7 @@ public class ControlsOverlay : View
     float editX, editY, editR;
     static readonly string[] LayoutKeys = { "stick", "light", "heavy", "dodge", "block", "jump", "heal", "inventory", "cancel", "quickPrev", "quickNext", "twoHand" };
     readonly Dictionary<string, Vector2> savedLayout = new();
+    readonly Dictionary<string, float> layoutScale = new();
 
     readonly Dictionary<int, PadBtn> pointerBtn = new();
     readonly Dictionary<PadBtn, int> held = new();
@@ -145,20 +146,29 @@ public class ControlsOverlay : View
         try
         {
             var prefs = ctx.GetSharedPreferences("pad_layout", FileCreationMode.Private);
-            string raw = prefs.GetString("layout_v1", null);
+            string raw = prefs.GetString("layout_v2", null);
+            bool isV2 = !string.IsNullOrEmpty(raw);
+            if (!isV2) raw = prefs.GetString("layout_v1", null);
             if (string.IsNullOrEmpty(raw)) return;
             foreach (var part in raw.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
             {
                 int eq = part.IndexOf('=');
-                int cm = eq > 0 ? part.IndexOf(',', eq + 1) : -1;
-                if (eq <= 0 || cm < 0) continue;
-                if (float.TryParse(part.Substring(eq + 1, cm - eq - 1), NumberStyles.Float, CultureInfo.InvariantCulture, out float nx)
-                    && float.TryParse(part.Substring(cm + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out float ny))
-                    savedLayout[part.Substring(0, eq)] = new Vector2(nx, ny);
+                if (eq <= 0) continue;
+                string key = part.Substring(0, eq);
+                var vals = part.Substring(eq + 1).Split(',');
+                if (vals.Length >= 2
+                    && float.TryParse(vals[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float nx)
+                    && float.TryParse(vals[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float ny))
+                    savedLayout[key] = new Vector2(nx, ny);
+                if (isV2 && vals.Length >= 3
+                    && float.TryParse(vals[2], NumberStyles.Float, CultureInfo.InvariantCulture, out float sc))
+                    layoutScale[key] = Math.Clamp(sc, 0.5f, 2.0f);
             }
         }
         catch { }
     }
+
+    float ScaleOf(string k) => layoutScale.TryGetValue(k, out float v) ? Math.Clamp(v, 0.5f, 2.0f) : 1f;
 
     void SaveLayout()
     {
@@ -172,10 +182,13 @@ public class ControlsOverlay : View
                 if (sb.Length > 0) sb.Append(';');
                 sb.Append(k).Append('=')
                   .Append((x / w).ToString("R", CultureInfo.InvariantCulture)).Append(',')
-                  .Append((y / h).ToString("R", CultureInfo.InvariantCulture));
+                  .Append((y / h).ToString("R", CultureInfo.InvariantCulture)).Append(',')
+                  .Append(ScaleOf(k).ToString("R", CultureInfo.InvariantCulture));
             }
-            ctx.GetSharedPreferences("pad_layout", FileCreationMode.Private).Edit()
-                .PutString("layout_v1", sb.ToString()).Apply();
+            var edit = ctx.GetSharedPreferences("pad_layout", FileCreationMode.Private).Edit();
+            edit.PutString("layout_v2", sb.ToString());
+            edit.Remove("layout_v1");
+            edit.Apply();
         }
         catch { }
     }
@@ -192,7 +205,7 @@ public class ControlsOverlay : View
         "inventory" => ir,
         "cancel" => pr,
         "quickPrev" => qpr,
-        "quickNext" => qpr,
+        "quickNext" => qnr,
         "twoHand" => wr,
         _ => 18f * s
     };
@@ -283,7 +296,15 @@ public class ControlsOverlay : View
     void ResetLayout()
     {
         savedLayout.Clear();
-        try { ctx.GetSharedPreferences("pad_layout", FileCreationMode.Private).Edit().Remove("layout_v1").Apply(); } catch { }
+        layoutScale.Clear();
+        try
+        {
+            var edit = ctx.GetSharedPreferences("pad_layout", FileCreationMode.Private).Edit();
+            edit.Remove("layout_v1");
+            edit.Remove("layout_v2");
+            edit.Apply();
+        }
+        catch { }
         editMode = false;
         dragKey = null;
         OnSizeChanged(Width, Height, Width, Height);
@@ -349,25 +370,26 @@ public class ControlsOverlay : View
         // Стик снизу слева
         sx = 86f * s;
         sy = h - 92f * s;
-        sr = 60f * s;
+        sr = 60f * s * ScaleOf("stick");
         sHit = sr * 1.32f;
 
-        // Правая боевая группа
-        lx = w - 64f * s; ly = h - 68f * s; lr = 34f * s;      // X — лёгкая атака
-        hx = w - 136f * s; hy = h - 124f * s; hr = 31f * s;     // Y — тяжёлая атака
-        dx = w - 134f * s; dy = h - 58f * s; dr = 27f * s;      // RT — перекат
-        bx = w - 72f * s; by = h - 142f * s; br = 25f * s;      // LT — блок
-        jx = w - 202f * s; jy = h - 88f * s; jr = 26f * s;      // A — прыжок
-        ex = w - 26f * s; ey = h - 118f * s; er = 21f * s;      // RB — лечение (использовать предмет)
+        // Правая боевая группа (размеры с учётом редактора раскладки)
+        lx = w - 64f * s; ly = h - 68f * s; lr = 34f * s * ScaleOf("light");      // X — лёгкая атака
+        hx = w - 136f * s; hy = h - 124f * s; hr = 31f * s * ScaleOf("heavy");     // Y — тяжёлая атака
+        dx = w - 134f * s; dy = h - 58f * s; dr = 27f * s * ScaleOf("dodge");      // RT — перекат
+        bx = w - 72f * s; by = h - 142f * s; br = 25f * s * ScaleOf("block");      // LT — блок
+        jx = w - 202f * s; jy = h - 88f * s; jr = 26f * s * ScaleOf("jump");      // A — прыжок
+        ex = w - 26f * s; ey = h - 118f * s; er = 21f * s * ScaleOf("heal");      // RB — лечение (использовать предмет)
 
         // Сверху справа
-        ix = w - 30f * s; iy = 30f * s; ir = 21f * s;           // Start — инвентарь
-        px = w - 86f * s; py = 30f * s; pr = 17f * s;           // B — отмена/пауза
+        ix = w - 30f * s; iy = 30f * s; ir = 21f * s * ScaleOf("inventory");      // Start — инвентарь
+        px = w - 86f * s; py = 30f * s; pr = 17f * s * ScaleOf("cancel");         // B — отмена/пауза
 
         // Быстрый слот (Q/E) и переключатель хвата над стиком / справа сверху
-        qpx = sx - 46f * s; qpy = sy - 86f * s; qpr = MathF.Max(12f, 17f * s);
-        qnx = sx + 46f * s; qny = qpy;
-        wx = w - 146f * s; wy = 30f * s; wr = MathF.Max(12f, 17f * s);
+        float quickBase = MathF.Max(12f, 17f * s);
+        qpx = sx - 46f * s; qpy = sy - 86f * s; qpr = quickBase * ScaleOf("quickPrev");
+        qnx = sx + 46f * s; qny = qpy; qnr = quickBase * ScaleOf("quickNext");
+        wx = w - 146f * s; wy = 30f * s; wr = MathF.Max(12f, 17f * s) * ScaleOf("twoHand");
 
         editR = 18f * s;
         editX = 28f * s;
@@ -394,7 +416,7 @@ public class ControlsOverlay : View
             return PadBtn.None;
         }
         if (InCircle(x, y, qpx, qpy, qpr * 1.25f)) return PadBtn.QuickPrev;
-        if (InCircle(x, y, qnx, qny, qpr * 1.25f)) return PadBtn.QuickNext;
+        if (InCircle(x, y, qnx, qny, qnr * 1.25f)) return PadBtn.QuickNext;
         if (InCircle(x, y, wx, wy, wr * 1.25f)) return PadBtn.TwoHand;
         if (InCircle(x, y, lx, ly, lr * 1.16f)) return PadBtn.Light;
         if (InCircle(x, y, hx, hy, hr * 1.16f)) return PadBtn.Heavy;
@@ -701,7 +723,7 @@ public class ControlsOverlay : View
         DrawIcon(canvas, bmpInventory, ix, iy, ir, PadBtn.Inventory, "≡");
         DrawIcon(canvas, bmpCancel, px, py, pr, PadBtn.Cancel, "B");
         DrawIcon(canvas, null, qpx, qpy, qpr, PadBtn.QuickPrev, "Q");
-        DrawIcon(canvas, null, qnx, qny, qpr, PadBtn.QuickNext, "E");
+        DrawIcon(canvas, null, qnx, qny, qnr, PadBtn.QuickNext, "E");
         DrawIcon(canvas, null, wx, wy, wr, PadBtn.TwoHand, "2H");
     }
 

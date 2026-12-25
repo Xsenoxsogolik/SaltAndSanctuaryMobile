@@ -25,7 +25,7 @@ public class MainActivity : Activity
     static readonly Color TextCol = Color.ParseColor("#E4DFD3");
     static readonly Color Dim = Color.ParseColor("#9C978B");
 
-    TextView statusView, progressView;
+    TextView statusView, progressView, resolutionItem;
     LinearLayout menuLayout;
     readonly List<TextView> items = new();
     int selected;
@@ -101,6 +101,7 @@ public class MainActivity : Activity
         AddItem(Loc.T("launcher.import_data"), Import);
         AddItem(Loc.T("launcher.saves"), OpenSaves);
         AddItem(Loc.Lang == "ru" ? "Настроить управление" : "Edit controls", OpenPadEditor);
+        resolutionItem = AddItem(ResolutionMenuText(), PickResolution);
         AddItem(Loc.T("launcher.report"), ShowReport);
         AddItem(Loc.T("launcher.language") + ": " + (Loc.Lang == "ru" ? "Русский" : "English"), ToggleLanguage);
         AddItem(Loc.T("launcher.exit"), () => Finish());
@@ -141,7 +142,7 @@ public class MainActivity : Activity
         SelectItem(0);
     }
 
-    void AddItem(string label, Action action)
+    TextView AddItem(string label, Action action)
     {
         var tv = new TextView(this) { Text = label };
         tv.SetTextSize(ComplexUnitType.Sp, 21);
@@ -160,6 +161,7 @@ public class MainActivity : Activity
         tv.FocusChange += (s, e) => { if (e.HasFocus) SelectItem(idx); };
         items.Add(tv);
         menuLayout.AddView(tv);
+        return tv;
     }
 
     Drawable MakeBox()
@@ -186,6 +188,35 @@ public class MainActivity : Activity
         base.OnResume();
         UiMode.ApplyImmersive(this);
         RefreshStatus();
+        if (resolutionItem != null) resolutionItem.Text = ResolutionMenuText();
+    }
+
+    string ResolutionMenuText() =>
+        (Loc.Lang == "ru" ? "Разрешение рендеринга: " : "Render resolution: ") + DisplaySettings.Label(this);
+
+    void PickResolution()
+    {
+        var labels = new[]
+        {
+            Loc.Lang == "ru" ? "Нативное (как экран)" : "Native (screen)",
+            "1920×1080", "1600×900", "1280×720"
+        };
+        var values = DisplaySettings.Values;
+        int cur = Array.IndexOf(values, DisplaySettings.Get(this));
+        if (cur < 0) cur = 0;
+        new AlertDialog.Builder(this)
+            .SetTitle(Loc.Lang == "ru" ? "Разрешение рендеринга" : "Render resolution")
+            .SetSingleChoiceItems(labels, cur, (s, e) =>
+            {
+                DisplaySettings.Set(this, values[e.Which]);
+                if (resolutionItem != null) resolutionItem.Text = ResolutionMenuText();
+                Toast.MakeText(this, Loc.Lang == "ru"
+                    ? "Применится при следующем запуске игры"
+                    : "Applies on next game launch", ToastLength.Short).Show();
+                (s as Android.Content.IDialogInterface)?.Dismiss();
+            })
+            .SetNegativeButton(Loc.Lang == "ru" ? "Отмена" : "Cancel", (s, e) => { })
+            .Show();
     }
 
     void RefreshStatus()

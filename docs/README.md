@@ -11,6 +11,7 @@
 - [sas-issue20-report.md](sas-issue20-report.md) — контекстное управление
 - [sas-issue20-custom-controls.md](sas-issue20-custom-controls.md) — кастомизация раскладки
 - [sas-issue21-fullscreen.md](sas-issue21-fullscreen.md) — Immersive Mode
+- [sas-issue21-p1-24.md](sas-issue21-p1-24.md) — разрешение рендеринга, размер кнопок и вибрация DualShock 4 (v0.22)
 - [sas-test7-report.md](sas-test7-report.md), [sas-test8-report.md](sas-test8-report.md),
   [sas-testB-report.md](sas-testB-report.md), [sas-testC-report.md](sas-testC-report.md),
   [sas-testD-report.md](sas-testD-report.md), [sas-testE-report.md](sas-testE-report.md) — серия графических тестов
