@@ -69,8 +69,10 @@ static class Probe
         Log($"CorFlags: {pe.PEHeaders.CorHeader.Flags}; Machine: {pe.PEHeaders.CoffHeader.Machine}");
 
         Log("\n-- 1. Загрузка salt.exe --");
+        var loadBytes = Test7Fix.PatchAssembly(bytes, Log);
+        loadBytes = AudioFix.PatchAssembly(loadBytes, Log);
         Assembly game;
-        try { game = AssemblyLoadContext.Default.LoadFromStream(new MemoryStream(bytes)); Log("PASS " + game.FullName); }
+        try { game = AssemblyLoadContext.Default.LoadFromStream(new MemoryStream(loadBytes)); Log("PASS " + game.FullName); }
         catch (Exception e) { Log("FAIL " + e); return; }
 
         Log("\n-- 2. Зависимости --");
@@ -173,7 +175,9 @@ static class Probe
         Game gameObj = null;
         try
         {
-            var obj = Activator.CreateInstance(type);
+            TestD.Init(ctx);
+            var obj = TestD.CreateGameObject(type, out string diagProxyInfo);
+            Log("[testD] Game1 proxy: " + diagProxyInfo);
             Log(obj is Game ? "PASS объект Game1 создан (конструктор отработал)" : "FAIL объект не является Game");
             gameObj = obj as Game;
             GameObj = gameObj;
@@ -215,6 +219,31 @@ static class Probe
                 Provider = provider;
                 TitleContainer.ContentProvider = provider;
                 Log("ContentProvider установлен, корень: " + dir);
+                // Диагностика (ветка graphics-debug): музыка WMA на эмуляторе роняет MediaPlayer.Prepare
+                // (status=0x1) при входе в мир. Глушим Music.Update через Music.isInited=false —
+                // игровые данные и логика не меняются, звук SFX остаётся.
+                try
+                {
+                    new System.Threading.Thread(() =>
+                    {
+                        System.Reflection.FieldInfo f = null;
+                        while (true)
+                        {
+                            try
+                            {
+                                if (f == null)
+                                {
+                                    var tm = GameBridge.FindGameType("ProjectTower.audio.Music");
+                                    if (tm != null) f = tm.GetField("isInited", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+                                }
+                                if (f != null) f.SetValue(null, false);
+                            }
+                            catch { }
+                            System.Threading.Thread.Sleep(25);
+                        }
+                    }) { IsBackground = true }.Start();
+                }
+                catch { }
                 Log("Вызываю Game.Run()...");
                 gameObj.Run();
                 Log("Game.Run() вернулся");

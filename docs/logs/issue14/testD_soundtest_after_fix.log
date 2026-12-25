@@ -1,0 +1,4 @@
+=== TestD log ===
+[capture] frame=1 label=full targets=14 at 2026-12-24T14:33:43.8756206Z
+[audio] soundtest start count=64 method=True guard=True droppedBefore=0
+[audio] soundtest done count=64 droppedBefore=0 droppedAfter=32 droppedDelta=32

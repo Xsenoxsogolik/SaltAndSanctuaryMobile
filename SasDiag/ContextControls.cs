@@ -17,7 +17,7 @@ namespace SasDiag;
 //  * Уведомления о подобранных предметах — из оригинального списка Player.pickup.
 public class ContextControls
 {
-    enum Mode { None, Actions, DialogText, DialogMenu, Confirm }
+    enum Mode { None, Interaction, DialogText, DialogMenu, Confirm }
 
     class CtxBtn
     {
@@ -61,9 +61,28 @@ public class ContextControls
     long lastDiag;
     bool musicTried;
     int lastPickupCount = -1;
+    readonly HashSet<StringBuilder> patchedPromptMsgs = new();
     readonly Queue<Notif> notifs = new();
     readonly long[] notifStart = new long[4];
     readonly string[] notifText = new string[4];
+
+    public bool DialogActive { get; private set; }
+    public bool MenuActive { get; private set; }
+    public int GameState { get; private set; } = -1;
+    bool interactionKeepControls;
+    public string QuickHud { get; private set; } = "";
+    // Загрузка (gameState=3) и кредиты (4): оверлей полностью скрыт.
+    public bool IsLoading => GameState < 0 || GameState == 3 || GameState == 4;
+    // Титульный экран/меню (0, 2) и игровые меню (включая skill tree/hijackUpdate):
+    // только стик + A (подтвердить) + B (назад).
+    public bool IsMenuNav => !IsLoading && (GameState == 0 || GameState == 2 || (GameState == 1 && MenuActive));
+    // Interaction (Issue #20): джойстик остаётся доступным, боевые кнопки скрыты,
+    // контекстная кнопка взаимодействия рисуется отдельно.
+    public bool IsInteraction => mode == Mode.Interaction;
+    public bool HidesCombat => mode == Mode.Interaction || mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
+    // Dialogue/Confirmation: движение и бой заблокированы; при отсутствии своих кнопок
+    // диалоговое меню переходит в режим IsMenuNav.
+    public bool HidesGameplay => mode == Mode.DialogText || mode == Mode.DialogMenu || mode == Mode.Confirm;
 
     public ContextControls(Context c, Action invalidateCb)
     {
@@ -131,8 +150,9 @@ public class ContextControls
         if (!running) return;
         try
         {
+            bool gpChanged = GamepadWatcher.Update();
             Sample();
-            if (vis > 0.01f || TargetVis > 0.01f || buttons.Count > 0 || notifs.Count > 0)
+            if (gpChanged || GamepadWatcher.HasGamepad || vis > 0.01f || TargetVis > 0.01f || buttons.Count > 0 || notifs.Count > 0)
                 invalidate?.Invoke();
         }
         catch (Exception e) { Report.Add(ctx, "[ctx] ошибка обновления: " + e.GetType().Name + ": " + e.Message); }
@@ -147,6 +167,22 @@ public class ContextControls
         int i = 0;
         while (i < s.Length && !char.IsLetterOrDigit(s[i])) i++;
         return s.Substring(i).Trim();
+    }
+
+    // В оригинале Prompt.msg начинается с двухсимвольного глифа ПК-клавиши и пробела
+    // ("ЙЃ Open", "ИЅ Use"...). Убираем глиф из самой строки, чтобы игра не рисовала
+    // клавиатурную подсказку; мобильное действие рисует наш контекстный оверлей.
+    void PatchPromptMessages(object prompt)
+    {
+        if (!(GameBridge.Get(prompt, "msg") is StringBuilder[] msgs)) return;
+        foreach (var sb in msgs)
+        {
+            if (sb == null || !patchedPromptMsgs.Add(sb)) continue;
+            int sp = 0;
+            while (sp < sb.Length && sp < 4 && sb[sp] != ' ') sp++;
+            if (sp > 0 && sp < 4 && sp < sb.Length && sb[sp] == ' ')
+                sb.Remove(0, sp + 1);
+        }
     }
 
     static string RuLabel(int promptIdx, int msgIdx)
@@ -203,11 +239,18 @@ public class ContextControls
     void Sample()
     {
         if (!GameBridge.Ready) GameBridge.Init();
+        // Issue #19: НЕ принуждать DebugMgr.simpleDraw=true (SimpleDrawGame без неба/дальних слоёв).
+        try { GfxToggle.Tick(ctx); } catch { }
         if (!musicTried) { musicTried = true; MusicFix.Attach(ctx); MusicFix.Init(Report.Input(ctx)); }
         if (VirtualGamepad.Ready) VirtualGamepad.BindToPlayer();
+        int gs = GameBridge.Ready ? GameBridge.GameState() : -1;
+        GameState = gs;
         var p = GameBridge.MainPlayer();
         if (p == null || !GameBridge.Ready)
         {
+            DialogActive = false;
+            MenuActive = false;
+            QuickHud = "";
             if (mode != Mode.None) { mode = Mode.None; buttons.Clear(); }
             return;
         }
@@ -218,10 +261,16 @@ public class ContextControls
         bool invOpen = GameBridge.GetBool(inv, "active");
         var dlg = GameBridge.Get(p, "dialog");
         bool dialogActive = GameBridge.GetBool(dlg, "active");
+        DialogActive = dialogActive;
+        var menuMgr = GameBridge.Get(p, "menuMgr");
+        var dlgMenuMgr = dlg != null ? GameBridge.Get(dlg, "menuMgr") : null;
+        MenuActive = invOpen || GameBridge.GetBool(menuMgr, "active") || GameBridge.GetBool(dlgMenuMgr, "active") || (gs >= 0 && gs != 1);
+        try { QuickHud = GameBridge.QuickHudText(); } catch { QuickHud = ""; }
 
         var newMode = Mode.None;
         var list = new List<CtxBtn>();
         object newLevel = null;
+        bool keepControlsInInteraction = false;
 
         if (dialogActive && dlg != null)
         {
@@ -263,7 +312,7 @@ public class ContextControls
             }
             if (newMode == Mode.None) newLevel = null;
         }
-        else if (!dialogActive && !invOpen)
+        else if (!dialogActive && !MenuActive)
         {
             var prompts = GameBridge.Get(p, "prompts");
             var arr = GameBridge.Get(prompts, "prompt") as Array;
@@ -274,18 +323,22 @@ public class ContextControls
                     var pr = arr.GetValue(i);
                     if (!GameBridge.GetBool(pr, "active")) continue;
                     int msgIdx = GameBridge.GetInt(pr, "msgIdx");
+                    // Святилище (prompt[3]) и алтарь (prompt[4], msgIdx=4 «Молиться у алтаря»):
+                    // не выключать боевое управление.
+                    if (i == 3 || (i == 4 && msgIdx == 4)) keepControlsInInteraction = true;
                     string ru = RuLabel(i, msgIdx);
                     string orig = "";
                     if (GameBridge.Get(pr, "msg") is StringBuilder[] msgs && msgIdx >= 0 && msgIdx < msgs.Length && msgs[msgIdx] != null)
-                        orig = StripGlyph(msgs[msgIdx].ToString());
+                        orig = Clean(msgs[msgIdx].ToString());
                     bool png = ru.StartsWith("Открыть");
                     if (png) orig = "";
                     else if (orig.Length > 0 && (orig.Equals(ru, StringComparison.OrdinalIgnoreCase) || orig.Length > 34)) orig = "";
                     list.Add(new CtxBtn { Text = ru, Sub = orig, Action = i, UsePng = png && pngOpen != null });
                 }
             }
-            if (list.Count > 0) newMode = Mode.Actions;
+            if (list.Count > 0) newMode = Mode.Interaction;
         }
+        interactionKeepControls = newMode == Mode.Interaction && keepControlsInInteraction;
 
         // сигнатура для лога переходов и сброса нажатий
         var sb = new StringBuilder();
@@ -495,17 +548,23 @@ public class ContextControls
     void DrawButtons(Canvas canvas, int w, int h, float s)
     {
         int n = buttons.Count;
+        if (n <= 0) return;
+        s = MathF.Max(0.35f, s);
+        float margin = 12f * s;
+        float maxW = Math.Max(40f, w - 2f * margin);
+
         if (mode == Mode.Confirm && n == 2)
         {
             // Два варианта (Да/Нет) горизонтально внизу по центру.
-            float bw = 104f * s, bh = 40f * s, gap = 10f * s;
-            float total = bw * 2 + gap;
+            float bw = Math.Min(104f * s, (w - 3f * margin) / 2f);
+            float confirmH = 40f * s, confirmGap = 10f * s;
+            float total = bw * 2 + confirmGap;
             float x0 = (w - total) / 2f;
-            float y = h - 22f * s - bh;
+            float y = h - margin - confirmH;
             for (int i = 0; i < n; i++)
             {
                 var b = buttons[i];
-                b.Rect.Set(x0 + i * (bw + gap), y, x0 + i * (bw + gap) + bw, y + bh);
+                b.Rect.Set(x0 + i * (bw + confirmGap), y, x0 + i * (bw + confirmGap) + bw, y + confirmH);
                 DrawGothic(canvas, b, s, 16f, true);
             }
             return;
@@ -514,30 +573,36 @@ public class ContextControls
         if (mode == Mode.DialogText)
         {
             var b = buttons[0];
-            float bw = 172f * s, bh = 40f * s;
-            float x = (w - bw) / 2f, y = h - 20f * s - bh;
-            b.Rect.Set(x, y, x + bw, y + bh);
+            float dialogW = Math.Min(172f * s, maxW), dialogH = 40f * s;
+            float x = (w - dialogW) / 2f, y = h - margin - dialogH;
+            b.Rect.Set(x, y, x + dialogW, y + dialogH);
             DrawGothic(canvas, b, s, 17f, true);
             return;
         }
 
-        // Список: снизу вверх в правом нижнем углу над боевыми кнопками (или в центре для меню).
+        // Список снизу вверх по центру экрана: помещается целиком и не залезает
+        // за боевые кнопки/края даже при 5 действиях и 8 пунктах диалога.
         bool menu = mode == Mode.DialogMenu;
-        float bw2 = menu ?200f * s : 150f * s;
-        float bh2 = menu ? 30f * s : 36f * s;
-        float gap2 = menu ? 4f * s : 5f * s;
-        float right = w -12f * s;
-        float bottom = h - 186f * s;
+        float baseW = Math.Min((menu ? 230f : 180f) * s, maxW);
+        float baseH = (menu ? 30f : 34f) * s;
+        float gap = 5f * s;
+        float totalH = n * baseH + (n - 1) * gap;
+        float availH = Math.Max(60f, h - 2f * margin - 4f * s);
+        float k = totalH > availH ? availH / totalH : 1f;
+        float bs = s * k;
+        float bh = baseH * k;
+        float step = (baseH + gap) * k;
+        float bottom = h - margin;
         for (int i = 0; i < n; i++)
         {
             var b = buttons[i];
-            float bh = b.UsePng ? bh2 * 1.12f : bh2;
-            float bw = b.UsePng ? bh * (463f / 141f) : bw2;
-            float y1 = bottom - i * (bh2 + gap2);
+            float bw = b.UsePng ? Math.Min(bh * (463f / 141f), maxW) : baseW * k;
+            float x = (w - bw) / 2f;
+            float y1 = bottom - i * step;
             float y0 = y1 - bh;
-            b.Rect.Set(right - bw, y0, right, y1);
-            if (b.UsePng) DrawPngButton(canvas, b, s);
-            else DrawGothic(canvas, b, s, menu ? 15f : 18f, false);
+            b.Rect.Set(x, y0, x + bw, y1);
+            if (b.UsePng) DrawPngButton(canvas, b, bs);
+            else DrawGothic(canvas, b, bs, menu ? 15f : 18f, false);
         }
     }
 

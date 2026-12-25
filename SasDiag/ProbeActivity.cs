@@ -31,9 +31,16 @@ public class ProbeActivity : AndroidGameActivity
         Report.Add(this, "ProbeActivity: Probe.Run завершён (до OnResume)");
     }
 
+    public override void OnWindowFocusChanged(bool hasFocus)
+    {
+        base.OnWindowFocusChanged(hasFocus);
+        UiMode.OnFocusChanged(this, hasFocus);
+    }
+
     protected override void OnResume()
     {
         base.OnResume();
+        UiMode.ApplyImmersive(this);
         if (started) return;
         started = true;
         Report.Add(this, "ProbeActivity: OnResume (base.OnResume поднял Resumed)");
