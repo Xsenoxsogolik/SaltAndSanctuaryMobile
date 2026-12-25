@@ -17,7 +17,7 @@ namespace SasDiag;
 // одновременно с геймпадом.
 public class ControlsOverlay : View
 {
-    enum PadBtn { None, Light, Heavy, Dodge, Block, Jump, Heal, Inventory, Cancel, QuickPrev, QuickNext, TwoHand }
+    enum PadBtn { None, Light, Heavy, Dodge, Block, Jump, Heal, Inventory, Cancel, QuickPrev, QuickNext, TwoHand, SwitchWeapon, StorePrev, StorePage, StoreNext }
 
     const long MinHoldMs = 120; // короткий тап короче кадра игры — держим кнопку минимум 120 мс
 
@@ -80,6 +80,9 @@ public class ControlsOverlay : View
     float qpx, qpy, qpr;
     float qnx, qny, qnr;
     float wx, wy, wr;
+    float swx, swy, swr;
+    // Кнопки экрана торговца: категории (LB/RB) и страница информации (X).
+    float spx, spy, spr, six, siy, sir, snx, sny, snr;
     bool wasHidden;
     bool wasInteraction;
     bool wasGamepad;
@@ -87,7 +90,7 @@ public class ControlsOverlay : View
     string dragKey;
     float dragDx, dragDy;
     float editX, editY, editR;
-    static readonly string[] LayoutKeys = { "stick", "light", "heavy", "dodge", "block", "jump", "heal", "inventory", "cancel", "quickPrev", "quickNext", "twoHand" };
+    static readonly string[] LayoutKeys = { "stick", "light", "heavy", "dodge", "block", "jump", "heal", "inventory", "cancel", "quickPrev", "quickNext", "twoHand", "weapon" };
     readonly Dictionary<string, Vector2> savedLayout = new();
     readonly Dictionary<string, float> layoutScale = new();
 
@@ -207,6 +210,7 @@ public class ControlsOverlay : View
         "quickPrev" => qpr,
         "quickNext" => qnr,
         "twoHand" => wr,
+        "weapon" => swr,
         _ => 18f * s
     };
 
@@ -226,6 +230,7 @@ public class ControlsOverlay : View
             case "quickPrev": x = qpx; y = qpy; return true;
             case "quickNext": x = qnx; y = qny; return true;
             case "twoHand": x = wx; y = wy; return true;
+            case "weapon": x = swx; y = swy; return true;
         }
         x = 0f; y = 0f; return false;
     }
@@ -246,6 +251,7 @@ public class ControlsOverlay : View
             case "quickPrev": qpx = x; qpy = y; break;
             case "quickNext": qnx = x; qny = y; break;
             case "twoHand": wx = x; wy = y; break;
+            case "weapon": swx = x; swy = y; break;
         }
     }
 
@@ -390,6 +396,19 @@ public class ControlsOverlay : View
         qpx = sx - 46f * s; qpy = sy - 86f * s; qpr = quickBase * ScaleOf("quickPrev");
         qnx = sx + 46f * s; qny = qpy; qnr = quickBase * ScaleOf("quickNext");
         wx = w - 146f * s; wy = 30f * s; wr = MathF.Max(12f, 17f * s) * ScaleOf("twoHand");
+        swx = w - 206f * s; swy = 30f * s; swr = MathF.Max(12f, 17f * s) * ScaleOf("weapon");
+
+        // Экран торговца: категории (LB/RB) и переключение страницы информации (X).
+        float storeR = 19f * s;
+        spx = MathF.Max(storeR + 6f, 30f * s);
+        spy = MathF.Max(storeR + 6f, 30f * s);
+        spr = storeR;
+        six = spx + storeR * 2f + 10f * s;
+        siy = spy;
+        sir = storeR;
+        snx = six + storeR * 2f + 10f * s;
+        sny = spy;
+        snr = storeR;
 
         editR = 18f * s;
         editX = 28f * s;
@@ -411,6 +430,12 @@ public class ControlsOverlay : View
     {
         if (Ctx != null && Ctx.IsMenuNav && !Ctx.InventoryOpen && !Ctx.IsInteraction)
         {
+            if (Ctx.StoreActive)
+            {
+                if (InCircle(x, y, spx, spy, spr * 1.2f)) return PadBtn.StorePrev;
+                if (InCircle(x, y, six, siy, sir * 1.2f)) return PadBtn.StorePage;
+                if (InCircle(x, y, snx, sny, snr * 1.2f)) return PadBtn.StoreNext;
+            }
             if (InCircle(x, y, jx, jy, jr * 1.2f)) return PadBtn.Jump;   // A
             if (InCircle(x, y, px, py, pr * 1.2f)) return PadBtn.Cancel; // B
             return PadBtn.None;
@@ -418,6 +443,7 @@ public class ControlsOverlay : View
         if (InCircle(x, y, qpx, qpy, qpr * 1.25f)) return PadBtn.QuickPrev;
         if (InCircle(x, y, qnx, qny, qnr * 1.25f)) return PadBtn.QuickNext;
         if (InCircle(x, y, wx, wy, wr * 1.25f)) return PadBtn.TwoHand;
+        if (InCircle(x, y, swx, swy, swr * 1.25f)) return PadBtn.SwitchWeapon;
         if (InCircle(x, y, lx, ly, lr * 1.16f)) return PadBtn.Light;
         if (InCircle(x, y, hx, hy, hr * 1.16f)) return PadBtn.Heavy;
         if (InCircle(x, y, dx, dy, dr * 1.16f)) return PadBtn.Dodge;
@@ -493,6 +519,10 @@ public class ControlsOverlay : View
         if (IsHeld(PadBtn.Heavy)) b |= Microsoft.Xna.Framework.Input.Buttons.Y;
         if (IsHeld(PadBtn.Heal)) b |= Microsoft.Xna.Framework.Input.Buttons.RightShoulder;
         if (IsHeld(PadBtn.Inventory)) b |= Microsoft.Xna.Framework.Input.Buttons.Start;
+        if (IsHeld(PadBtn.SwitchWeapon)) b |= Microsoft.Xna.Framework.Input.Buttons.LeftShoulder;
+        if (IsHeld(PadBtn.StorePrev)) b |= Microsoft.Xna.Framework.Input.Buttons.LeftShoulder;
+        if (IsHeld(PadBtn.StorePage)) b |= Microsoft.Xna.Framework.Input.Buttons.X;
+        if (IsHeld(PadBtn.StoreNext)) b |= Microsoft.Xna.Framework.Input.Buttons.RightShoulder;
         VirtualGamepad.SetButtons(b);
         VirtualGamepad.SetTriggers(IsHeld(PadBtn.Block) ? 1f : 0f, IsHeld(PadBtn.Dodge) ? 1f : 0f);
         VirtualGamepad.SetLeftStick(stickVec);
@@ -701,6 +731,12 @@ public class ControlsOverlay : View
             DrawStick(canvas);
             DrawIcon(canvas, bmpJump, jx, jy, jr, PadBtn.Jump, "A");
             DrawIcon(canvas, bmpCancel, px, py, pr, PadBtn.Cancel, "B");
+            if (Ctx != null && Ctx.StoreActive)
+            {
+                DrawIcon(canvas, null, spx, spy, spr, PadBtn.StorePrev, "◀");
+                DrawIcon(canvas, null, six, siy, sir, PadBtn.StorePage, "Стр");
+                DrawIcon(canvas, null, snx, sny, snr, PadBtn.StoreNext, "▶");
+            }
             Ctx?.Draw(canvas, Width, Height, s);
             return;
         }
@@ -725,6 +761,7 @@ public class ControlsOverlay : View
         DrawIcon(canvas, null, qpx, qpy, qpr, PadBtn.QuickPrev, "Q");
         DrawIcon(canvas, null, qnx, qny, qnr, PadBtn.QuickNext, "E");
         DrawIcon(canvas, null, wx, wy, wr, PadBtn.TwoHand, "2H");
+        DrawIcon(canvas, null, swx, swy, swr, PadBtn.SwitchWeapon, "СЛ");
     }
 
     void DrawEditButton(Canvas canvas, bool active)

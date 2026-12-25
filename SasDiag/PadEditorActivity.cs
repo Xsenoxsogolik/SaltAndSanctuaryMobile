@@ -46,7 +46,7 @@ class PadEditorView : View
     const string PrefV2 = "layout_v2";
     const string PrefV1 = "layout_v1";
     const float MinScale = 0.5f, MaxScale = 2.0f, ScaleStep = 0.1f;
-    static readonly string[] Keys = { "stick", "light", "heavy", "dodge", "block", "jump", "heal", "inventory", "cancel", "quickPrev", "quickNext", "twoHand" };
+    static readonly string[] Keys = { "stick", "light", "heavy", "dodge", "block", "jump", "heal", "inventory", "cancel", "quickPrev", "quickNext", "twoHand", "weapon" };
     static readonly Dictionary<string, string> BmpFiles = new()
     {
         ["stick"] = "virtual_joystick.png", ["light"] = "button_light_attack.png", ["heavy"] = "button_heavy_attack.png",
@@ -55,7 +55,7 @@ class PadEditorView : View
     };
     static readonly Dictionary<string, string> Labels = new()
     {
-        ["quickPrev"] = "Q", ["quickNext"] = "E", ["twoHand"] = "2H"
+        ["quickPrev"] = "Q", ["quickNext"] = "E", ["twoHand"] = "2H", ["weapon"] = "СЛ"
     };
 
     readonly Context ctx;
@@ -181,6 +181,7 @@ class PadEditorView : View
         pos["quickPrev"] = new Vector2((sx - 46f * s) / w, (sy - 86f * s) / h);
         pos["quickNext"] = new Vector2((sx + 46f * s) / w, (sy - 86f * s) / h);
         pos["twoHand"] = new Vector2((w - 146f * s) / w, 30f * s / h);
+        pos["weapon"] = new Vector2((w - 206f * s) / w, 30f * s / h);
         foreach (var kv in saved)
             if (pos.ContainsKey(kv.Key)) pos[kv.Key] = kv.Value;
 

@@ -69,6 +69,9 @@ public class ContextControls
     public bool DialogActive { get; private set; }
     public bool MenuActive { get; private set; }
     public bool InventoryOpen { get; private set; }
+    // Открыт экран торговца (DialogMenuMgr.curLev == LEVEL_STORE(5), без перехода):
+    // оверлей показывает кнопки переключения категорий (LB/RB) и страницы информации (X).
+    public bool StoreActive { get; private set; }
     public int GameState { get; private set; } = -1;
     bool interactionKeepControls;
     public string QuickHud { get; private set; } = "";
@@ -251,6 +254,7 @@ public class ContextControls
             DialogActive = false;
             MenuActive = false;
             InventoryOpen = false;
+            StoreActive = false;
             QuickHud = "";
             if (mode != Mode.None) { mode = Mode.None; buttons.Clear(); }
             return;
@@ -266,7 +270,11 @@ public class ContextControls
         DialogActive = dialogActive;
         var menuMgr = GameBridge.Get(p, "menuMgr");
         var dlgMenuMgr = dlg != null ? GameBridge.Get(dlg, "menuMgr") : null;
-        MenuActive = invOpen || GameBridge.GetBool(menuMgr, "active") || GameBridge.GetBool(dlgMenuMgr, "active") || (gs >= 0 && gs != 1);
+        bool dlgMenuActive = GameBridge.GetBool(dlgMenuMgr, "active");
+        MenuActive = invOpen || GameBridge.GetBool(menuMgr, "active") || dlgMenuActive || (gs >= 0 && gs != 1);
+        StoreActive = dialogActive && dlgMenuActive
+            && GameBridge.GetInt(dlgMenuMgr, "curLev") == 5
+            && GameBridge.GetInt(dlgMenuMgr, "transMode") == 0;
         try { QuickHud = GameBridge.QuickHudText(); } catch { QuickHud = ""; }
 
         var newMode = Mode.None;
