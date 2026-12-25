@@ -1,58 +1,73 @@
-# Salt and Sanctuary Mobile — Android ARM64 native port
+# Salt and Sanctuary Mobile
 
-Native Android ARM64 launcher that runs the user's own Steam copy of **Salt and Sanctuary**
-(`salt.exe` + `Content/`) on Android through **.NET 10 + MonoGame.Framework.Android 3.8.6.1**.
-No game binaries or assets are stored in this repository or in the APK — the user imports
-their own purchased copy of the game.
+Android ARM64-порт (лаунчер) для запуска вашей собственной копии **Salt and Sanctuary**
+(`salt.exe` + `Content/`) на Android через **.NET 10 + MonoGame.Framework.Android 3.8.6.1**.
 
-Current state and known issues: [`STATUS.md`](STATUS.md).
+> В репозитории и APK нет файлов игры. Пользователь импортирует свою купленную копию игры
+> через системный выбор папки. Не загружайте `salt.exe`, ассеты, сохранения и ключи в репозиторий.
 
-## Repository layout
+## Скачать
 
-- `SasDiag/` — current Android project source (package `com.Imasoda.SasMobile`, label "Salt and Sanctuary"):
-  - `MainActivity.cs` — game-style launcher menu: **Играть / Импортировать данные игры / Отчёт / Выход**
-    (Play / Import game data via SAF folder picker / Report / Exit), status line with file count,
-    и ссылка на Telegram `https://t.me/imasodaMewgenics`; полный экран (Fullscreen + LayoutNoLimits).
-  - `MenuBackdrop.cs` — custom-drawn menu background (dark gradient, emblem rings, salt-dust particles).
-  - `ProbeActivity.cs`, `Probe.cs` — the game host: loads `salt.exe` (IL) against MonoGame Android,
-    `SteamServiceMgr.Init()` workaround, diagnostics written to `report.txt`, patches `Content/fx`;
-    полный экран (Fullscreen + LayoutNoLimits).
-  - `ControlsOverlay.cs` — on-screen touch controls: аналоговый стик слева (`virtual_joystick.png`),
-    справа боевые кнопки по PNG из `Assets/pad` (лёгкая атака X, тяжёлая Y, перекат RT, блок LT,
-    прыжок A, лечение RB, инвентарь Start, Esc B). Ввод идёт в виртуальный геймпад и дублируется
-    клавишами (Enter/Space/WASD/Shift/Ctrl/F) — титульный экран и меню читают клавиатурную ветку.
-  - `VirtualGamepad.cs` — fake `AndroidGamePad` placed into MonoGame `GamePad.GamePads[0]`;
-    player gets `gamepadIdx = 0` so the game uses its own gamepad input branch; пишутся `_buttons`,
-    `_leftStick`, `_leftTrigger`, `_rightTrigger`.
-  - `GameBridge.cs`, `ContextControls.cs` — contextual touch controls: reads the original
-    `PlayerPrompts` / `PlayerDialog` / dialog-menu state via reflection, shows an action button
-    (or a list / Yes-No / Continue buttons for dialogs), performs the original
-    `CharCols.CheckInteraction`, pickup notifications from `Player.pickup`.
-  - `MusicFix.cs` — patches `Song._filePath` to `file://…input/Content/sfx/music/*.wma`
-    (MonoGame Android can only play songs from APK assets otherwise).
-  - `FsContentProvider.cs` — file-based `ContentManager` provider (game data from `files/input`).
-  - `Report.cs` — paths + report writer.
-  - `Assets/context/*.png` — contextual UI art (from the user's UI asset pack).
-  - `Assets/fx/*.fixed`, `Assets/fx/bloom/*.fixed` — OpenGL-recompiled effects, copied over
-    `Content/fx/*.xnb` on start.
-  - `Properties/AndroidManifest.xml` — `<queries>` for the SAF folder picker / save dialog.
-- `SasDiag.zip` — the same `SasDiag/` sources packed for the GitHub Actions workflow.
-- `.github/workflows/sas-diag.yml` — builds the diagnostic APK from `SasDiag.zip`.
-- `.github/workflows/build-android-arm64.yml` — early Stage 0 runtime probe (kept for history).
-- `src/RuntimeProbe/` — Stage 0 runtime architecture probe app.
-- `docs/screenshots/` — emulator and phone screenshots (launcher, gameplay, HUD).
+Актуальный релиз: **[v0.19](https://github.com/Xsenoxsogolik/SaltAndSanctuaryMobile/releases/tag/v0.19)**
+(APK, arm64-v8a, release-подпись).
 
-## Build
+Все версии: [Releases](https://github.com/Xsenoxsogolik/SaltAndSanctuaryMobile/releases).
+Состояние проекта и ограничения: [`STATUS.md`](STATUS.md).
 
-GitHub Actions: run **SaS diagnostic APK** workflow (uses `SasDiag.zip`) and download the `SasDiag-apk`
-artifact. Locally:
+## Возможности
 
+- запуск игры из вашей копии через файловый `ContentManager` (`files/input`);
+- импорт данных игры и работа с сохранениями через SAF;
+- сенсорное управление: виртуальный стик, боевые кнопки, быстрые слоты `Q`/`E`,
+  переключение хвата `2H`, контекстные действия, диалоги, подтверждения и уведомления о подборе;
+- перенос раскладки и размера кнопок (редактор открывается из лаунчера);
+- поддержка физического геймпада (Bluetooth/USB);
+- исправления рендеринга: полный `DrawGame` с небом и фоновыми слоями, коррекция насыщенности фона;
+- музыка и звук: патч путей треков для Android;
+- полноэкранный Immersive Mode (скрытие системных панелей);
+- диагностический отчёт `report.txt` и экспорт отчёта.
+
+## Управление
+
+| Действие | Сенсор | Геймпад |
+|---|---|---|
+| Движение | левый стик | левый стик |
+| Лёгкая / тяжёлая атака | `X` / `Y` | `X` / `Y` |
+| Перекат / блок | `RT` / `LT` | `RT` / `LT` |
+| Прыжок / подтвердить | `A` | `A` |
+| Лечение / предмет | `RB` | `RB` |
+| Инвентарь / пауза | `≡` / `B` | `Start` / `B` |
+| Быстрый слот | `Q` / `E` | — |
+| Двуручный хват | `2H` | — |
+
+Раскладку можно изменить в лаунчере: **«Настроить управление»**.
+
+## Сборка
+
+Требования: .NET 10 SDK, Android SDK (platform 35/36), JDK 17, MonoGame.Framework.Android 3.8.6.1.
+
+```powershell
+dotnet clean SasDiag/SasDiag.csproj -c Release -r android-arm64
+dotnet publish SasDiag/SasDiag.csproj -c Release -r android-arm64 -p:AndroidPackageFormat=apk
 ```
-dotnet publish SasDiag/SasDiag.csproj -c Release -p:AndroidSdkDirectory=<android-sdk> -o out
-```
 
-## Important security rule
+Для рабочего APK важна **чистая** сборка: `lib/arm64-v8a/libxamarin-app.so` должен быть
+1 053 152 байта (иначе возможен `UnsatisfiedLinkError` при запуске). APK подписывается release-ключом
+вне репозитория; `artifacts/` и `bin/`, `obj/` в git не входят.
 
-Do not upload `salt.exe`, Steam DLLs, proprietary game assets (XNB, textures, audio), save files,
-Steam credentials or license data to the repository. Keep the repository private. Do not put game
-files in GitHub Actions logs or artifacts.
+## Структура репозитория
+
+- `SasDiag/` — Android-проект (`com.Imasoda.SasMobile`): лаунчер, `ProbeActivity`/`Probe.cs`,
+  сенсорный оверлей и контекстное управление, виртуальный геймпад, сохранения, музыка,
+  полноэкранный режим, диагностика.
+- `SasDiag/Assets/` — PNG-кнопки, контекстные панели и OpenGL-шейдеры `fx/*.fixed`.
+- `docs/` — отчёты по задачам и диагностике, см. [`docs/README.md`](docs/README.md).
+- `.github/workflows/` — сборочные workflow.
+- `src/RuntimeProbe/` — ранний Stage 0 probe (оставлен для истории).
+
+## Статус
+
+Проект играбелен; открытые задачи и известные ограничения перечислены в [`STATUS.md`](STATUS.md)
+и в [Issues](https://github.com/Xsenoxsogolik/SaltAndSanctuaryMobile/issues).
+Часть сценариев проверена только на эмуляторе; проверка на реальном ARM64-устройстве
+для последних сборок не выполнялась.
