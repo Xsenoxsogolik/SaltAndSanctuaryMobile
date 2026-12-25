@@ -196,14 +196,81 @@ public static class TestD
         }
     }
 
-    // Создаёт динамический подкласс ProjectTower.Game1, перекрывающий Draw:
-    // base.Draw(gameTime) → TestD.AfterDraw() (тот же GL-поток, сразу после кадра).
+    static bool dxtFixApplied;
+
+    // Issue #22: на устройствах с GL_EXT_texture_compression_dxt1, но без S3TC, MonoGame
+    // выставляет SupportsDxt1=true, хотя GetGLFormat для Dxt1 проверяет SupportsS3tc и
+    // бросает NotSupportedException. Сбрасываем SupportsDxt1 до загрузки контента — тогда
+    // Texture2DReader конвертирует Dxt1/Dxt1a в Color и распаковывает через DxtUtil.DecompressDxt1.
+    public static void ApplyDxtFix(Game game)
+    {
+        if (dxtFixApplied) return;
+        dxtFixApplied = true;
+        try
+        {
+            var gd = game?.GraphicsDevice;
+            if (gd == null) { ReportDiag("[dxt] GraphicsDevice=null — фикс Dxt1 не применён"); return; }
+            var pCaps = typeof(GraphicsDevice).GetProperty("GraphicsCapabilities", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            var caps = pCaps?.GetValue(gd);
+            if (caps == null) { ReportDiag("[dxt] GraphicsCapabilities=null — фикс Dxt1 не применён"); return; }
+            var t = caps.GetType();
+            bool supportsS3tc = GetCapBool(t, caps, "SupportsS3tc");
+            bool supportsDxt1 = GetCapBool(t, caps, "SupportsDxt1");
+            ReportDiag($"[dxt] capabilities: SupportsDxt1={supportsDxt1}, SupportsS3tc={supportsS3tc}");
+            if (supportsDxt1 && !supportsS3tc)
+            {
+                var p = t.GetProperty("SupportsDxt1", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+                bool reset = false;
+                try
+                {
+                    var setter = p?.GetSetMethod(true);
+                    if (setter != null)
+                    {
+                        setter.Invoke(caps, new object[] { false });
+                        reset = !GetCapBool(t, caps, "SupportsDxt1");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ReportDiag("[dxt] setter: " + ex.GetType().Name + ": " + ex.Message);
+                }
+                if (!reset)
+                {
+                    var f = t.GetField("<SupportsDxt1>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic);
+                    if (f != null)
+                    {
+                        f.SetValue(caps, false);
+                        reset = !GetCapBool(t, caps, "SupportsDxt1");
+                    }
+                }
+                ReportDiag($"[dxt] SupportsDxt1 сброшен в {GetCapBool(t, caps, "SupportsDxt1")} (нет S3TC) — Dxt1 будет распакован программно" + (reset ? "" : " [FAIL]"));
+            }
+        }
+        catch (Exception e)
+        {
+            ReportDiag("[dxt] ошибка фикса Dxt1: " + e.GetType().Name + ": " + e.Message);
+        }
+    }
+
+    static bool GetCapBool(Type t, object caps, string name)
+    {
+        try
+        {
+            var p = t.GetProperty(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            return p != null && (bool)p.GetValue(caps);
+        }
+        catch { return false; }
+    }
+
+    // Создаёт динамический подкласс ProjectTower.Game1, перекрывающий Initialize (фикс Dxt1)
+    // и Draw: base.Draw(gameTime) → TestD.AfterDraw() (тот же GL-поток, сразу после кадра).
     public static Game CreateGameObject(Type gameType, out string info)
     {
         try
         {
             var baseCtor = gameType.GetConstructor(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null);
             var baseDraw = gameType.GetMethod("Draw", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new[] { typeof(GameTime) }, null);
+            var baseInit = gameType.GetMethod("Initialize", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
             if (baseCtor == null || baseDraw == null || baseDraw.IsFinal)
             {
                 info = "fallback: baseCtor=" + (baseCtor != null) + " baseDraw=" + (baseDraw != null) + " final=" + (baseDraw?.IsFinal ?? true);
@@ -233,8 +300,19 @@ public static class TestD
             il.Emit(OpCodes.Call, typeof(TestD).GetMethod(nameof(AfterDraw), BindingFlags.Public | BindingFlags.Static));
             il.Emit(OpCodes.Ret);
             tb.DefineMethodOverride(draw, baseDraw);
+            if (baseInit != null && !baseInit.IsFinal)
+            {
+                var init = tb.DefineMethod("Initialize", MethodAttributes.Family | MethodAttributes.Virtual | MethodAttributes.HideBySig, typeof(void), Type.EmptyTypes);
+                var ili = init.GetILGenerator();
+                ili.Emit(OpCodes.Ldarg_0);
+                ili.Emit(OpCodes.Call, typeof(TestD).GetMethod(nameof(ApplyDxtFix), BindingFlags.Public | BindingFlags.Static));
+                ili.Emit(OpCodes.Ldarg_0);
+                ili.Emit(OpCodes.Call, baseInit);
+                ili.Emit(OpCodes.Ret);
+                tb.DefineMethodOverride(init, baseInit);
+            }
             var dynType = tb.CreateType();
-            info = "ok: " + dynType.FullName + " : " + gameType.FullName;
+            info = "ok: " + dynType.FullName + " : " + gameType.FullName + " dxtHook=" + (baseInit != null && !baseInit.IsFinal);
             return (Game)Activator.CreateInstance(dynType);
         }
         catch (Exception e)
